@@ -1,0 +1,174 @@
+0. Pre-flight
+  [PASS] input checksum berlin_apartments_parks_restaurants_pt_school_supermarket.gpkg = 86b3dd59b1caea75e3e517956922ca72
+  [PASS] input checksum berlin_amenities_v2.gpkg = 3c17478ecff734d55564dd4752dea95f
+1. Input validation
+  [PASS] apartments: 85,442 features
+  [PASS] apartments: CRS EPSG:4326
+  [PASS] apartments: all geometries valid
+  [PASS] apartments: no missing or empty geometries (validation only; nothing repaired)
+  [PASS] apartments: unique OSM ids
+  [PASS] apartments: 17 attributes (12 original + 5 indicators)
+  [PASS] parks_800m: present, int, no nulls, finite, non-negative (invalid values stop the run; no imputation)
+  [PASS] restaurants_cafes_800m: present, int, no nulls, finite, non-negative (invalid values stop the run; no imputation)
+  [PASS] public_transport_dist_m: present, float, no nulls, finite, non-negative (invalid values stop the run; no imputation)
+  [PASS] school_dist_m: present, float, no nulls, finite, non-negative (invalid values stop the run; no imputation)
+  [PASS] supermarket_dist_m: present, float, no nulls, finite, non-negative (invalid values stop the run; no imputation)
+  [PASS] new fields not yet present
+  [PASS] weights: 5 keys matching the 5 normalised fields
+  [PASS] weights sum to 1 (within 1e-12)
+  [PASS] weights: all equal (provisional equal weighting)
+  [PASS] sensitivity weight scenarios: 6, each summing to 1
+2. Percentile thresholds (P5 / P95, numpy method 'linear')
+  [PASS] parks_800m: P5 < P95
+  [PASS] parks_800m: numpy and pandas thresholds agree (< 1e-9)
+  [PASS] parks_800m: buildings <= P5 / >= P95 = (6255, 4557) (as previewed in the plan)
+    parks_800m: P5 = 4.0, P95 = 24.0 | <= P5: 6,255 (7.32%) | >= P95: 4,557 (5.33%)
+  [PASS] restaurants_cafes_800m: P5 < P95
+  [PASS] restaurants_cafes_800m: numpy and pandas thresholds agree (< 1e-9)
+  [PASS] restaurants_cafes_800m: buildings <= P5 / >= P95 = (6383, 4309) (as previewed in the plan)
+    restaurants_cafes_800m: P5 = 3.0, P95 = 231.0 | <= P5: 6,383 (7.47%) | >= P95: 4,309 (5.04%)
+  [PASS] public_transport_dist_m: P5 < P95
+  [PASS] public_transport_dist_m: numpy and pandas thresholds agree (< 1e-9)
+  [PASS] public_transport_dist_m: buildings <= P5 / >= P95 = (4273, 4273) (as previewed in the plan)
+    public_transport_dist_m: P5 = 29.262423221592503, P95 = 331.67959061214077 | <= P5: 4,273 (5.00%) | >= P95: 4,273 (5.00%)
+  [PASS] school_dist_m: P5 < P95
+  [PASS] school_dist_m: numpy and pandas thresholds agree (< 1e-9)
+  [PASS] school_dist_m: buildings <= P5 / >= P95 = (4273, 4273) (as previewed in the plan)
+    school_dist_m: P5 = 36.339686987635595, P95 = 627.4350868432044 | <= P5: 4,273 (5.00%) | >= P95: 4,273 (5.00%)
+  [PASS] supermarket_dist_m: P5 < P95
+  [PASS] supermarket_dist_m: numpy and pandas thresholds agree (< 1e-9)
+  [PASS] supermarket_dist_m: buildings <= P5 / >= P95 = (4273, 4273) (as previewed in the plan)
+    supermarket_dist_m: P5 = 61.5389455817733, P95 = 636.8772657743384 | <= P5: 4,273 (5.00%) | >= P95: 4,273 (5.00%)
+3. Normalisation (clip, then 0-1; 1 = better)
+  [PASS] s_parks: float64, no nulls, finite, within [0, 1]
+  [PASS] s_parks: exactly 0 at/beyond the worse bound, exactly 1 at/beyond the better bound, strictly between otherwise
+  [PASS] s_parks: direction - rises with the raw value
+  [PASS] s_parks: equal raw values have equal normalised values
+  [PASS] s_parks: Spearman(raw, s) > 0 (rho = 0.9997)
+  [PASS] s_parks: equals independent numpy.interp calculation (< 1e-12)
+    s_parks: mean 0.4146, median 0.4000 | s = 0: 6,255 | s = 1: 4,557
+  [PASS] s_restaurants_cafes: float64, no nulls, finite, within [0, 1]
+  [PASS] s_restaurants_cafes: exactly 0 at/beyond the worse bound, exactly 1 at/beyond the better bound, strictly between otherwise
+  [PASS] s_restaurants_cafes: direction - rises with the raw value
+  [PASS] s_restaurants_cafes: equal raw values have equal normalised values
+  [PASS] s_restaurants_cafes: Spearman(raw, s) > 0 (rho = 0.9997)
+  [PASS] s_restaurants_cafes: equals independent numpy.interp calculation (< 1e-12)
+    s_restaurants_cafes: mean 0.2292, median 0.0921 | s = 0: 6,383 | s = 1: 4,309
+  [PASS] s_public_transport: float64, no nulls, finite, within [0, 1]
+  [PASS] s_public_transport: exactly 0 at/beyond the worse bound, exactly 1 at/beyond the better bound, strictly between otherwise
+  [PASS] s_public_transport: direction - falls with the raw value
+  [PASS] s_public_transport: equal raw values have equal normalised values
+  [PASS] s_public_transport: Spearman(raw, s) < 0 (rho = -0.9999)
+  [PASS] s_public_transport: equals independent numpy.interp calculation (< 1e-12)
+    s_public_transport: mean 0.6028, median 0.6453 | s = 0: 4,273 | s = 1: 4,273
+  [PASS] s_school: float64, no nulls, finite, within [0, 1]
+  [PASS] s_school: exactly 0 at/beyond the worse bound, exactly 1 at/beyond the better bound, strictly between otherwise
+  [PASS] s_school: direction - falls with the raw value
+  [PASS] s_school: equal raw values have equal normalised values
+  [PASS] s_school: Spearman(raw, s) < 0 (rho = -0.9999)
+  [PASS] s_school: equals independent numpy.interp calculation (< 1e-12)
+    s_school: mean 0.6376, median 0.6945 | s = 0: 4,273 | s = 1: 4,273
+  [PASS] s_supermarket: float64, no nulls, finite, within [0, 1]
+  [PASS] s_supermarket: exactly 0 at/beyond the worse bound, exactly 1 at/beyond the better bound, strictly between otherwise
+  [PASS] s_supermarket: direction - falls with the raw value
+  [PASS] s_supermarket: equal raw values have equal normalised values
+  [PASS] s_supermarket: Spearman(raw, s) < 0 (rho = -0.9999)
+  [PASS] s_supermarket: equals independent numpy.interp calculation (< 1e-12)
+    s_supermarket: mean 0.6446, median 0.7016 | s = 0: 4,273 | s = 1: 4,273
+4. Final score: livability_score = 100 * sum(w_i * s_i), equal weights
+  [PASS] score: float64, no nulls, finite, within [0, 100]
+  [PASS] score equals independent row-by-row sum (< 1e-9)
+  [PASS] score equals 100 x mean of the five s values (equal weights, < 1e-9)
+  summary: {'min': 0.0, 'p5': 22.325, 'median': 51.308, 'mean': 50.576, 'p95': 76.634, 'max': 98.013}
+  histogram (10-point bands): {'0-<10': 1153, '10-<20': 2164, '20-<30': 5634, '30-<40': 12138, '40-<50': 18928, '50-<60': 21076, '60-<70': 14387, '70-<80': 7651, '80-<90': 2094, '90-100': 217}
+  [PASS] histogram covers all buildings
+  tie-aware groups (main score): {'q1': 17089, 'q2': 17088, 'q3': 17088, 'q4': 17088, 'q5': 17089, 'top10_n': 8544, 'top10_cutoff': 71.3156, 'top10_n_tied_at_cutoff': 1, 'bottom10_n': 8544, 'bottom10_cutoff': 29.5075, 'bottom10_n_tied_at_cutoff': 1}
+  [PASS] quintile groups: identical scores are never assigned to different quintiles
+  [PASS] quintile groups: every building is in exactly one of the five groups
+  [PASS] top / bottom 10 %: every building tied at the cutoff is retained
+  [PASS] actual group sizes recorded (quintile sizes sum to all buildings)
+  [PASS] top / bottom 10 %: group size, cutoff score and number tied at the cutoff recorded (at least 1 tied each)
+5. Plausibility (reported only)
+  Spearman correlation between normalised indicators:
+                     s_parks  s_restaurants_cafes  s_public_transport  s_school  s_supermarket
+s_parks                1.000                0.318               0.034     0.201          0.138
+s_restaurants_cafes    0.318                1.000               0.062     0.323          0.401
+s_public_transport     0.034                0.062               1.000    -0.006          0.214
+s_school               0.201                0.323              -0.006     1.000          0.156
+s_supermarket          0.138                0.401               0.214     0.156          1.000
+  Spearman(score, distance to Alexanderplatz) = -0.5636 (expected negative)
+           count   mean  median
+band                           
+0-<3 km     8062  69.04   70.60
+3-<6 km    23467  57.98   58.33
+6-<10 km   27460  48.75   49.45
+10-<15 km  20427  41.98   42.80
+>=15 km     6026  34.52   34.88
+6. Sensitivity (reported only)
+  [PASS] leave_out_parks: tie-aware groups valid (same score same quintile, all covered, cutoff ties kept)
+  leave_out_parks: {'spearman_rho': 0.931, 'mean_abs_change': 5.171, 'max_abs_change': 19.038, 'quintile_changed_share': 0.3582, 'top10_n_main': 8544, 'top10_n_alt': 8544, 'top10_n_both': 6472, 'top10_main_retention_share': 0.7575, 'top10_cutoff_main': 71.3156, 'top10_cutoff_alt': 74.7563, 'top10_n_tied_at_cutoff_main': 1, 'top10_n_tied_at_cutoff_alt': 1, 'bottom10_n_main': 8544, 'bottom10_n_alt': 8544, 'bottom10_n_both': 7047, 'bottom10_main_retention_share': 0.8248, 'bottom10_cutoff_main': 29.5075, 'bottom10_cutoff_alt': 29.9222, 'bottom10_n_tied_at_cutoff_main': 1, 'bottom10_n_tied_at_cutoff_alt': 1}
+  [PASS] leave_out_restaurants_cafes: tie-aware groups valid (same score same quintile, all covered, cutoff ties kept)
+  leave_out_restaurants_cafes: {'spearman_rho': 0.9387, 'mean_abs_change': 7.999, 'max_abs_change': 19.39, 'quintile_changed_share': 0.3054, 'top10_n_main': 8544, 'top10_n_alt': 8544, 'top10_n_both': 4830, 'top10_main_retention_share': 0.5653, 'top10_cutoff_main': 71.3156, 'top10_cutoff_alt': 77.0667, 'top10_n_tied_at_cutoff_main': 1, 'top10_n_tied_at_cutoff_alt': 1, 'bottom10_n_main': 8544, 'bottom10_n_alt': 8544, 'bottom10_n_both': 8180, 'bottom10_main_retention_share': 0.9574, 'bottom10_cutoff_main': 29.5075, 'bottom10_cutoff_alt': 35.8498, 'bottom10_n_tied_at_cutoff_main': 1, 'bottom10_n_tied_at_cutoff_alt': 1}
+  [PASS] leave_out_public_transport: tie-aware groups valid (same score same quintile, all covered, cutoff ties kept)
+  leave_out_public_transport: {'spearman_rho': 0.9362, 'mean_abs_change': 5.534, 'max_abs_change': 20.0, 'quintile_changed_share': 0.3637, 'top10_n_main': 8544, 'top10_n_alt': 8544, 'top10_n_both': 6623, 'top10_main_retention_share': 0.7752, 'top10_cutoff_main': 71.3156, 'top10_cutoff_alt': 71.8841, 'top10_n_tied_at_cutoff_main': 1, 'top10_n_tied_at_cutoff_alt': 1, 'bottom10_n_main': 8544, 'bottom10_n_alt': 8544, 'bottom10_n_both': 6211, 'bottom10_main_retention_share': 0.7269, 'bottom10_cutoff_main': 29.5075, 'bottom10_cutoff_alt': 24.7179, 'bottom10_n_tied_at_cutoff_main': 1, 'bottom10_n_tied_at_cutoff_alt': 1}
+  [PASS] leave_out_school: tie-aware groups valid (same score same quintile, all covered, cutoff ties kept)
+  leave_out_school: {'spearman_rho': 0.9429, 'mean_abs_change': 5.313, 'max_abs_change': 20.0, 'quintile_changed_share': 0.3322, 'top10_n_main': 8544, 'top10_n_alt': 8544, 'top10_n_both': 7058, 'top10_main_retention_share': 0.8261, 'top10_cutoff_main': 71.3156, 'top10_cutoff_alt': 69.8762, 'top10_n_tied_at_cutoff_main': 1, 'top10_n_tied_at_cutoff_alt': 1, 'bottom10_n_main': 8544, 'bottom10_n_alt': 8544, 'bottom10_n_both': 6175, 'bottom10_main_retention_share': 0.7227, 'bottom10_cutoff_main': 29.5075, 'bottom10_cutoff_alt': 25.0742, 'bottom10_n_tied_at_cutoff_main': 1, 'bottom10_n_tied_at_cutoff_alt': 1}
+  [PASS] leave_out_supermarket: tie-aware groups valid (same score same quintile, all covered, cutoff ties kept)
+  leave_out_supermarket: {'spearman_rho': 0.9462, 'mean_abs_change': 5.181, 'max_abs_change': 19.277, 'quintile_changed_share': 0.3172, 'top10_n_main': 8544, 'top10_n_alt': 8544, 'top10_n_both': 7292, 'top10_main_retention_share': 0.8535, 'top10_cutoff_main': 71.3156, 'top10_cutoff_alt': 68.8457, 'top10_n_tied_at_cutoff_main': 1, 'top10_n_tied_at_cutoff_alt': 1, 'bottom10_n_main': 8544, 'bottom10_n_alt': 8544, 'bottom10_n_both': 6404, 'bottom10_main_retention_share': 0.7495, 'bottom10_cutoff_main': 29.5075, 'bottom10_cutoff_alt': 25.6655, 'bottom10_n_tied_at_cutoff_main': 1, 'bottom10_n_tied_at_cutoff_alt': 1}
+  [PASS] counts_distances_balanced: tie-aware groups valid (same score same quintile, all covered, cutoff ties kept)
+  counts_distances_balanced: {'spearman_rho': 0.9899, 'mean_abs_change': 3.258, 'max_abs_change': 9.887, 'quintile_changed_share': 0.144, 'top10_n_main': 8544, 'top10_n_alt': 8544, 'top10_n_both': 7763, 'top10_main_retention_share': 0.9086, 'top10_cutoff_main': 71.3156, 'top10_cutoff_alt': 69.7092, 'top10_n_tied_at_cutoff_main': 1, 'top10_n_tied_at_cutoff_alt': 1, 'bottom10_n_main': 8544, 'bottom10_n_alt': 8544, 'bottom10_n_both': 7888, 'bottom10_main_retention_share': 0.9232, 'bottom10_cutoff_main': 29.5075, 'bottom10_cutoff_alt': 26.6693, 'bottom10_n_tied_at_cutoff_main': 1, 'bottom10_n_tied_at_cutoff_alt': 1}
+  [PASS] 500 m sensitivity: 2,776 retained park polygons (Step 5.1 rule)
+  [PASS] 500 m sensitivity: 7,554 restaurants and cafes (Step 5.2 rule)
+  [PASS] 800 m recount reproduces the accepted parks_800m exactly (counting rule verified)
+  [PASS] 800 m recount reproduces the accepted restaurants_cafes_800m exactly (counting rule verified)
+  [PASS] 500 m counts never exceed 800 m counts
+  [PASS] parks_500m: P5 < P95 (own thresholds)
+    parks_500m: {'p5': 1.0, 'p95': 12.0, 'min': 0, 'median': 5.0, 'mean': 5.586, 'max': 29}
+  [PASS] restaurants_cafes_500m: P5 < P95 (own thresholds)
+    restaurants_cafes_500m: {'p5': 0.0, 'p95': 103.0, 'min': 0, 'median': 10.0, 'mean': 24.569, 'max': 184}
+  [PASS] counts_500m_instead_of_800m: tie-aware groups valid (same score same quintile, all covered, cutoff ties kept)
+  counts_500m_instead_of_800m: {'spearman_rho': 0.9668, 'mean_abs_change': 2.951, 'max_abs_change': 17.761, 'quintile_changed_share': 0.2513, 'top10_n_main': 8544, 'top10_n_alt': 8544, 'top10_n_both': 6805, 'top10_main_retention_share': 0.7965, 'top10_cutoff_main': 71.3156, 'top10_cutoff_alt': 70.02, 'top10_n_tied_at_cutoff_main': 1, 'top10_n_tied_at_cutoff_alt': 1, 'bottom10_n_main': 8544, 'bottom10_n_alt': 8544, 'bottom10_n_both': 7566, 'bottom10_main_retention_share': 0.8855, 'bottom10_cutoff_main': 29.5075, 'bottom10_cutoff_alt': 30.0989, 'bottom10_n_tied_at_cutoff_main': 1, 'bottom10_n_tied_at_cutoff_alt': 1}
+  [PASS] sensitivity: 7 scenarios, all measures finite
+7. Manual spot checks (raw -> clipped -> s -> score, by hand from the stored thresholds)
+  [PASS] spot-check building way/23748038 found exactly once
+  [PASS] spot-check building way/698917550 found exactly once
+  [PASS] spot-check building way/674298153 found exactly once
+  [PASS] spot-check building way/279533042 found exactly once
+  highest score 98.0131: 1 building(s) tied; representative = smallest numeric OSM id
+  lowest score 0.0000: 157 building(s) tied; representative = smallest numeric OSM id
+  [PASS] spot check 'central (Alexanderplatz)' (way/23748038): by hand 84.6499 = calculated 84.6499
+  [PASS] spot check 'outer (Marzahn-Hellersdorf)' (way/698917550): by hand 60.0201 = calculated 60.0201
+  [PASS] spot check 'inner west (Charlottenburg)' (way/674298153): by hand 76.0520 = calculated 76.0520
+  [PASS] spot check 'boundary area (closest to city boundary)' (way/279533042): by hand 21.3777 = calculated 21.3777
+  [PASS] spot check 'highest score' (way/62182565): by hand 98.0131 = calculated 98.0131
+  [PASS] spot check 'lowest score' (relation/11010830): by hand 0.0000 = calculated 0.0000
+                                   check osm_element    osm_id  parks_800m  restaurants_cafes_800m  public_transport_dist_m  school_dist_m  supermarket_dist_m  s_parks  s_restaurants_cafes  s_public_transport  s_school  s_supermarket  livability_score
+                central (Alexanderplatz)         way  23748038        20.0                   219.0                  11.0421       259.7504            140.3102     0.80               0.9474              1.0000    0.6220         0.8631           84.6499
+             outer (Marzahn-Hellersdorf)         way 698917550        30.0                    10.0                 220.8568       193.6886            136.3060     1.00               0.0307              0.3665    0.7338         0.8700           60.0201
+             inner west (Charlottenburg)         way 674298153        11.0                   272.0                  52.3090       199.8154            173.5170     0.35               1.0000              0.9238    0.7234         0.8054           76.0520
+boundary area (closest to city boundary)         way 279533042         5.0                     0.0                 184.6018       377.6752            573.5873     0.05               0.0000              0.4863    0.4225         0.1100           21.3777
+                           highest score         way  62182565        26.0                   229.0                  53.4843        24.1230             67.5689     1.00               0.9912              0.9199    1.0000         0.9895           98.0131
+                            lowest score    relation  11010830         0.0                     0.0                 586.0327       911.4323           1596.7994     0.00               0.0000              0.0000    0.0000         0.0000            0.0000
+8. Writing temporary outputs
+9. Validating temporary outputs
+  [PASS] output: feature count
+  [PASS] output: CRS EPSG:4326
+  [PASS] output: geometries identical to Step 5.5 input
+  [PASS] output: all 17 existing attributes identical (incl. the 5 raw indicators)
+  [PASS] output: columns = 17 existing + 5 normalised + score
+  [PASS] output: normalised fields and score identical to calculated, float64
+  [PASS] output: thresholds recalculated from the written raw columns equal the stored parameters
+  [PASS] output: score recalculated from the stored s fields and weights equals the stored score (< 1e-9)
+  [PASS] output: score_sensitivity re-read (7 scenarios)
+  [PASS] output: spotchecks_score re-read
+  [PASS] output: metadata re-read
+  [PASS] map: written with Mapnik tiles and all spot-check layers
+  [PASS] input unchanged after run: berlin_apartments_parks_restaurants_pt_school_supermarket.gpkg
+  [PASS] input unchanged after run: berlin_amenities_v2.gpkg
+  [PASS] output layers present (before validation_checks is written)
+  [PASS] validation_checks re-read: 112 rows, all PASS
+10. Final outputs:
+   I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\outputs\livability_berlin\berlin_apartments_livability_score.gpkg
+   I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\outputs\livability_berlin\livability_score_spotcheck_map.html
+  checks: 113 (112 recorded in validation_checks)
+RESULT: ALL CHECKS PASSED

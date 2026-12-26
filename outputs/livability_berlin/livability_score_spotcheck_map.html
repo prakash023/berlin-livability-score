@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_61516bdd66de06c70cada820c22ff9da {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_61516bdd66de06c70cada820c22ff9da" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_61516bdd66de06c70cada820c22ff9da = L.map(
+                "map_61516bdd66de06c70cada820c22ff9da",
+                {
+                    center: [0.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 1,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_83e1745ea5eb9ad3e44cd96478cdfe16 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_83e1745ea5eb9ad3e44cd96478cdfe16.addTo(map_61516bdd66de06c70cada820c22ff9da);
+        
+    
+            var feature_group_5ff214ce462d08f6547e49a58212c7e1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_d00efb3a38bb466fcb086c781431f202_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#d62728", "weight": 3};
+            }
+        }
+
+        function geo_json_d00efb3a38bb466fcb086c781431f202_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_d00efb3a38bb466fcb086c781431f202 = L.geoJson(null, {
+                onEachFeature: geo_json_d00efb3a38bb466fcb086c781431f202_onEachFeature,
+            
+                style: geo_json_d00efb3a38bb466fcb086c781431f202_styler,
+            ...{
+}
+        });
+
+        function geo_json_d00efb3a38bb466fcb086c781431f202_add (data) {
+            geo_json_d00efb3a38bb466fcb086c781431f202
+                .addData(data);
+        }
+            geo_json_d00efb3a38bb466fcb086c781431f202_add({"bbox": [13.4096757, 52.5228016, 13.4110217, 52.5237941], "features": [{"bbox": [13.4096757, 52.5228016, 13.4110217, 52.5237941], "geometry": {"coordinates": [[[[13.4102184, 52.5236419], [13.4105821, 52.5234451], [13.410057, 52.5231115], [13.4099416, 52.5230381], [13.4098768, 52.5229969], [13.4099068, 52.5229778], [13.4098454, 52.5229405], [13.4098029, 52.5229146], [13.4096757, 52.5228365], [13.4097614, 52.5228016], [13.4099721, 52.522937], [13.4099912, 52.5229252], [13.4100037, 52.522933], [13.4099972, 52.5229368], [13.4100355, 52.5229608], [13.410042, 52.522957], [13.4101747, 52.5230401], [13.4101682, 52.523044], [13.4102083, 52.5230692], [13.4102148, 52.5230653], [13.4103507, 52.5231504], [13.4103441, 52.5231543], [13.4103896, 52.5231828], [13.4103962, 52.523179], [13.4105245, 52.5232594], [13.4105181, 52.5232634], [13.410562, 52.5232909], [13.4105687, 52.5232871], [13.4106957, 52.5233667], [13.4106887, 52.5233704], [13.4107306, 52.5233974], [13.4107371, 52.5233937], [13.4107438, 52.5233981], [13.4107378, 52.5234021], [13.4108569, 52.5234784], [13.4109587, 52.5235438], [13.4110217, 52.5235847], [13.4109885, 52.5236031], [13.4110066, 52.5236153], [13.4109862, 52.5236266], [13.4109681, 52.5236144], [13.4109067, 52.5236483], [13.4107384, 52.5235455], [13.410687, 52.5235142], [13.4105591, 52.5235844], [13.4105509, 52.5235789], [13.4105026, 52.5236054], [13.4105108, 52.523611], [13.4103733, 52.5236865], [13.4103651, 52.523681], [13.4103164, 52.5237077], [13.4103246, 52.5237133], [13.4102633, 52.5237469], [13.4102838, 52.5237591], [13.4102208, 52.5237941], [13.4101411, 52.5237447], [13.4101059, 52.5237021], [13.4102184, 52.5236419]]]], "type": "MultiPolygon"}, "id": "3496", "properties": {"osm_id": 23748038}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_d00efb3a38bb466fcb086c781431f202.bindTooltip(
+                `<div>
+                     <b>central (Alexanderplatz)</b><br>way/23748038<br>parks_800m: 20.0 &rarr; s_parks: 0.800<br>restaurants_cafes_800m: 219.0 &rarr; s_restaurants_cafes: 0.947<br>public_transport_dist_m: 11.0 &rarr; s_public_transport: 1.000<br>school_dist_m: 259.8 &rarr; s_school: 0.622<br>supermarket_dist_m: 140.3 &rarr; s_supermarket: 0.863<br><b>livability_score: 84.65</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_d00efb3a38bb466fcb086c781431f202.addTo(feature_group_5ff214ce462d08f6547e49a58212c7e1);
+        
+    
+            var circle_marker_c9e1b2a4d4a8c02c30ec6b1e96b9f091 = L.circleMarker(
+                [52.523327267092704, 13.410514722505113],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_5ff214ce462d08f6547e49a58212c7e1);
+        
+    
+            circle_marker_c9e1b2a4d4a8c02c30ec6b1e96b9f091.bindTooltip(
+                `<div>
+                     <b>central (Alexanderplatz)</b><br>way/23748038<br>parks_800m: 20.0 &rarr; s_parks: 0.800<br>restaurants_cafes_800m: 219.0 &rarr; s_restaurants_cafes: 0.947<br>public_transport_dist_m: 11.0 &rarr; s_public_transport: 1.000<br>school_dist_m: 259.8 &rarr; s_school: 0.622<br>supermarket_dist_m: 140.3 &rarr; s_supermarket: 0.863<br><b>livability_score: 84.65</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_5ff214ce462d08f6547e49a58212c7e1.addTo(map_61516bdd66de06c70cada820c22ff9da);
+        
+    
+            var feature_group_8043dfb866fa396734d3abb859bff173 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_b98332138b0382399fc53179cc02d3ae_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#d62728", "weight": 3};
+            }
+        }
+
+        function geo_json_b98332138b0382399fc53179cc02d3ae_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_b98332138b0382399fc53179cc02d3ae = L.geoJson(null, {
+                onEachFeature: geo_json_b98332138b0382399fc53179cc02d3ae_onEachFeature,
+            
+                style: geo_json_b98332138b0382399fc53179cc02d3ae_styler,
+            ...{
+}
+        });
+
+        function geo_json_b98332138b0382399fc53179cc02d3ae_add (data) {
+            geo_json_b98332138b0382399fc53179cc02d3ae
+                .addData(data);
+        }
+            geo_json_b98332138b0382399fc53179cc02d3ae_add({"bbox": [13.59998, 52.535782, 13.6006325, 52.5360367], "features": [{"bbox": [13.59998, 52.535782, 13.6006325, 52.5360367], "geometry": {"coordinates": [[[[13.6004782, 52.5359017], [13.6004852, 52.5358925], [13.6004034, 52.5358694], [13.600396, 52.5358792], [13.6002915, 52.5358497], [13.6002986, 52.5358404], [13.6002207, 52.5358183], [13.6002131, 52.5358282], [13.6000488, 52.535782], [13.59998, 52.5358728], [13.600063, 52.5358963], [13.6000559, 52.5359056], [13.6000855, 52.535914], [13.6000928, 52.5359045], [13.6002564, 52.5359507], [13.6002491, 52.5359603], [13.6002808, 52.5359692], [13.6002883, 52.5359594], [13.6004531, 52.536006], [13.6004455, 52.536016], [13.6004771, 52.5360249], [13.6004849, 52.5360148], [13.6005626, 52.5360367], [13.6005785, 52.5360159], [13.6006166, 52.5359661], [13.6006325, 52.5359453], [13.6004782, 52.5359017]]]], "type": "MultiPolygon"}, "id": "79017", "properties": {"osm_id": 698917550}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_b98332138b0382399fc53179cc02d3ae.bindTooltip(
+                `<div>
+                     <b>outer (Marzahn-Hellersdorf)</b><br>way/698917550<br>parks_800m: 30.0 &rarr; s_parks: 1.000<br>restaurants_cafes_800m: 10.0 &rarr; s_restaurants_cafes: 0.031<br>public_transport_dist_m: 220.9 &rarr; s_public_transport: 0.366<br>school_dist_m: 193.7 &rarr; s_school: 0.734<br>supermarket_dist_m: 136.3 &rarr; s_supermarket: 0.870<br><b>livability_score: 60.02</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_b98332138b0382399fc53179cc02d3ae.addTo(feature_group_8043dfb866fa396734d3abb859bff173);
+        
+    
+            var circle_marker_d37d09a743c2eedd4983ebb563df8a73 = L.circleMarker(
+                [52.53591274421065, 13.600319636232314],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8043dfb866fa396734d3abb859bff173);
+        
+    
+            circle_marker_d37d09a743c2eedd4983ebb563df8a73.bindTooltip(
+                `<div>
+                     <b>outer (Marzahn-Hellersdorf)</b><br>way/698917550<br>parks_800m: 30.0 &rarr; s_parks: 1.000<br>restaurants_cafes_800m: 10.0 &rarr; s_restaurants_cafes: 0.031<br>public_transport_dist_m: 220.9 &rarr; s_public_transport: 0.366<br>school_dist_m: 193.7 &rarr; s_school: 0.734<br>supermarket_dist_m: 136.3 &rarr; s_supermarket: 0.870<br><b>livability_score: 60.02</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_8043dfb866fa396734d3abb859bff173.addTo(map_61516bdd66de06c70cada820c22ff9da);
+        
+    
+            var feature_group_d126500a3ad9e2eafca6e90ec503090a = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_9a4432210ccda928431f90027dfd26f1_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#d62728", "weight": 3};
+            }
+        }
+
+        function geo_json_9a4432210ccda928431f90027dfd26f1_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_9a4432210ccda928431f90027dfd26f1 = L.geoJson(null, {
+                onEachFeature: geo_json_9a4432210ccda928431f90027dfd26f1_onEachFeature,
+            
+                style: geo_json_9a4432210ccda928431f90027dfd26f1_styler,
+            ...{
+}
+        });
+
+        function geo_json_9a4432210ccda928431f90027dfd26f1_add (data) {
+            geo_json_9a4432210ccda928431f90027dfd26f1
+                .addData(data);
+        }
+            geo_json_9a4432210ccda928431f90027dfd26f1_add({"bbox": [13.3041603, 52.5041659, 13.3051592, 52.5045856], "features": [{"bbox": [13.3041603, 52.5041659, 13.3051592, 52.5045856], "geometry": {"coordinates": [[[[13.3043255, 52.504171], [13.3043038, 52.5041667], [13.30428, 52.5041659], [13.3042612, 52.5041683], [13.3042424, 52.5041729], [13.304224, 52.5041809], [13.3042105, 52.5041918], [13.3041676, 52.504238], [13.3041625, 52.5042492], [13.3041603, 52.5042616], [13.3041627, 52.5042738], [13.3041681, 52.5042854], [13.3041806, 52.5042972], [13.3041953, 52.5043074], [13.3042219, 52.5043158], [13.3047271, 52.5044871], [13.3047843, 52.504426], [13.3050484, 52.5045158], [13.3050027, 52.5045651], [13.3050613, 52.5045856], [13.3051178, 52.5045241], [13.3051336, 52.5045297], [13.3051502, 52.504512], [13.3051583, 52.5044952], [13.3051592, 52.5044794], [13.305153, 52.5044663], [13.3051416, 52.5044529], [13.305126, 52.5044421], [13.3043255, 52.504171]]]], "type": "MultiPolygon"}, "id": "78463", "properties": {"osm_id": 674298153}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_9a4432210ccda928431f90027dfd26f1.bindTooltip(
+                `<div>
+                     <b>inner west (Charlottenburg)</b><br>way/674298153<br>parks_800m: 11.0 &rarr; s_parks: 0.350<br>restaurants_cafes_800m: 272.0 &rarr; s_restaurants_cafes: 1.000<br>public_transport_dist_m: 52.3 &rarr; s_public_transport: 0.924<br>school_dist_m: 199.8 &rarr; s_school: 0.723<br>supermarket_dist_m: 173.5 &rarr; s_supermarket: 0.805<br><b>livability_score: 76.05</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_9a4432210ccda928431f90027dfd26f1.addTo(feature_group_d126500a3ad9e2eafca6e90ec503090a);
+        
+    
+            var circle_marker_766094e832e81e1af0e012011427fc47 = L.circleMarker(
+                [52.50437309974373, 13.304656577473217],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d126500a3ad9e2eafca6e90ec503090a);
+        
+    
+            circle_marker_766094e832e81e1af0e012011427fc47.bindTooltip(
+                `<div>
+                     <b>inner west (Charlottenburg)</b><br>way/674298153<br>parks_800m: 11.0 &rarr; s_parks: 0.350<br>restaurants_cafes_800m: 272.0 &rarr; s_restaurants_cafes: 1.000<br>public_transport_dist_m: 52.3 &rarr; s_public_transport: 0.924<br>school_dist_m: 199.8 &rarr; s_school: 0.723<br>supermarket_dist_m: 173.5 &rarr; s_supermarket: 0.805<br><b>livability_score: 76.05</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_d126500a3ad9e2eafca6e90ec503090a.addTo(map_61516bdd66de06c70cada820c22ff9da);
+        
+    
+            var feature_group_a8a761855c51711db7cd4b650409ad32 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_e14f2d6f42cf6f226cdb4680d941a7be_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#d62728", "weight": 3};
+            }
+        }
+
+        function geo_json_e14f2d6f42cf6f226cdb4680d941a7be_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_e14f2d6f42cf6f226cdb4680d941a7be = L.geoJson(null, {
+                onEachFeature: geo_json_e14f2d6f42cf6f226cdb4680d941a7be_onEachFeature,
+            
+                style: geo_json_e14f2d6f42cf6f226cdb4680d941a7be_styler,
+            ...{
+}
+        });
+
+        function geo_json_e14f2d6f42cf6f226cdb4680d941a7be_add (data) {
+            geo_json_e14f2d6f42cf6f226cdb4680d941a7be
+                .addData(data);
+        }
+            geo_json_e14f2d6f42cf6f226cdb4680d941a7be_add({"bbox": [13.3501801, 52.4032738, 13.3504068, 52.4033939], "features": [{"bbox": [13.3501801, 52.4032738, 13.3504068, 52.4033939], "geometry": {"coordinates": [[[[13.3501801, 52.4033314], [13.3503251, 52.4032738], [13.3503917, 52.4033361], [13.3503784, 52.4033414], [13.3504068, 52.403368], [13.3503416, 52.4033939], [13.3503134, 52.4033675], [13.3502468, 52.4033939], [13.3501801, 52.4033314]]]], "type": "MultiPolygon"}, "id": "56453", "properties": {"osm_id": 279533042}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_e14f2d6f42cf6f226cdb4680d941a7be.bindTooltip(
+                `<div>
+                     <b>boundary area (closest to city boundary)</b><br>way/279533042<br>parks_800m: 5.0 &rarr; s_parks: 0.050<br>restaurants_cafes_800m: 0.0 &rarr; s_restaurants_cafes: 0.000<br>public_transport_dist_m: 184.6 &rarr; s_public_transport: 0.486<br>school_dist_m: 377.7 &rarr; s_school: 0.423<br>supermarket_dist_m: 573.6 &rarr; s_supermarket: 0.110<br><b>livability_score: 21.38</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_e14f2d6f42cf6f226cdb4680d941a7be.addTo(feature_group_a8a761855c51711db7cd4b650409ad32);
+        
+    
+            var circle_marker_fa934ac83ac8ddf93177e1af835512ef = L.circleMarker(
+                [52.40333375003589, 13.350285899175462],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a8a761855c51711db7cd4b650409ad32);
+        
+    
+            circle_marker_fa934ac83ac8ddf93177e1af835512ef.bindTooltip(
+                `<div>
+                     <b>boundary area (closest to city boundary)</b><br>way/279533042<br>parks_800m: 5.0 &rarr; s_parks: 0.050<br>restaurants_cafes_800m: 0.0 &rarr; s_restaurants_cafes: 0.000<br>public_transport_dist_m: 184.6 &rarr; s_public_transport: 0.486<br>school_dist_m: 377.7 &rarr; s_school: 0.423<br>supermarket_dist_m: 573.6 &rarr; s_supermarket: 0.110<br><b>livability_score: 21.38</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_a8a761855c51711db7cd4b650409ad32.addTo(map_61516bdd66de06c70cada820c22ff9da);
+        
+    
+            var feature_group_a5d7a6de91a47c9eea9e7797202fda80 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_4112f2fc1a106e729adb3695118b9883_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#d62728", "weight": 3};
+            }
+        }
+
+        function geo_json_4112f2fc1a106e729adb3695118b9883_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_4112f2fc1a106e729adb3695118b9883 = L.geoJson(null, {
+                onEachFeature: geo_json_4112f2fc1a106e729adb3695118b9883_onEachFeature,
+            
+                style: geo_json_4112f2fc1a106e729adb3695118b9883_styler,
+            ...{
+}
+        });
+
+        function geo_json_4112f2fc1a106e729adb3695118b9883_add (data) {
+            geo_json_4112f2fc1a106e729adb3695118b9883
+                .addData(data);
+        }
+            geo_json_4112f2fc1a106e729adb3695118b9883_add({"bbox": [13.4193368, 52.4994273, 13.4200169, 52.4995844], "features": [{"bbox": [13.4193368, 52.4994273, 13.4200169, 52.4995844], "geometry": {"coordinates": [[[[13.4200169, 52.4994346], [13.4200163, 52.4995269], [13.4199803, 52.4995277], [13.4199609, 52.499544], [13.4199265, 52.4995439], [13.4199102, 52.4995439], [13.4198939, 52.4995284], [13.4196348, 52.4995251], [13.419636, 52.4995212], [13.4196057, 52.4995179], [13.419598, 52.4995222], [13.4196221, 52.499544], [13.4195271, 52.4995844], [13.4195167, 52.4995751], [13.4194984, 52.4995829], [13.4193368, 52.4995461], [13.4193584, 52.499513], [13.4194144, 52.4994273], [13.4196503, 52.4994303], [13.4199284, 52.4994351], [13.4200169, 52.4994346]]]], "type": "MultiPolygon"}, "id": "19987", "properties": {"osm_id": 62182565}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_4112f2fc1a106e729adb3695118b9883.bindTooltip(
+                `<div>
+                     <b>highest score</b><br>way/62182565<br>parks_800m: 26.0 &rarr; s_parks: 1.000<br>restaurants_cafes_800m: 229.0 &rarr; s_restaurants_cafes: 0.991<br>public_transport_dist_m: 53.5 &rarr; s_public_transport: 0.920<br>school_dist_m: 24.1 &rarr; s_school: 1.000<br>supermarket_dist_m: 67.6 &rarr; s_supermarket: 0.990<br><b>livability_score: 98.01</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_4112f2fc1a106e729adb3695118b9883.addTo(feature_group_a5d7a6de91a47c9eea9e7797202fda80);
+        
+    
+            var circle_marker_f7a66707901b746ebd155f8d1cf8fa1c = L.circleMarker(
+                [52.4994748244825, 13.419701354275423],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a5d7a6de91a47c9eea9e7797202fda80);
+        
+    
+            circle_marker_f7a66707901b746ebd155f8d1cf8fa1c.bindTooltip(
+                `<div>
+                     <b>highest score</b><br>way/62182565<br>parks_800m: 26.0 &rarr; s_parks: 1.000<br>restaurants_cafes_800m: 229.0 &rarr; s_restaurants_cafes: 0.991<br>public_transport_dist_m: 53.5 &rarr; s_public_transport: 0.920<br>school_dist_m: 24.1 &rarr; s_school: 1.000<br>supermarket_dist_m: 67.6 &rarr; s_supermarket: 0.990<br><b>livability_score: 98.01</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_a5d7a6de91a47c9eea9e7797202fda80.addTo(map_61516bdd66de06c70cada820c22ff9da);
+        
+    
+            var feature_group_a70089259dac1ec63b1421d40b286eb4 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_a5d2b96f9c9ad47a01fbb194c735f5d7_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#d62728", "weight": 3};
+            }
+        }
+
+        function geo_json_a5d2b96f9c9ad47a01fbb194c735f5d7_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_a5d2b96f9c9ad47a01fbb194c735f5d7 = L.geoJson(null, {
+                onEachFeature: geo_json_a5d2b96f9c9ad47a01fbb194c735f5d7_onEachFeature,
+            
+                style: geo_json_a5d2b96f9c9ad47a01fbb194c735f5d7_styler,
+            ...{
+}
+        });
+
+        function geo_json_a5d2b96f9c9ad47a01fbb194c735f5d7_add (data) {
+            geo_json_a5d2b96f9c9ad47a01fbb194c735f5d7
+                .addData(data);
+        }
+            geo_json_a5d2b96f9c9ad47a01fbb194c735f5d7_add({"bbox": [13.4923535, 52.651101, 13.4934859, 52.6515122], "features": [{"bbox": [13.4923535, 52.651101, 13.4934859, 52.6515122], "geometry": {"coordinates": [[[[13.4924854, 52.6515106], [13.4924852, 52.6514623], [13.4933432, 52.6514607], [13.4933435, 52.6515122], [13.4934859, 52.6515119], [13.4934838, 52.6511011], [13.4933434, 52.6511014], [13.4933437, 52.6511417], [13.4929902, 52.6511424], [13.4928471, 52.6511426], [13.4924866, 52.6511433], [13.4924863, 52.651101], [13.4923535, 52.6511012], [13.4923556, 52.6515109], [13.4924854, 52.6515106]], [[13.4933434, 52.6511794], [13.493343, 52.651347], [13.4929897, 52.6513467], [13.4929901, 52.6511791], [13.4933434, 52.6511794]], [[13.492847, 52.6511805], [13.4928466, 52.651349], [13.4924859, 52.6513487], [13.4924863, 52.6511802], [13.492847, 52.6511805]]]], "type": "MultiPolygon"}, "id": "1231", "properties": {"osm_id": 11010830}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_a5d2b96f9c9ad47a01fbb194c735f5d7.bindTooltip(
+                `<div>
+                     <b>lowest score</b><br>relation/11010830<br>parks_800m: 0.0 &rarr; s_parks: 0.000<br>restaurants_cafes_800m: 0.0 &rarr; s_restaurants_cafes: 0.000<br>public_transport_dist_m: 586.0 &rarr; s_public_transport: 0.000<br>school_dist_m: 911.4 &rarr; s_school: 0.000<br>supermarket_dist_m: 1596.8 &rarr; s_supermarket: 0.000<br><b>livability_score: 0.00</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_a5d2b96f9c9ad47a01fbb194c735f5d7.addTo(feature_group_a70089259dac1ec63b1421d40b286eb4);
+        
+    
+            var circle_marker_ab7b4c225cdaa6c3ca7320175677661b = L.circleMarker(
+                [52.65126364784826, 13.492918350410106],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a70089259dac1ec63b1421d40b286eb4);
+        
+    
+            circle_marker_ab7b4c225cdaa6c3ca7320175677661b.bindTooltip(
+                `<div>
+                     <b>lowest score</b><br>relation/11010830<br>parks_800m: 0.0 &rarr; s_parks: 0.000<br>restaurants_cafes_800m: 0.0 &rarr; s_restaurants_cafes: 0.000<br>public_transport_dist_m: 586.0 &rarr; s_public_transport: 0.000<br>school_dist_m: 911.4 &rarr; s_school: 0.000<br>supermarket_dist_m: 1596.8 &rarr; s_supermarket: 0.000<br><b>livability_score: 0.00</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_a70089259dac1ec63b1421d40b286eb4.addTo(map_61516bdd66de06c70cada820c22ff9da);
+        
+    
+            var layer_control_8948947bc5a574c6c811183f46ffb321_layers = {
+                base_layers : {
+                    "https://tile.openstreetmap.org/{z}/{x}/{y}.png" : tile_layer_83e1745ea5eb9ad3e44cd96478cdfe16,
+                },
+                overlays :  {
+                    "central (Alexanderplatz): 84.6" : feature_group_5ff214ce462d08f6547e49a58212c7e1,
+                    "outer (Marzahn-Hellersdorf): 60.0" : feature_group_8043dfb866fa396734d3abb859bff173,
+                    "inner west (Charlottenburg): 76.1" : feature_group_d126500a3ad9e2eafca6e90ec503090a,
+                    "boundary area (closest to city boundary): 21.4" : feature_group_a8a761855c51711db7cd4b650409ad32,
+                    "highest score: 98.0" : feature_group_a5d7a6de91a47c9eea9e7797202fda80,
+                    "lowest score: 0.0" : feature_group_a70089259dac1ec63b1421d40b286eb4,
+                },
+            };
+            let layer_control_8948947bc5a574c6c811183f46ffb321 = L.control.layers(
+                layer_control_8948947bc5a574c6c811183f46ffb321_layers.base_layers,
+                layer_control_8948947bc5a574c6c811183f46ffb321_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_61516bdd66de06c70cada820c22ff9da);
+
+        
+    
+            map_61516bdd66de06c70cada820c22ff9da.fitBounds(
+                [[52.40333375003589, 13.304656577473217], [52.65126364784826, 13.600319636232314]],
+                {"padding": [30, 30]}
+            );
+        
+</script>
+</html>
