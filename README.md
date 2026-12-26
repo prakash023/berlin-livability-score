@@ -2,9 +2,9 @@
 
 A building-level livability score for apartment buildings in Berlin, calculated from OpenStreetMap data.
 
-Status: data acquisition, the five indicators, the composite livability score (Step 6) and a web map frontend for
-indicators 5.1-5.4 are complete and validated. The web map does not yet show the supermarket indicator (5.5) or the
-score. These additions and the methodology and validation report will follow.
+Status: data acquisition, the five spatial accessibility indicators, the composite livability score and a web map
+frontend for four indicators (parks, restaurants and cafes, public transport, schools) are complete and validated.
+The web map does not yet show the supermarket indicator or the score. These additions and the methodology and validation report will follow.
 
 The livability score is a project-specific analytical index. It is not an official measure of residential quality
 and is not intended to apply to other cities, other data or other purposes without re-evaluation (see section 4.1).
@@ -53,7 +53,7 @@ Berlin boundary polygon.
   come from the original console output of the download and inspection, not from a committed run log (see
   section 6).
 - **Inside the boundary.** All 85,442 buildings lie fully within the Berlin administrative boundary; none crosses
-  it. The Step 3 validation checked this in EPSG:25833 when the dataset was created, and checked it again when the
+  it. The apartment data validation checked this in EPSG:25833 when the dataset was created, and checked it again when the
   final version was saved. Either script stops without saving if any building lies outside.
 - **Other residential tags are not included,** for example `building=residential` or `building=yes`. Their
   frequency was examined with `scripts/livability_berlin/inspection/step3c_tag_counts.py`.
@@ -73,20 +73,19 @@ Berlin boundary polygon.
 ## 3. Indicator selection and methodology
 
 Five raw indicators are stored for every building, one attribute each. This section covers only how each raw
-indicator is built. Combining them into a composite score is a separate step (Step 6, section 4).
+indicator is built. Combining them into a composite score is a separate calculation (section 4).
 
 **About the selection rationale.** Each indicator below has a "livability aspect" line. It states the project's
-own analytical reason for including that indicator. These reasons are not requirements explicitly prescribed by
-the course.
+own analytical reason for including that indicator.
 
 **About the 800 m radius.** The two count indicators use an 800 m radius. This is the analysis parameter selected
 for this project. It is applied as a straight-line buffer, not as a walking distance or walking time.
 
 **Rules common to all indicators:**
 
-- **Amenity classification (Step 4).** Every downloaded feature is kept in `berlin_amenities_v2.gpkg`. A `keep`
+- **Amenity classification.** Every downloaded feature is kept in `berlin_amenities_v2.gpkg`. A `keep`
   flag and an `exclude_reason` record any exclusion; nothing is deleted.
-- **Duplicate flags (Step 4).** Possible duplicates are flagged but **not removed**:
+- **Duplicate flags.** Possible duplicates are flagged but **not removed**:
   - **strong candidate:** a named node inside a polygon with the same category and normalised name;
   - **possible:** same-name nodes within 25 m, or a named polygon inside a same-name polygon of the same category;
   - **unnamed features** are never matched.
@@ -104,13 +103,13 @@ for this project. It is applied as a straight-line buffer, not as a walking dist
 | `school_dist_m` | Distance to nearest school | Metres | Lower |
 | `supermarket_dist_m` | Distance to nearest supermarket | Metres | Lower |
 
-### 3.1 Parks within 800 m (`parks_800m`, Step 5.1)
+### 3.1 Parks within 800 m (`parks_800m`)
 
 - **Livability aspect:** access to public green space for recreation and leisure.
 - **OSM data:** `leisure=park`, Berlin + 1 km, retrieved 24 Dec 2026 (overpass-api.de).
 - **Included:** park polygons (Polygon/MultiPolygon) with `keep = True`: 2,776 of the 2,816 downloaded parks.
 - **Excluded:**
-  - **33 private parks:** parks with `access=private` or `access=no` (Step 4).
+  - **33 private parks:** parks with `access=private` or `access=no`.
   - **Park nodes are not counted** (7 retained nodes). Of these, 4 are parts or labels of existing park polygons,
     1 is a mis-tagged waterway sign and 1 is the entrance of a non-public club. Counting nodes would mostly
     double-count parks already reached.
@@ -136,7 +135,7 @@ for this project. It is applied as a straight-line buffer, not as a walking dist
   - **Small polygons count individually.** Each retained park polygon counts once regardless of its size, so an
     area with many small park polygons can reach a high count (see finding 3 in section 4.7).
 
-### 3.2 Restaurants and cafes within 800 m (`restaurants_cafes_800m`, Step 5.2)
+### 3.2 Restaurants and cafes within 800 m (`restaurants_cafes_800m`)
 
 - **Livability aspect:** everyday local amenities and neighbourhood activity.
 - **OSM data:** `amenity=restaurant` and `amenity=cafe`, Berlin + 1 km, retrieved 24 Dec 2026 (overpass-api.de).
@@ -156,7 +155,7 @@ for this project. It is applied as a straight-line buffer, not as a walking dist
   - **Concentration:** counts are heavily concentrated in central districts, so the distribution is very skewed.
   - **Uneven mapping:** OSM completeness for gastronomy varies across the city.
 
-### 3.3 Distance to nearest public transport (`public_transport_dist_m`, Step 5.3)
+### 3.3 Distance to nearest public transport (`public_transport_dist_m`)
 
 - **Livability aspect:** access to mobility without a car.
 - **OSM data,** Berlin + 1 km, retrieved 25 Dec 2026 (overpass.private.coffee):
@@ -165,7 +164,7 @@ for this project. It is applied as a straight-line buffer, not as a walking dist
   - `public_transport=platform|station`
 
   The download held 16,710 features.
-- **Classification (Step 4):**
+- **Classification:**
   - **Role:** each feature gets a role of station, platform, stop or entrance.
   - **Modes:** bus, tram, U-Bahn and S-Bahn, taken from the tags.
   - **Exclusions (58 features):** 45 with lifecycle tags (for example `disused:*`, `construction`), 8 with
@@ -195,7 +194,7 @@ for this project. It is applied as a straight-line buffer, not as a walking dist
   - **Platforms, not entrances:** distance is measured to platforms and stops, not to the entrances people walk to.
   - **Straight line:** distance is not measured along walking routes.
 
-### 3.4 Distance to nearest school (`school_dist_m`, Step 5.4)
+### 3.4 Distance to nearest school (`school_dist_m`)
 
 - **Livability aspect:** access to education for households with children.
 - **OSM data:** `amenity=school`, retrieved 25 Dec 2026 (overpass-api.de). The download covered Berlin + 1 km
@@ -221,13 +220,13 @@ for this project. It is applied as a straight-line buffer, not as a walking dist
   - **Capacity and catchment areas are ignored.**
   - **Distance is measured to the school grounds edge,** not to an entrance.
 
-### 3.5 Distance to nearest supermarket (`supermarket_dist_m`, Step 5.5)
+### 3.5 Distance to nearest supermarket (`supermarket_dist_m`)
 
 - **Livability aspect:** access to everyday grocery shopping.
 - **OSM data:** `shop=supermarket`, retrieved 25 Dec 2026 (overpass-api.de). The download covered Berlin + 1 km
   (1,454 features), extended to Berlin + 3 km (101 more).
 - **Included:** 1,551 supermarkets with `keep = True`.
-- **Excluded:** 4 features with `disused:` lifecycle tags (Step 4).
+- **Excluded:** 4 features with `disused:` lifecycle tags.
 - **Definition:** the straight-line distance from the building point to the nearest supermarket geometry. That is
   the store outline, or 0 if the point lies inside it; for supermarkets mapped as points, the node itself.
 - **Coverage check:** for every building, the nearest supermarket must be no farther away than the edge of the
@@ -246,9 +245,9 @@ for this project. It is applied as a straight-line buffer, not as a walking dist
     left out.
   - **Store size, price level and opening hours are ignored.**
 
-## 4. Composite livability score (Step 6)
+## 4. Composite livability score
 
-Step 6 combines the five raw indicators from section 3 into one score per building, from 0 to 100. No indicator
+The livability score calculation combines the five raw indicators from section 3 into one score per building, from 0 to 100. No indicator
 is recalculated or changed.
 
 - **Script:** `scripts/livability_berlin/livability_score.py`
@@ -393,8 +392,8 @@ analytical method: the stored score always uses equal weights and the 800 m coun
 - **Leave one out (5 scenarios):** one indicator is dropped and the other four are weighted 0.25 each.
 - **Counts and distances balanced:** parks and restaurants/cafes 0.25 each, the three distances 1/6 each, so that
   counts and distances each weigh 50 %.
-- **500 m instead of 800 m:** both counts are recalculated in memory with a 500 m radius, using exactly the Step
-  5.1 and 5.2 counting rules. Each gets its own P5/P95 (parks 1 / 12, restaurants and cafes 0 / 103). Before the
+- **500 m instead of 800 m:** both counts are recalculated in memory with a 500 m radius, using exactly the
+  counting rules of the two count indicators (sections 3.1 and 3.2). Each gets its own P5/P95 (parks 1 / 12, restaurants and cafes 0 / 103). Before the
   500 m counts are used, the same code recalculates the 800 m counts and checks that they reproduce the stored
   indicators exactly. The 500 m counts are not stored as indicators.
 
@@ -465,9 +464,9 @@ Some safeguards are shared by the indicator scripts and the scoring script; othe
   that all earlier attributes and geometries are unchanged.
 - **Read-back.** The output GeoPackage is read back and compared with the calculated values before it is released.
 - **Records.**
-  - Every indicator GeoPackage and the Step 6 GeoPackage have a `processing_metadata` layer and a spot-check layer.
-  - Steps 5.3 to 5.5 and Step 6 also store their checks in a `validation_checks` layer.
-  - Steps 5.2 to 5.5 and Step 6 have a copy of the console output (`*_run_log.txt`).
+  - Every indicator GeoPackage and the score GeoPackage have a `processing_metadata` layer and a spot-check layer.
+  - The three distance indicators and the score also store their checks in a `validation_checks` layer.
+  - All indicators except parks, and the score, have a copy of the console output (`*_run_log.txt`).
 
 **Indicator scripts only:**
 
@@ -485,7 +484,7 @@ Some safeguards are shared by the indicator scripts and the scoring script; othe
 - **Independent recalculation.** The normalised values and the score are each recalculated by a second method.
 - **Spot checks.** The score of six buildings is recalculated by hand from the stored thresholds, without the
   brute-force facility search used for the indicators.
-- **Additional records.** The Step 6 GeoPackage also stores the normalisation thresholds
+- **Additional records.** The score GeoPackage also stores the normalisation thresholds
   (`normalisation_parameters`), the sensitivity results (`score_sensitivity`) and the score spot checks
   (`spotchecks_score`).
 
@@ -508,12 +507,12 @@ Some safeguards are shared by the indicator scripts and the scoring script; othe
   - **Ranking sensitivity:** individual quintile assignments depend on the indicator set and the radius
     (section 4.7).
 - **Missing logs.**
-  - The Step 2-4 scripts were run from a temporary working folder and have been recovered (see
+  - The data acquisition scripts were run from a temporary working folder and have been recovered (see
     `scripts/livability_berlin/acquisition/README.md`).
-  - Steps 2-3 printed to the console only, so no run logs exist for them.
-  - Step 5.1 (parks) has no saved run log and no `validation_checks` layer. Its spot checks and parameters are
+  - The boundary and apartment-building scripts printed to the console only, so no run logs exist for them.
+  - The parks indicator has no saved run log and no `validation_checks` layer. Its spot checks and parameters are
     stored in its GeoPackage (`spotchecks_parks_800m`, `park_node_review`, `processing_metadata`).
-  - Step 5.2 (restaurants and cafes) has a run log but no `validation_checks` layer.
+  - The restaurants and cafes indicator has a run log but no `validation_checks` layer.
 - **Absolute paths.** The scripts contain absolute Windows paths and must be adapted before running on another
   machine.
 
@@ -565,12 +564,12 @@ repository was created after the earlier milestones were complete, and no commit
 
 | Milestone | Completed | Status |
 |---|---|---|
-| Berlin boundary and apartment-building acquisition (Steps 2-3) | 24 Dec 2026 | Complete |
-| OSM amenity acquisition and processing (Step 4) | 25 Dec 2026 | Complete |
-| Indicator calculations (Steps 5.1-5.5) | 25-26 Dec 2026 | Complete |
-| Web map frontend (Leaflet; indicators 5.1-5.4) | 26 Dec 2026 | Complete |
+| Berlin boundary and apartment-building acquisition | 24 Dec 2026 | Complete |
+| OSM amenity acquisition and processing | 25 Dec 2026 | Complete |
+| Spatial accessibility indicators (all five) | 25-26 Dec 2026 | Complete |
+| Web map frontend (Leaflet; parks, restaurants and cafes, public transport, schools) | 26 Dec 2026 | Complete |
 | Repository setup | 26 Dec 2026 | Complete |
-| Scoring methodology and implementation (Step 6) | 26 Dec 2026 | Complete |
+| Livability score methodology and calculation | 26 Dec 2026 | Complete |
 | Validation and sensitivity analysis of the score | 26 Dec 2026 | Complete |
 | Score in the web map frontend | - | Planned |
 | Final report and map outputs | - | Planned |
@@ -582,17 +581,17 @@ README.md, LICENSE, environment.yml, .gitignore, .gitattributes
 docs/                                  methodology and validation report (planned:
                                        docs/livability_methodology_validation.pdf)
 scripts/livability_berlin/
-  acquisition/                         Steps 2-4: boundary, apartments, amenities (recovered as run)
-  inspection/                          Steps 2-3: diagnostic and inspection scripts (not part of the pipeline)
-  indicator_*.py                       Steps 5.1-5.5: one script per indicator
-  livability_score.py                  Step 6: normalisation, score and sensitivity analysis
+  acquisition/                         data acquisition: boundary, apartments, amenities (recovered as run)
+  inspection/                          boundary and apartment diagnostics and inspection (not part of the pipeline)
+  indicator_*.py                       spatial accessibility indicators: one script per indicator
+  livability_score.py                  normalisation, score and sensitivity analysis
   export_web_data.py                   GeoPackage -> GeoJSON for the web frontend
 outputs/livability_berlin/
-  *_run_log.txt                        console output of Steps 5.2-5.5, Step 6 and the web export
+  *_run_log.txt                        console output of the indicators (except parks), the score and the web export
                                        (web_export_run_log.txt)
   *_spotcheck_map.html                 manual spot-check maps (Folium, OpenStreetMap tiles)
   berlin_boundary_map.html             boundary inspection map
-  acquisition_logs/                    run logs of the Step 4 acquisition scripts
+  acquisition_logs/                    run logs of the amenity acquisition scripts
   web/                                 Leaflet frontend (HTML, CSS, JS, config, small data files)
 ```
 
@@ -652,20 +651,21 @@ Read "Input checksums" and "Existing outputs" below before running any script.
    4. `indicator_school_dist.py`
    5. `indicator_supermarket_dist.py`
 5. **Calculate the score.** Run `livability_score.py`.
-6. **Export the web data.** Run `export_web_data.py`. The current export covers indicators 5.1-5.4 only. It reads
-   the Step 5.4 GeoPackage and the Berlin boundary, so it can run any time after `indicator_school_dist.py` and does
-   not depend on Step 5.5 or Step 6.
+6. **Export the web data.** Run `export_web_data.py`. The current export covers four indicators only (parks,
+   restaurants and cafes, public transport, schools). It reads the GeoPackage written by `indicator_school_dist.py`
+   and the Berlin boundary, so it can run any time after that script and does not depend on the supermarket indicator
+   or the livability score.
 
 **Input checksums.** The indicator scripts, `livability_score.py` and `export_web_data.py` check the MD5 checksums of
-their input datasets against the accepted versions and stop if one differs. The acquisition scripts (Steps 2-4) do
+their input datasets against the accepted versions and stop if one differs. The acquisition scripts do
 not check input checksums, and `indicator_parks_800m.py` does not check the boundary file, which it uses only to choose a
 spot-check building.
 
 This prevents silent changes to validated results, but it also limits what a rerun can do:
 
 - **Reproducing the accepted results from the input snapshot.** Place the three files listed in section 10 in
-  `data/livability_berlin/`, skip the acquisition scripts (step 3 above) and start with step 4. These files are the
-  only external data needed, but they are the direct input of Step 5.1 only. Every later script also reads the
+  `data/livability_berlin/`, skip the acquisition scripts (item 3 above) and start with item 4. These files are the
+  only external data needed, but they are the direct input of `indicator_parks_800m.py` only. Every later script also reads the
   GeoPackage written by an earlier one:
 
   | Script | GeoPackage it needs from an earlier step (in `outputs/livability_berlin/`) |
@@ -706,7 +706,7 @@ All paths are relative to `outputs/livability_berlin/`. To rerun scripts safely:
 
 1. **Use a separate clone,** and set `PROJECT` and `DATA` to that clone, so the validated results stay untouched.
 2. **Use a new, empty working folder** for raw downloads. `step3a_download.py` replaces an earlier raw file there, and
-   the Step 4 download scripts reuse earlier ones.
+   the amenity download scripts reuse earlier ones.
 3. **Move the existing files to a backup folder; do not delete them.** For example, in PowerShell from the root of the
    separate clone:
 
