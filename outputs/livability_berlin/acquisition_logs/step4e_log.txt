@@ -1,0 +1,62 @@
+=== Validation before writing ===
+  parks: feature count PASS, kept + excluded = total PASS, tags match query PASS, no empty PASS, all valid PASS, CRS 4326 PASS, unique OSM ids PASS, intersect study area 1km PASS, excluded have reason PASS, required attributes non-null PASS
+  restaurants_cafes: feature count PASS, kept + excluded = total PASS, tags match query PASS, no empty PASS, all valid PASS, CRS 4326 PASS, unique OSM ids PASS, intersect study area 1km PASS, excluded have reason PASS, required attributes non-null PASS
+  public_transport: feature count PASS, kept + excluded = total PASS, tags match query PASS, no empty PASS, all valid PASS, CRS 4326 PASS, unique OSM ids PASS, intersect study area 1km PASS, excluded have reason PASS, required attributes non-null PASS
+  schools: feature count PASS, kept + excluded = total PASS, tags match query PASS, no empty PASS, all valid PASS, CRS 4326 PASS, unique OSM ids PASS, intersect study area 3km PASS, excluded have reason PASS, required attributes non-null PASS, source_download set PASS
+  supermarkets: feature count PASS, kept + excluded = total PASS, tags match query PASS, no empty PASS, all valid PASS, CRS 4326 PASS, unique OSM ids PASS, intersect study area 3km PASS, excluded have reason PASS, required attributes non-null PASS, source_download set PASS
+
+Written: i:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\data\livability_berlin\berlin_amenities_v2.gpkg | layers: [['study_area_1km', 'Polygon'], ['study_area_3km', 'Polygon'], ['parks', 'Unknown'], ['restaurants_cafes', 'Unknown'], ['public_transport', 'Unknown'], ['schools', 'Unknown'], ['supermarkets', 'Unknown'], ['download_metadata', None]]
+
+=== Validation after re-reading ===
+  parks (re-read): feature count PASS, kept + excluded = total PASS, tags match query PASS, no empty PASS, all valid PASS, CRS 4326 PASS, unique OSM ids PASS, intersect study area 1km PASS, excluded have reason PASS, required attributes non-null PASS
+    identical to in-memory: True
+    identical to v1 layer (attributes + geometry): True
+  restaurants_cafes (re-read): feature count PASS, kept + excluded = total PASS, tags match query PASS, no empty PASS, all valid PASS, CRS 4326 PASS, unique OSM ids PASS, intersect study area 1km PASS, excluded have reason PASS, required attributes non-null PASS
+    identical to in-memory: True
+    identical to v1 layer (attributes + geometry): True
+  public_transport (re-read): feature count PASS, kept + excluded = total PASS, tags match query PASS, no empty PASS, all valid PASS, CRS 4326 PASS, unique OSM ids PASS, intersect study area 1km PASS, excluded have reason PASS, required attributes non-null PASS
+    identical to in-memory: True
+    identical to v1 layer (attributes + geometry): True
+  schools (re-read): feature count PASS, kept + excluded = total PASS, tags match query PASS, no empty PASS, all valid PASS, CRS 4326 PASS, unique OSM ids PASS, intersect study area 3km PASS, excluded have reason PASS, required attributes non-null PASS, source_download set PASS
+    identical to in-memory: True
+    v1 records preserved (ids, geometry, metadata, keep/exclude): True
+  supermarkets (re-read): feature count PASS, kept + excluded = total PASS, tags match query PASS, no empty PASS, all valid PASS, CRS 4326 PASS, unique OSM ids PASS, intersect study area 3km PASS, excluded have reason PASS, required attributes non-null PASS, source_download set PASS
+    identical to in-memory: True
+    v1 records preserved (ids, geometry, metadata, keep/exclude): True
+  study_area_1km (re-read): 1 feature | EPSG:4326 | valid True | area_km2 1092.14
+  study_area_3km (re-read): 1 feature | EPSG:4326 | valid True | area_km2 1446.19
+  download_metadata (re-read): 7 rows | identical: True
+  school_de re-read: from school:de 18 | from school:DE 49 | conflicts 0 | both tag columns present: True
+
+=== Merge report ===
+  schools: {'v1_records': 1126, 'download_3km': 1233, 'already_in_v1': 1126, 'appended_new': 107, 'merged_total': 1233, 'v1_records_absent_from_3km_download': 0, 'common_records_geometry_changed_(v1_kept)': 0, 'v1_records_whose_dup_status_changed_after_merge': 0}
+  supermarkets: {'v1_records': 1454, 'download_3km': 1555, 'already_in_v1': 1454, 'appended_new': 101, 'merged_total': 1555, 'v1_records_absent_from_3km_download': 0, 'common_records_geometry_changed_(v1_kept)': 0, 'v1_records_whose_dup_status_changed_after_merge': 0}
+  schools: retained 1233 | excluded 0 {} | inside Berlin 1078 | by source {'1km': 1126, '3km_extension': 107}
+    dup_status: {'none': 1220, 'possible': 10, 'strong_candidate': 3}
+  supermarkets: retained 1551 | excluded 4 {'lifecycle_tag:disused:shop': 2, 'lifecycle_tag:disused:self_checkout': 1, 'lifecycle_tag:disused:name': 1} | inside Berlin 1380 | by source {'1km': 1454, '3km_extension': 101}
+    dup_status: {'none': 1552, 'strong_candidate': 2, 'possible': 1}
+
+=== school_de ===
+  {'from school:de': 18, 'from school:DE (gap fill)': 49, 'both present': 0, 'conflicting non-empty': 0, 'no value': 1166} | tag values consistent with raw 1 km columns: True
+  values: {'Grundschule': 39, 'Gymnasium': 15, 'Integrierte Sekundarschule': 5, 'Oberschule': 2, 'Berufsschule': 1, 'Lyzeum': 1, 'Förderschule': 1, 'Waldorfschule': 1, 'Integrierte Sekundarschule mit gymnasialer Oberstufe': 1, 'Fachschule': 1}
+
+=== download_metadata ===
+          category  buffer_m                     overpass_server  retrieved    osm_timestamp_min    osm_timestamp_max  n_responses
+            parks      1000         https://overpass-api.de/api 2026-12-24 2026-12-24T21:34:39Z 2026-12-24T21:34:39Z            1
+restaurants_cafes      1000         https://overpass-api.de/api 2026-12-24 2026-12-24T21:38:50Z 2026-12-24T21:38:50Z            1
+ public_transport      1000 https://overpass.private.coffee/api 2026-12-25 2026-12-25T08:05:19Z 2026-12-25T08:05:19Z            1
+          schools      1000         https://overpass-api.de/api 2026-12-25 2026-12-25T08:13:10Z 2026-12-25T08:13:10Z            1
+     supermarkets      1000         https://overpass-api.de/api 2026-12-25 2026-12-25T08:15:33Z 2026-12-25T08:15:33Z            1
+          schools      3000         https://overpass-api.de/api 2026-12-25 2026-12-25T09:24:19Z 2026-12-25T09:24:19Z            1
+     supermarkets      3000         https://overpass-api.de/api 2026-12-25 2026-12-25T09:25:20Z 2026-12-25T09:25:20Z            1
+
+=== Coverage diagnostic (v2, nothing saved) ===
+  public_transport  study area 1km | facilities  15630 | min dist to edge  1009 m | nearest median   137 m, max  1541 m | unresolved 0 | unreliable 0
+  schools           study area 3km | facilities   1233 | min dist to edge  3016 m | nearest median   217 m, max  2247 m | unresolved 0 | unreliable 0
+    previous unreliable cases: 29 | matched 29 | now reliable 29 | nearest distance got shorter: 0
+    examples: [{'osm_element': 'way', 'osm_id': 109470425, 'nearest_1km_m': 1263.0, 'nearest_v2_m': 1263.0, 'dist_to_edge_v2': 3926.0, 'reliable_v2': True}, {'osm_element': 'way', 'osm_id': 109470445, 'nearest_1km_m': 1381.0, 'nearest_v2_m': 1381.0, 'dist_to_edge_v2': 3981.0, 'reliable_v2': True}, {'osm_element': 'way', 'osm_id': 109470450, 'nearest_1km_m': 1255.0, 'nearest_v2_m': 1255.0, 'dist_to_edge_v2': 4019.0, 'reliable_v2': True}, {'osm_element': 'way', 'osm_id': 109470483, 'nearest_1km_m': 1233.0, 'nearest_v2_m': 1233.0, 'dist_to_edge_v2': 3948.0, 'reliable_v2': True}, {'osm_element': 'way', 'osm_id': 109470490, 'nearest_1km_m': 1217.0, 'nearest_v2_m': 1217.0, 'dist_to_edge_v2': 4018.0, 'reliable_v2': True}]
+  supermarkets      study area 3km | facilities   1551 | min dist to edge  3016 m | nearest median   233 m, max  2222 m | unresolved 0 | unreliable 0
+    previous unreliable cases: 105 | matched 105 | now reliable 105 | nearest distance got shorter: 0
+    examples: [{'osm_element': 'relation', 'osm_id': 11010830, 'nearest_1km_m': 1597.0, 'nearest_v2_m': 1597.0, 'dist_to_edge_v2': 3587.0, 'reliable_v2': True}, {'osm_element': 'relation', 'osm_id': 11010831, 'nearest_1km_m': 1548.0, 'nearest_v2_m': 1548.0, 'dist_to_edge_v2': 3705.0, 'reliable_v2': True}, {'osm_element': 'way', 'osm_id': 14128003, 'nearest_1km_m': 1116.0, 'nearest_v2_m': 1116.0, 'dist_to_edge_v2': 3422.0, 'reliable_v2': True}, {'osm_element': 'way', 'osm_id': 14128039, 'nearest_1km_m': 1135.0, 'nearest_v2_m': 1135.0, 'dist_to_edge_v2': 3387.0, 'reliable_v2': True}, {'osm_element': 'way', 'osm_id': 14128081, 'nearest_1km_m': 1157.0, 'nearest_v2_m': 1157.0, 'dist_to_edge_v2': 3353.0, 'reliable_v2': True}]
+
+RESULT: ALL RE-READ CHECKS PASSED

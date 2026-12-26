@@ -1,0 +1,138 @@
+public_transport: restored OSM id node/5250030091 ('Stadtmitte'), which carried tag id='H'
+Schools raw columns matching school:de (case-insensitive): ['school:DE', 'school:de_dup']
+school_de populated from school:de (school:de_dup): 17 | from School:de (gap fill): 0 | both present: 0 | conflicting non-empty: 0
+=== Validation before writing ===
+  parks: feature count = raw download PASS, kept + excluded = downloaded PASS, every feature matches query tags PASS, no empty geometries PASS, no invalid geometries PASS, CRS EPSG:4326 PASS, unique OSM ids PASS, all intersect study area PASS, every excluded has a reason PASS
+  restaurants_cafes: feature count = raw download PASS, kept + excluded = downloaded PASS, every feature matches query tags PASS, no empty geometries PASS, no invalid geometries PASS, CRS EPSG:4326 PASS, unique OSM ids PASS, all intersect study area PASS, every excluded has a reason PASS
+  public_transport: feature count = raw download PASS, kept + excluded = downloaded PASS, every feature matches query tags PASS, no empty geometries PASS, no invalid geometries PASS, CRS EPSG:4326 PASS, unique OSM ids PASS, all intersect study area PASS, every excluded has a reason PASS
+  schools: feature count = raw download PASS, kept + excluded = downloaded PASS, every feature matches query tags PASS, no empty geometries PASS, no invalid geometries PASS, CRS EPSG:4326 PASS, unique OSM ids PASS, all intersect study area PASS, every excluded has a reason PASS
+  supermarkets: feature count = raw download PASS, kept + excluded = downloaded PASS, every feature matches query tags PASS, no empty geometries PASS, no invalid geometries PASS, CRS EPSG:4326 PASS, unique OSM ids PASS, all intersect study area PASS, every excluded has a reason PASS
+
+Written: i:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\data\livability_berlin\berlin_amenities.gpkg | layers: [['study_area_1km', 'Polygon'], ['parks', 'Unknown'], ['restaurants_cafes', 'Unknown'], ['public_transport', 'Unknown'], ['schools', 'Unknown'], ['supermarkets', 'Unknown']]
+
+=== Validation after re-reading ===
+  parks (re-read): feature count = raw download PASS, kept + excluded = downloaded PASS, every feature matches query tags PASS, no empty geometries PASS, no invalid geometries PASS, CRS EPSG:4326 PASS, unique OSM ids PASS, all intersect study area PASS, every excluded has a reason PASS
+    ids and geometries identical to in-memory layer: True | geometry types stored: {'Polygon': 2749, 'MultiPolygon': 60, 'Point': 7}
+  restaurants_cafes (re-read): feature count = raw download PASS, kept + excluded = downloaded PASS, every feature matches query tags PASS, no empty geometries PASS, no invalid geometries PASS, CRS EPSG:4326 PASS, unique OSM ids PASS, all intersect study area PASS, every excluded has a reason PASS
+    ids and geometries identical to in-memory layer: True | geometry types stored: {'Point': 7212, 'Polygon': 342}
+  public_transport (re-read): feature count = raw download PASS, kept + excluded = downloaded PASS, every feature matches query tags PASS, no empty geometries PASS, no invalid geometries PASS, CRS EPSG:4326 PASS, unique OSM ids PASS, all intersect study area PASS, every excluded has a reason PASS
+    ids and geometries identical to in-memory layer: True | geometry types stored: {'Point': 8971, 'LineString': 6756, 'Polygon': 981, 'MultiPolygon': 2}
+  schools (re-read): feature count = raw download PASS, kept + excluded = downloaded PASS, every feature matches query tags PASS, no empty geometries PASS, no invalid geometries PASS, CRS EPSG:4326 PASS, unique OSM ids PASS, all intersect study area PASS, every excluded has a reason PASS
+    ids and geometries identical to in-memory layer: True | geometry types stored: {'Polygon': 997, 'Point': 118, 'MultiPolygon': 11}
+  supermarkets (re-read): feature count = raw download PASS, kept + excluded = downloaded PASS, every feature matches query tags PASS, no empty geometries PASS, no invalid geometries PASS, CRS EPSG:4326 PASS, unique OSM ids PASS, all intersect study area PASS, every excluded has a reason PASS
+    ids and geometries identical to in-memory layer: True | geometry types stored: {'Point': 901, 'Polygon': 553}
+  study_area_1km (re-read): 1 feature | EPSG:4326 | area_km2 1092.14 | valid True
+
+=== Counts per layer ===
+
+parks: downloaded 2816 | retained 2783 | excluded 33 {'access_private_or_no': 33}
+  inside Berlin 2693 | edge ring only 123
+  element x geometry: {'MultiPolygon': {'node': 0, 'relation': 60, 'way': 0}, 'Point': {'node': 7, 'relation': 0, 'way': 0}, 'Polygon': {'node': 0, 'relation': 118, 'way': 2631}}
+  dup_status (all features): {'none': 2813, 'possible': 3} | among retained: {'none': 2780, 'possible': 3}
+  unnamed features: 2125
+  osm_timestamp: 2026-12-24T21:34:39Z | server: https://overpass-api.de/api | retrieved: 2026-12-24
+  duplicate candidate pairs: 3 -> {'possible': 3}; first 8:
+  status          feature feature_name            other  other_name  distance_m
+possible relation/3100000  Oberseepark     way/26040203 Oberseepark         0.0
+possible     way/26040203  Oberseepark relation/3100000 Oberseepark         0.0
+possible    way/386923425  Koppenplatz    way/572780302 Koppenplatz         0.0
+
+restaurants_cafes: downloaded 7554 | retained 7554 | excluded 0 {}
+  inside Berlin 7371 | edge ring only 183
+  element x geometry: {'Point': {'node': 7212, 'relation': 0, 'way': 0}, 'Polygon': {'node': 0, 'relation': 1, 'way': 341}}
+  dup_status (all features): {'none': 7540, 'possible': 11, 'strong_candidate': 3} | among retained: {'none': 7540, 'possible': 11, 'strong_candidate': 3}
+  unnamed features: 54
+  osm_timestamp: 2026-12-24T21:38:50Z | server: https://overpass-api.de/api | retrieved: 2026-12-24
+  duplicate candidate pairs: 14 -> {'possible': 11, 'strong_candidate': 3}; first 8:
+          status          feature             feature_name            other               other_name  distance_m  food_type
+strong_candidate node/12087237273                    H1990    way/309058033                    H1990         0.0 restaurant
+strong_candidate node/13930612311            The Jamerican    way/109077279            The Jamerican         0.0 restaurant
+        possible node/11629658989           Mother's Heart   node/866042090           Mother's Heart         6.2 restaurant
+        possible  node/5672974710      Trattoria Da Gianni  node/2466173920      Trattoria Da Gianni         7.8 restaurant
+        possible node/10574559821                    Cobui  node/4149887215                    Cobui        19.5 restaurant
+        possible node/14400481501               Birkenhain  node/6325584809               Birkenhain        12.0 restaurant
+        possible node/13061813901 Manon Brasserie Nouvelle node/10792875957 Manon Brasserie Nouvelle         2.3 restaurant
+        possible node/12309309152                     Kush node/12192283011                     Kush         1.0 restaurant
+
+public_transport: downloaded 16710 | retained 16652 | excluded 58 {'lifecycle_tag:disused:ref:BVG': 29, 'station_miniature': 8, 'usage_tourism': 5, 'lifecycle_tag:disused:public_transport': 4, 'lifecycle_tag:construction': 3, 'lifecycle_tag:disused:highway': 2, 'lifecycle_tag:disused': 2, 'lifecycle_tag:disused:railway': 2, 'lifecycle_tag:disused:name': 2, 'lifecycle_tag:disused:local_ref': 1}
+  inside Berlin 15584 | edge ring only 1126
+  element x geometry: {'LineString': {'node': 0, 'relation': 0, 'way': 6756}, 'MultiPolygon': {'node': 0, 'relation': 2, 'way': 0}, 'Point': {'node': 8971, 'relation': 0, 'way': 0}, 'Polygon': {'node': 0, 'relation': 265, 'way': 716}}
+  dup_status (all features): {'none': 14840, 'possible': 1578, 'strong_candidate': 292} | among retained: {'none': 14794, 'possible': 1571, 'strong_candidate': 287}
+  unnamed features: 296
+  osm_timestamp: 2026-12-25T08:05:19Z | server: https://overpass.private.coffee/api | retrieved: 2026-12-25
+  duplicate candidate pairs: 2153 -> {'possible': 1861, 'strong_candidate': 292}; first 8:
+          status       feature     feature_name             other       other_name  distance_m
+strong_candidate node/21302157       Tiergarten  relation/5617634       Tiergarten         0.0
+strong_candidate node/21385751 Storkower Straße relation/11764675 Storkower Straße         0.0
+strong_candidate node/21487225  Jannowitzbrücke  relation/5708491  Jannowitzbrücke         0.0
+strong_candidate node/26124376          Westend relation/11764889          Westend         0.0
+strong_candidate node/26904717       Heerstraße relation/11765683       Heerstraße         0.0
+strong_candidate node/26943869      Pichelsberg relation/11765520      Pichelsberg         0.0
+strong_candidate node/26969275 Hohenzollerndamm relation/11764807 Hohenzollerndamm         0.0
+strong_candidate node/27528155         Bellevue  relation/5615768         Bellevue         0.0
+
+schools: downloaded 1126 | retained 1126 | excluded 0 {}
+  inside Berlin 1078 | edge ring only 48
+  element x geometry: {'MultiPolygon': {'node': 0, 'relation': 11, 'way': 0}, 'Point': {'node': 118, 'relation': 0, 'way': 0}, 'Polygon': {'node': 0, 'relation': 29, 'way': 968}}
+  dup_status (all features): {'none': 1113, 'possible': 10, 'strong_candidate': 3} | among retained: {'none': 1113, 'possible': 10, 'strong_candidate': 3}
+  unnamed features: 47
+  osm_timestamp: 2026-12-25T08:13:10Z | server: https://overpass-api.de/api | retrieved: 2026-12-25
+  duplicate candidate pairs: 13 -> {'possible': 10, 'strong_candidate': 3}; first 8:
+          status         feature                    feature_name         other                      other_name  distance_m
+strong_candidate  node/360713397         Jenaplanschule Neukölln way/124476858         Jenaplanschule Neukölln         0.0
+strong_candidate node/9215908289             Grundschule am Berg way/515634908             Grundschule am Berg         0.0
+strong_candidate node/9979138924                City-Grundschule  way/55387635                City-Grundschule         0.0
+        possible   relation/7127        Georg-Schlesinger-Schule way/121296686        Georg-Schlesinger-Schule         0.0
+        possible relation/404313          Theodor-Haubach-Schule way/282907299          Theodor-Haubach-Schule         0.0
+        possible    way/23368595    Benjamin-Franklin-Oberschule   way/8073110    Benjamin-Franklin-Oberschule         0.0
+        possible    way/40606372 Christoph-Földerich-Grundschule way/286355986 Christoph-Földerich-Grundschule         0.0
+        possible    way/46769919         Toulouse-Lautrec-Schule  way/24608194         Toulouse-Lautrec-Schule         0.0
+
+supermarkets: downloaded 1454 | retained 1450 | excluded 4 {'lifecycle_tag:disused:shop': 2, 'lifecycle_tag:disused:self_checkout': 1, 'lifecycle_tag:disused:name': 1}
+  inside Berlin 1380 | edge ring only 74
+  element x geometry: {'Point': {'node': 901, 'relation': 0, 'way': 0}, 'Polygon': {'node': 0, 'relation': 3, 'way': 550}}
+  dup_status (all features): {'none': 1451, 'strong_candidate': 2, 'possible': 1} | among retained: {'none': 1447, 'strong_candidate': 2, 'possible': 1}
+  unnamed features: 4
+  osm_timestamp: 2026-12-25T08:15:33Z | server: https://overpass-api.de/api | retrieved: 2026-12-25
+  duplicate candidate pairs: 3 -> {'strong_candidate': 2, 'possible': 1}; first 8:
+          status          feature feature_name          other other_name  distance_m
+strong_candidate  node/3772659942         Rewe way/1549274263       Rewe         0.0
+strong_candidate node/12172596308         Aldi  way/141527927       Aldi         0.0
+        possible node/12843181844         Lidl node/420448903       Lidl        16.1
+
+Parks nested_in_park (retained): 29 | area m2 (retained polygons): {'count': 2776.0, 'mean': 18662.0, 'std': 75226.0, 'min': 9.0, '25%': 1812.0, '50%': 4688.0, '75%': 11201.0, 'max': 1801676.0}
+  nested examples: [{'osm_element': 'relation', 'osm_id': 3100000, 'name': 'Oberseepark', 'area_m2': 93238.2}, {'osm_element': 'relation', 'osm_id': 8726424, 'name': None, 'area_m2': 313759.6}, {'osm_element': 'relation', 'osm_id': 15969268, 'name': 'Voltaireterrasse', 'area_m2': 532.5}, {'osm_element': 'way', 'osm_id': 18116355, 'name': None, 'area_m2': 1048.1}, {'osm_element': 'way', 'osm_id': 18118449, 'name': None, 'area_m2': 7778.6}, {'osm_element': 'way', 'osm_id': 18274955, 'name': None, 'area_m2': 1519.1}]
+
+=== Public transport (retained) ===
+pt_role x pt_class:
+ pt_role                          entrance  platform  station  stop    All
+pt_class                                                                 
+bus                                     0     13130        2     0  13132
+bus;tram                                0       169        0     7    176
+rail_entrance_generic                  90         0        0     0     90
+sbahn                                   0       174      146     0    320
+train_only_or_unclassified_rail         0        97       31     0    128
+tram                                    0       698       47   848   1593
+ubahn                                 702       228      178     0   1108
+ubahn;sbahn                             0         2        1     0      3
+unclassified                            0        45       57     0    102
+All                                   792     14543      462   855  16652
+U-Bahn: entrance: 702 (inside 702); platform: 230 (inside 230); station: 179 (inside 179)
+S-Bahn: platform: 176 (inside 167); station: 147 (inside 138)
+Tram: platform: 867 (inside 845); station: 47 (inside 47); stop: 855 (inside 836)
+Bus: platform: 13299 (inside 12277); station: 2 (inside 2); stop: 7 (inside 7)
+U-Bahn station features inside Berlin: 179 | distinct names: 176
+S-Bahn station features inside Berlin: 138 | distinct names: 137
+use_for_distance: 15630 of 16710
+Platforms found only via railway=platform: 15 (of which mode-classified: 0)
+Platforms found only via highway=platform: 2 (of which mode-classified: 1)
+Unclassified (retained) by role: {'station': 57, 'platform': 45}
+  sample: [{'osm_element': 'node', 'osm_id': 36420983, 'name': 'Fähre Burchardi', 'railway': None, 'highway': None, 'public_transport': 'station'}, {'osm_element': 'node', 'osm_id': 36431288, 'name': 'Tegelort', 'railway': None, 'highway': None, 'public_transport': 'station'}, {'osm_element': 'node', 'osm_id': 36715888, 'name': 'Fährstation Lindwerder', 'railway': None, 'highway': None, 'public_transport': 'station'}, {'osm_element': 'node', 'osm_id': 247745855, 'name': 'Hakenfelde', 'railway': None, 'highway': None, 'public_transport': 'station'}, {'osm_element': 'node', 'osm_id': 258912746, 'name': 'Anlegestelle Greenwichpromenade', 'railway': None, 'highway': None, 'public_transport': 'station'}, {'osm_element': 'node', 'osm_id': 258979275, 'name': 'Saatwinkel', 'railway': None, 'highway': None, 'public_transport': 'station'}, {'osm_element': 'node', 'osm_id': 259002462, 'name': None, 'railway': None, 'highway': None, 'public_transport': 'station'}, {'osm_element': 'node', 'osm_id': 259007286, 'name': 'Schulfarm Insel Scharfenberg (Landseite)', 'railway': None, 'highway': None, 'public_transport': 'station'}]
+No mode tags but network/operator mentions S-Bahn/U-Bahn (review only): 0 []
+train_only_or_unclassified_rail: {'platform': 97, 'station': 31} | names: ['Potsdam Medienstadt Babelsberg', 'Berlin Zoologischer Garten', 'Berlin-Lichtenberg', 'Berlin Alexanderplatz', 'Albrechtshof', 'Berlin-Charlottenburg', 'Berlin Südkreuz', 'Berlin-Wannsee', 'Berlin Gesundbrunnen', 'Berlin Friedrichstraße', 'Berlin-Hohenschönhausen', 'Berlin Jungfernheide']
+Entrances by type: {'ubahn_entrance': 702, 'rail_entrance_generic': 90}
+
+Schools school:de top values: {'Grundschule': 10, 'Gymnasium': 4, 'Lyzeum': 1, 'Förderschule': 1, 'Oberschule': 1} | isced_level non-null: 92
+Supermarkets top brands: {'Edeka': 185, 'Lidl': 150, 'Aldi Nord': 144, 'Rewe': 144, 'Netto Marken-Discount': 133, 'Penny': 78, 'Denns BioMarkt': 51, 'Netto': 51}
+
+DONE

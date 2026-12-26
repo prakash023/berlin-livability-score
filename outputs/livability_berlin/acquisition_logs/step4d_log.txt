@@ -1,0 +1,6 @@
+schools: 1233 features in 456s from https://overpass-api.de/api
+   renamed case-clashing columns: {'school:de': 'school:de_dup'}
+   meta: {'category': 'schools', 'buffer_m': 3000, 'tags': {'amenity': 'school'}, 'overpass_server': 'https://overpass-api.de/api', 'retrieved': '2026-12-25', 'n_responses': 1, 'osm_timestamp_min': '2026-12-25T09:24:19Z', 'osm_timestamp_max': '2026-12-25T09:24:19Z', 'responses_without_timestamp': 0}
+supermarkets: 1555 features in 80s from https://overpass-api.de/api
+   meta: {'category': 'supermarkets', 'buffer_m': 3000, 'tags': {'shop': 'supermarket'}, 'overpass_server': 'https://overpass-api.de/api', 'retrieved': '2026-12-25', 'n_responses': 1, 'osm_timestamp_min': '2026-12-25T09:25:20Z', 'osm_timestamp_max': '2026-12-25T09:25:20Z', 'responses_without_timestamp': 0}
+exit=0

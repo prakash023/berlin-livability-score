@@ -1,0 +1,129 @@
+0. Pre-flight
+  [PASS] input checksum berlin_apartments_parks_restaurants_pt.gpkg = 8a1b660da4ff1fc92bf6a7b598af0bbe
+  [PASS] input checksum berlin_amenities_v2.gpkg = 3c17478ecff734d55564dd4752dea95f
+1. Input validation
+  [PASS] apartments: 85,442 features
+  [PASS] apartments: CRS EPSG:4326
+  [PASS] apartments: all Polygon/MultiPolygon
+  [PASS] apartments: no empty geometries
+  [PASS] apartments: all geometries valid
+  [PASS] apartments: unique OSM ids
+  [PASS] apartments: parks_800m present, int, no nulls
+  [PASS] apartments: restaurants_cafes_800m present, int, no nulls
+  [PASS] apartments: public_transport_dist_m present, float, no nulls
+  [PASS] apartments: school_dist_m not yet present
+  [PASS] schools: 1,233 features
+  [PASS] schools: CRS EPSG:4326
+  [PASS] schools: no empty geometries
+  [PASS] schools: all geometries valid
+  [PASS] schools: unique OSM ids
+  [PASS] schools: all amenity = school
+  [PASS] schools: all keep = True
+  [PASS] schools: all in_3km_download = True
+  [PASS] schools: source 1km = 1126, 3km_extension = 107
+  [PASS] schools: literal '<NA>' in exclude_reason only in the 107 3 km extension rows (no effect: keep = True)
+  [PASS] unflagged schools have no partner fields
+  [PASS] flagged candidates: 3 strong, 10 possible
+  [PASS] flagged candidates have partner element and id
+  [PASS] partner ids are whole numbers
+  [PASS] every partner exists in the layer (element + id)
+  [PASS] flagged features that are another candidate's partner: 0
+  [PASS] candidates whose partner is not eligible: 0
+  [PASS] duplicate sensitivity excludes exactly 13 features
+  [PASS] no excluded feature is any candidate's partner
+  [PASS] every excluded feature's partner is eligible and kept
+  [PASS] name-pattern set (sensitivity c): exactly 13 features
+  [PASS] study_area_3km: one polygon, EPSG:4326
+2. CRS transformation and points (EPSG:25833, metres)
+  [PASS] building points: CRS EPSG:25833
+  [PASS] schools: CRS EPSG:25833
+  [PASS] study area: transformed to EPSG:25833
+  [PASS] representative point lies inside its building
+  [PASS] all building points inside study_area_3km
+3. Nearest school
+  [PASS] every building has a nearest school
+  buildings with tied nearest schools (same distance): 343
+4. Independent checks
+  [PASS] STRtree: no school closer than distance - 1 mm (every building)
+  [PASS] STRtree: every building has a school within distance + 1 mm
+  [PASS] direct distance to recorded school = stored distance (< 1e-6 m)
+  [PASS] coverage: nearest distance <= distance to study_area_3km edge (all buildings)
+  distance to study-area edge: min 3016 m | nearest distance: max 2247.0 m
+5. Result validation
+  [PASS] one value per building
+  [PASS] no missing values
+  [PASS] float dtype
+  [PASS] finite
+  [PASS] non-negative
+  summary (m): {'buildings': 85442, 'min': 0.0, 'median': 216.91, 'mean': 259.23, 'max': 2247.0}
+  distribution: {'0-<250': 49499, '250-<500': 27097, '500-<750': 6725, '750-<1000': 1573, '1000-<1500': 493, '1500-<2000': 48, '>=2000': 7}
+  nearest school geometry: {'Polygon': 80534, 'Point': 4171, 'MultiPolygon': 737}
+  buildings whose nearest school is outside Berlin: 249 (from the 3 km extension: 0)
+  distance exactly 0 (point inside school grounds): 42
+    way/23853115 inside way/234463934 (Evangelische Schule Berlin-Mitte, Polygon)
+    way/24514659 inside way/643934454 (Berlin Cosmopolitan School, Polygon)
+    way/27160158 inside way/40955696 (Diesterweg-Gymnasium, Polygon)
+    way/28511629 inside way/283101938 (Heinrich-Böll-Oberschule, Polygon)
+    way/30300545 inside way/57769527 (nan, Polygon)
+    way/42298785 inside way/267236686 (Rudolf-Wissell-Grundschule, Polygon)
+    way/42555106 inside way/53809054 (Waldhaus im FEZ, Polygon)
+    way/57687264 inside way/121821490 (Joan-Miró-Grundschule, Polygon)
+    way/72509828 inside way/121105167 (Katholische Herz-Jesu Schule, Polygon)
+    way/76717197 inside way/121173258 (Trelleborg-Schule, Polygon)
+  largest distances:
+    way/164084132 at (13.62965, 52.39716): 2247.0 m to way/24278013 (Humboldt-Grundschule)
+    way/164084109 at (13.63064, 52.39692): 2238.2 m to way/24278013 (Humboldt-Grundschule)
+    way/164084117 at (13.62933, 52.39702): 2227.2 m to way/24278013 (Humboldt-Grundschule)
+    way/307439008 at (13.63623, 52.39426): 2103.6 m to way/157745235 (Schmöckwitzer Insel-Schule)
+    way/191654854 at (13.69014, 52.45198): 2100.5 m to way/52243561 (Schule an den Püttbergen)
+6. Sensitivity (separate school sets; the stored indicator uses all 1,233 schools)
+  [PASS] sensitivity (a) school set = 1233 - 13
+  [PASS] sensitivity a_duplicates_excluded: distances only longer or unchanged
+  a_duplicates_excluded: {'buildings_changed': 0, 'mean_change_m': 0.0, 'largest_increase_m': 0.0, 'min': 0.0, 'median': 216.91, 'mean': 259.23, 'max': 2247.0, 'features_excluded': 13}
+  [PASS] sensitivity b_school_representative_point: distances only longer or unchanged
+  b_school_representative_point: {'buildings_changed': 81270, 'mean_change_m': 64.353, 'largest_increase_m': 319.35, 'min': 0.0, 'median': 280.45, 'mean': 323.58, 'max': 2334.7}
+  [PASS] sensitivity (c) school set = 1233 - 13
+  [PASS] sensitivity c_name_pattern_excluded: distances only longer or unchanged
+  c_name_pattern_excluded: {'buildings_changed': 614, 'mean_change_m': 0.632, 'largest_increase_m': 865.83, 'min': 0.0, 'median': 217.72, 'mean': 259.86, 'max': 2247.0, 'features_excluded': 13, 'nearest_is_name_match': 614}
+7. Manual spot checks (brute force: distance to all 1,233 school geometries, no spatial index)
+  [PASS] spot-check building way/23748038 found exactly once
+  [PASS] spot-check building way/698917550 found exactly once
+  [PASS] spot-check building way/674298153 found exactly once
+  [PASS] spot-check building way/279533042 found exactly once
+  no building has a nearest school from the 3 km extension - using one whose nearest school is outside Berlin
+  buildings whose nearest school is a point: 4,171
+  [PASS] spot check 'central (Alexanderplatz)': manual 259.750 m = calculated 259.750 m, nearest way/234463934
+  [PASS] spot check 'outer (Marzahn-Hellersdorf)': manual 193.689 m = calculated 193.689 m, nearest way/121240847
+  [PASS] spot check 'inner west (Charlottenburg)': manual 199.815 m = calculated 199.815 m, nearest way/37559666
+  [PASS] spot check 'boundary area (closest to city boundary)': manual 377.675 m = calculated 377.675 m, nearest way/25310181
+  [PASS] spot check 'largest distance': manual 2246.995 m = calculated 2246.995 m, nearest way/24278013
+  [PASS] spot check 'nearest school outside Berlin': manual 803.346 m = calculated 803.346 m, nearest way/1172042664
+  [PASS] spot check 'nearest school is a point': manual 0.788 m = calculated 0.788 m, nearest node/2232813894
+                                   check osm_element     osm_id       lon       lat  school_dist_m  manual_dist_m  match  nearest_school                             nearest_name nearest_geom_type  nearest_inside_berlin nearest_source_download  n_tied  dist_to_study_area_edge_m  reliable
+                central (Alexanderplatz)         way   23748038 13.410515 52.523327        259.750        259.750   True   way/234463934         Evangelische Schule Berlin-Mitte           Polygon                   True                     1km       1                    14129.9      True
+             outer (Marzahn-Hellersdorf)         way  698917550 13.600320 52.535913        193.689        193.689   True   way/121240847           Wolfgang-Amadeus-Mozart-Schule           Polygon                   True                     1km       1                     4285.2      True
+             inner west (Charlottenburg)         way  674298153 13.304657 52.504373        199.815        199.815   True    way/37559666                       Paula-Fürst-Schule           Polygon                   True                     1km       1                    14087.8      True
+boundary area (closest to city boundary)         way  279533042 13.350286 52.403334        377.675        377.675   True    way/25310181        ehem. Gustav-Heinemann-Oberschule           Polygon                   True                     1km       1                     3376.3      True
+                        largest distance         way  164084132 13.629654 52.397159       2246.995       2246.995   True    way/24278013                     Humboldt-Grundschule           Polygon                  False                     1km       1                     5859.0      True
+           nearest school outside Berlin         way 1319989028 13.127948 52.549216        803.346        803.346   True  way/1172042664 Geschwister Scholl Grundschule Falkensee           Polygon                  False                     1km       1                     3033.7      True
+               nearest school is a point         way  342996143 13.420145 52.493560          0.788          0.788   True node/2232813894         Hermann-Hesse-Gymnasium (Haus 3)             Point                   True                     1km       1                    14011.1      True
+8. Writing temporary outputs
+9. Validating temporary outputs
+  [PASS] output: feature count
+  [PASS] output: CRS EPSG:4326
+  [PASS] output: geometries identical to Step 5.3 input
+  [PASS] output: all Step 5.3 attributes identical (incl. parks_800m, restaurants_cafes_800m, public_transport_dist_m)
+  [PASS] output: school_dist_m identical to calculated, float, no nulls
+  [PASS] output: school_nearest re-read (one row per building, same ids and distances)
+  [PASS] output: spot-check table re-read
+  [PASS] output: metadata re-read
+  [PASS] map: written with Mapnik tiles and all spot-check layers
+  [PASS] input unchanged after run: berlin_apartments_parks_restaurants_pt.gpkg
+  [PASS] input unchanged after run: berlin_amenities_v2.gpkg
+  [PASS] output layers present (before validation_checks is written)
+  [PASS] validation_checks re-read: 77 rows, all PASS
+10. Final outputs:
+   I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\outputs\livability_berlin\berlin_apartments_parks_restaurants_pt_school.gpkg
+   I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\outputs\livability_berlin\school_dist_spotcheck_map.html
+  checks: 78 (77 recorded in validation_checks)
+RESULT: ALL CHECKS PASSED

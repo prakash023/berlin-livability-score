@@ -1,0 +1,122 @@
+0. Pre-flight
+  [PASS] input checksum berlin_apartments_parks_restaurants_800m.gpkg = acec19fd25e03c0233919673cf8f7854
+  [PASS] input checksum berlin_amenities_v2.gpkg = 3c17478ecff734d55564dd4752dea95f
+1. Input validation
+  [PASS] apartments: 85,442 features
+  [PASS] apartments: CRS EPSG:4326
+  [PASS] apartments: all Polygon/MultiPolygon
+  [PASS] apartments: no empty geometries
+  [PASS] apartments: all geometries valid
+  [PASS] apartments: unique OSM ids
+  [PASS] apartments: parks_800m present, integer, no nulls
+  [PASS] apartments: restaurants_cafes_800m present, integer, no nulls
+  [PASS] apartments: public_transport_dist_m not yet present
+  [PASS] public_transport: 16,710 features
+  [PASS] public_transport: CRS EPSG:4326
+  [PASS] public_transport: no empty geometries
+  [PASS] public_transport: all geometries valid
+  [PASS] public_transport: unique OSM ids
+  [PASS] eligible facilities (use_for_distance = True): 15,630
+  [PASS] eligible: all keep = True
+  [PASS] eligible: pt_role only platform/stop/station (no entrances)
+  [PASS] eligible: at least one explicit mode (bus/tram/U-Bahn/S-Bahn)
+  [PASS] U-Bahn entrances with keep = True: 702
+  [PASS] U-Bahn entrances with keep = False (under construction, not used): 3
+  [PASS] U-Bahn entrances are not among the eligible facilities
+  [PASS] eligible unflagged features have no partner fields
+  [PASS] eligible flagged candidates: 1,737
+  [PASS] flagged candidates have partner element and id
+  [PASS] partner ids are whole numbers
+  [PASS] every partner exists in the layer (element + id)
+  [PASS] flagged features that are another candidate's partner (kept): 149
+  [PASS] candidates whose partner is not eligible (kept): 10
+  [PASS] of these, not already kept as a partner: 8
+  [PASS] duplicate sensitivity excludes exactly 1,580 features
+  [PASS] no excluded feature is any candidate's partner
+  [PASS] every excluded feature's partner is eligible and kept
+  [PASS] study_area_1km: one polygon, EPSG:4326
+2. CRS transformation and points (EPSG:25833, metres)
+  [PASS] building points: CRS EPSG:25833
+  [PASS] facilities: CRS EPSG:25833
+  [PASS] study area: transformed to EPSG:25833
+  [PASS] representative point lies inside its building
+  [PASS] all building points inside study_area_1km
+3. Nearest eligible facility
+  [PASS] every building has a nearest facility
+  buildings with tied nearest facilities (same distance): 7,177
+4. Independent checks
+  [PASS] STRtree: no eligible facility closer than distance - 1 mm (every building)
+  [PASS] STRtree: every building has a facility within distance + 1 mm
+  [PASS] direct distance to recorded facility = stored distance (< 1e-6 m)
+  [PASS] coverage: nearest distance <= distance to study-area edge (all buildings)
+  distance to study-area edge: min 1009 m | nearest distance: max 1540.6 m
+5. Result validation
+  [PASS] one value per building
+  [PASS] no missing values
+  [PASS] float dtype
+  [PASS] finite
+  [PASS] non-negative
+  summary (m): {'buildings': 85442, 'min': 0.0, 'median': 136.53, 'mean': 152.83, 'max': 1540.62}
+  distribution: {'0-<100': 28146, '100-<200': 34994, '200-<300': 15814, '300-<500': 6013, '500-<800': 460, '800-<1000': 10, '>=1000': 5}
+  nearest facility pt_class: {'bus': 65379, 'tram': 9454, 'ubahn': 5519, 'sbahn': 2818, 'bus;tram': 2266, 'ubahn;sbahn': 6}
+  nearest facility pt_role: {'platform': 84511, 'stop': 841, 'station': 90}
+  nearest facility geometry: {'LineString': 55213, 'Point': 18246, 'Polygon': 11877, 'MultiPolygon': 106}
+  buildings whose nearest facility is outside Berlin: 77
+  distance exactly 0: 1 | under 1 m: 1
+    way/548317333: 0.000 m to way/176273294 (Mendelssohn-Bartholdy-Park, ubahn, platform, Polygon)
+  largest distances:
+    way/23162726 at (13.23507, 52.49277): 1540.6 m to way/391880784 (Scholzplatz, bus)
+    way/54894563 at (13.45150, 52.61973): 1302.2 m to relation/11786230 (nan, sbahn)
+    way/54894548 at (13.45012, 52.61856): 1288.9 m to way/396876792 (Hans-Schumacher-Straße, bus)
+    way/198362490 at (13.53459, 52.46885): 1129.2 m to way/180311879 (Hegemeisterweg, tram)
+    way/42552355 at (13.53317, 52.46911): 1032.3 m to way/180311879 (Hegemeisterweg, tram)
+6. Sensitivity (separate facility sets; the stored indicator uses all 15,630 eligible)
+  [PASS] sensitivity (a) facility set = eligible - 1,580
+  [PASS] sensitivity a_duplicates_excluded: distances only longer or unchanged
+  a_duplicates_excluded: {'buildings_changed': 881, 'mean_change_m': 0.035, 'largest_increase_m': 14.66, 'min': 0.0, 'median': 136.56, 'mean': 152.87, 'max': 1540.62, 'features_excluded': 1580}
+  [PASS] sensitivity b_facility_representative_point: distances only longer or unchanged
+  b_facility_representative_point: {'buildings_changed': 47265, 'mean_change_m': 5.187, 'largest_increase_m': 112.64, 'min': 6.14, 'median': 141.75, 'mean': 158.02, 'max': 1543.55}
+  [PASS] sensitivity (c) facility set = eligible + 702 U-Bahn entrances
+  [PASS] sensitivity c_with_ubahn_entrances: distances only shorter or unchanged
+  c_with_ubahn_entrances: {'buildings_changed': 4173, 'mean_change_m': -0.75, 'largest_decrease_m': 134.91, 'min': 0.0, 'median': 135.79, 'mean': 152.08, 'max': 1540.62, 'features_added': 702, 'nearest_is_entrance': 4173}
+7. Manual spot checks (brute force: distance to all 15,630 eligible geometries, no spatial index)
+  [PASS] spot-check building way/23748038 found exactly once
+  [PASS] spot-check building way/698917550 found exactly once
+  [PASS] spot-check building way/674298153 found exactly once
+  [PASS] spot-check building way/279533042 found exactly once
+  buildings whose nearest facility is a line/polygon: 67,196
+  [PASS] spot check 'central (Alexanderplatz)': manual 11.042 m = calculated 11.042 m, nearest way/757729592
+  [PASS] spot check 'outer (Marzahn-Hellersdorf)': manual 220.857 m = calculated 220.857 m, nearest way/388702003
+  [PASS] spot check 'inner west (Charlottenburg)': manual 52.309 m = calculated 52.309 m, nearest way/391923287
+  [PASS] spot check 'boundary area (closest to city boundary)': manual 184.602 m = calculated 184.602 m, nearest way/617849912
+  [PASS] spot check 'largest distance': manual 1540.624 m = calculated 1540.624 m, nearest way/391880784
+  [PASS] spot check 'nearest facility outside Berlin': manual 531.860 m = calculated 531.860 m, nearest node/13979667346
+  [PASS] spot check 'nearest facility is a line/polygon': manual 206.107 m = calculated 206.107 m, nearest relation/11781104
+                                   check osm_element    osm_id       lon       lat  public_transport_dist_m  manual_dist_m  match  nearest_facility                     nearest_name nearest_pt_class nearest_pt_role nearest_geom_type  nearest_inside_berlin  n_tied  dist_to_study_area_edge_m  reliable
+                central (Alexanderplatz)         way  23748038 13.410515 52.523327                   11.042         11.042   True     way/757729592 S+U Alexanderplatz/Memhardstraße              bus        platform        LineString                   True       1                    11335.0      True
+             outer (Marzahn-Hellersdorf)         way 698917550 13.600320 52.535913                  220.857        220.857   True     way/388702003                    U Hellersdorf              bus        platform        LineString                   True       1                     2220.1      True
+             inner west (Charlottenburg)         way 674298153 13.304657 52.504373                   52.309         52.309   True     way/391923287  S Charlottenburg/Gervinusstraße              bus        platform        LineString                   True       1                    10804.3      True
+boundary area (closest to city boundary)         way 279533042 13.350286 52.403334                  184.602        184.602   True     way/617849912                Stadtrandsiedlung              bus        platform        LineString                   True       1                     1009.1      True
+                        largest distance         way  23162726 13.235069 52.492773                 1540.624       1540.624   True     way/391880784                      Scholzplatz              bus        platform        LineString                   True       1                     6283.3      True
+         nearest facility outside Berlin         way 311931008 13.615845 52.377112                  531.860        531.860   True  node/13979667346                      S Eichwalde              bus        platform             Point                  False       2                     1018.8      True
+      nearest facility is a line/polygon         way 139497357 13.330972 52.432550                  206.107        206.107   True relation/11781104                              NaN            sbahn        platform           Polygon                   True       1                     3782.6      True
+8. Writing temporary outputs
+9. Validating temporary outputs
+  [PASS] output: feature count
+  [PASS] output: CRS EPSG:4326
+  [PASS] output: geometries identical to Step 5.2 input
+  [PASS] output: all Step 5.2 attributes identical (incl. parks_800m, restaurants_cafes_800m)
+  [PASS] output: public_transport_dist_m identical to calculated, float, no nulls
+  [PASS] output: public_transport_nearest re-read (one row per building, same ids and distances)
+  [PASS] output: spot-check table re-read
+  [PASS] output: metadata re-read
+  [PASS] map: written with Mapnik tiles and all spot-check layers
+  [PASS] input unchanged after run: berlin_apartments_parks_restaurants_800m.gpkg
+  [PASS] input unchanged after run: berlin_amenities_v2.gpkg
+  [PASS] output layers present (before validation_checks is written)
+  [PASS] validation_checks re-read: 78 rows, all PASS
+10. Final outputs:
+   I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\outputs\livability_berlin\berlin_apartments_parks_restaurants_pt.gpkg
+   I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\outputs\livability_berlin\public_transport_dist_spotcheck_map.html
+  checks: 79 (78 recorded in validation_checks)
+RESULT: ALL CHECKS PASSED

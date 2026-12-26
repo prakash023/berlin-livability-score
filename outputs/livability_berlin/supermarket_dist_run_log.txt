@@ -1,0 +1,129 @@
+0. Pre-flight
+  [PASS] input checksum berlin_apartments_parks_restaurants_pt_school.gpkg = 1a19c7e0f1442818c67718d028990994
+  [PASS] input checksum berlin_amenities_v2.gpkg = 3c17478ecff734d55564dd4752dea95f
+1. Input validation
+  [PASS] apartments: 85,442 features
+  [PASS] apartments: CRS EPSG:4326
+  [PASS] apartments: all Polygon/MultiPolygon
+  [PASS] apartments: no empty geometries
+  [PASS] apartments: all geometries valid
+  [PASS] apartments: unique OSM ids
+  [PASS] apartments: parks_800m present, int, no nulls
+  [PASS] apartments: restaurants_cafes_800m present, int, no nulls
+  [PASS] apartments: public_transport_dist_m present, float, no nulls
+  [PASS] apartments: school_dist_m present, float, no nulls
+  [PASS] apartments: supermarket_dist_m not yet present
+  [PASS] supermarkets: 1,555 features
+  [PASS] supermarkets: CRS EPSG:4326
+  [PASS] supermarkets: no empty geometries
+  [PASS] supermarkets: all geometries valid
+  [PASS] supermarkets: unique OSM ids
+  [PASS] supermarkets: all shop = supermarket
+  [PASS] supermarkets: all in_3km_download = True
+  [PASS] supermarkets: source 1km = 1454, 3km_extension = 101
+  [PASS] supermarkets: keep = True 1551, keep = False 4
+  [PASS] supermarkets: every keep = False row has an exclude_reason starting 'lifecycle_tag:disused'
+  [PASS] supermarkets: no exclude_reason on keep = True rows
+  [PASS] eligible supermarkets: source 1km = 1450, 3km_extension = 101
+  [PASS] unflagged supermarkets have no partner fields
+  [PASS] flagged candidates: 2 strong, 1 possible
+  [PASS] flagged candidates have partner element and id
+  [PASS] partner ids are whole numbers
+  [PASS] every partner exists in the layer (element + id)
+  [PASS] flagged features that are another candidate's partner: 0
+  [PASS] candidates whose partner is not eligible: 0
+  [PASS] duplicate sensitivity excludes exactly 3 features
+  [PASS] no excluded feature is any candidate's partner
+  [PASS] every excluded feature's partner is eligible and kept
+  [PASS] study_area_3km: one polygon, EPSG:4326
+2. CRS transformation and points (EPSG:25833, metres)
+  [PASS] building points: CRS EPSG:25833
+  [PASS] supermarkets: CRS EPSG:25833
+  [PASS] study area: transformed to EPSG:25833
+  [PASS] representative point lies inside its building
+  [PASS] all building points inside study_area_3km
+3. Nearest supermarket
+  [PASS] every building has a nearest supermarket
+  buildings with tied nearest supermarkets (same distance): 130
+4. Independent checks
+  [PASS] STRtree: no supermarket closer than distance - 1 mm (every building)
+  [PASS] STRtree: every building has a supermarket within distance + 1 mm
+  [PASS] direct distance to recorded supermarket = stored distance (< 1e-6 m)
+  [PASS] coverage: nearest distance <= distance to study_area_3km edge (all buildings)
+  distance to study-area edge: min 3016 m | nearest distance: max 2222.3 m
+5. Result validation
+  [PASS] one value per building
+  [PASS] no missing values
+  [PASS] float dtype
+  [PASS] finite
+  [PASS] non-negative
+  summary (m): {'buildings': 85442, 'min': 0.0, 'median': 233.23, 'mean': 275.36, 'max': 2222.31}
+  distribution: {'0-<250': 46415, '250-<500': 30187, '500-<750': 6447, '750-<1000': 1660, '1000-<1500': 634, '1500-<2000': 94, '>=2000': 5}
+  nearest supermarket geometry: {'Point': 53559, 'Polygon': 31883}
+  buildings whose nearest supermarket is outside Berlin: 354 (from the 3 km extension: 0)
+  distance exactly 0 (point inside a supermarket polygon): 4
+    way/22989611 inside way/1586313064 (REWE, Polygon)
+    way/146254140 inside way/1429504461 (LEDO, Polygon)
+    way/153709348 inside way/153709348 (Denns BioMarkt, Polygon)
+    way/218972334 inside way/133729908 (Baraka Supermarkt, Polygon)
+  [PASS] way/153709348 (apartment building that is itself a supermarket): distance 0
+  largest distances:
+    relation/19759957 at (13.39280, 52.61870): 2222.3 m to way/235698970 (Netto Marken-Discount)
+    way/164084132 at (13.62965, 52.39716): 2172.8 m to way/111253359 (Rewe)
+    way/164084117 at (13.62933, 52.39702): 2169.0 m to way/111253359 (Rewe)
+    way/294648326 at (13.39020, 52.61826): 2144.3 m to way/474904447 (Lidl)
+    way/164084109 at (13.63064, 52.39692): 2119.9 m to way/111253359 (Rewe)
+6. Sensitivity (separate supermarket sets; the stored indicator uses the 1,551 eligible supermarkets)
+  [PASS] sensitivity (a) supermarket set = 1551 - 3
+  [PASS] sensitivity a_duplicates_excluded: distances only longer or unchanged
+  a_duplicates_excluded: {'buildings_changed': 8, 'mean_change_m': 0.001, 'largest_increase_m': 12.77, 'min': 0.0, 'median': 233.23, 'mean': 275.36, 'max': 2222.31, 'features_excluded': 3}
+  [PASS] sensitivity b_supermarket_representative_point: distances only longer or unchanged
+  b_supermarket_representative_point: {'buildings_changed': 31882, 'mean_change_m': 9.247, 'largest_increase_m': 111.93, 'min': 0.0, 'median': 241.85, 'mean': 284.61, 'max': 2240.56}
+  [PASS] sensitivity (c) supermarket set = 1551 + 4
+  [PASS] sensitivity c_disused_included: distances only shorter or unchanged
+  c_disused_included: {'buildings_changed': 241, 'mean_change_m': -0.616, 'largest_decrease_m': 785.35, 'min': 0.0, 'median': 232.87, 'mean': 274.74, 'max': 2222.31, 'features_added': 4}
+7. Manual spot checks (brute force: distance to all 1,551 supermarket geometries, no spatial index)
+  [PASS] spot-check building way/23748038 found exactly once
+  [PASS] spot-check building way/698917550 found exactly once
+  [PASS] spot-check building way/674298153 found exactly once
+  [PASS] spot-check building way/279533042 found exactly once
+  no building has a nearest supermarket from the 3 km extension - using one whose nearest is outside Berlin
+  buildings whose nearest supermarket is a Point: 53,559
+  buildings whose nearest supermarket is a Polygon: 31,883
+  [PASS] spot check 'central (Alexanderplatz)': manual 140.310 m = calculated 140.310 m, nearest node/1816817789
+  [PASS] spot check 'outer (Marzahn-Hellersdorf)': manual 136.306 m = calculated 136.306 m, nearest node/3021118316
+  [PASS] spot check 'inner west (Charlottenburg)': manual 173.517 m = calculated 173.517 m, nearest node/2324410164
+  [PASS] spot check 'boundary area (closest to city boundary)': manual 573.587 m = calculated 573.587 m, nearest node/11609888307
+  [PASS] spot check 'largest distance': manual 2222.311 m = calculated 2222.311 m, nearest way/235698970
+  [PASS] spot check 'nearest supermarket outside Berlin': manual 542.794 m = calculated 542.794 m, nearest way/47323728
+  [PASS] spot check 'nearest supermarket is a point': manual 0.354 m = calculated 0.354 m, nearest node/1863559158
+  [PASS] spot check 'nearest supermarket is a polygon': manual 0.000 m = calculated 0.000 m, nearest way/1586313064
+                                   check osm_element    osm_id       lon       lat  supermarket_dist_m  manual_dist_m  match nearest_supermarket          nearest_name         nearest_brand nearest_geom_type  nearest_inside_berlin nearest_source_download  n_tied  dist_to_study_area_edge_m  reliable
+                central (Alexanderplatz)         way  23748038 13.410515 52.523327             140.310        140.310   True     node/1816817789               Go Asia               Go Asia             Point                   True                     1km       1                    14129.9      True
+             outer (Marzahn-Hellersdorf)         way 698917550 13.600320 52.535913             136.306        136.306   True     node/3021118316                    NP                    NP             Point                   True                     1km       1                     4285.2      True
+             inner west (Charlottenburg)         way 674298153 13.304657 52.504373             173.517        173.517   True     node/2324410164          Elmas Market                   NaN             Point                   True                     1km       1                    14087.8      True
+boundary area (closest to city boundary)         way 279533042 13.350286 52.403334             573.587        573.587   True    node/11609888307 nah und gut Janoschek                 EDEKA             Point                   True                     1km       1                     3376.3      True
+                        largest distance    relation  19759957 13.392796 52.618704            2222.311       2222.311   True       way/235698970 Netto Marken-Discount Netto Marken-Discount           Polygon                  False                     1km       1                     5198.3      True
+      nearest supermarket outside Berlin         way  27534176 13.284857 52.660086             542.794        542.794   True        way/47323728 Netto Marken-Discount Netto Marken-Discount           Polygon                  False                     1km       1                     3033.9      True
+          nearest supermarket is a point         way  96830343 13.433138 52.531194               0.354          0.354   True     node/1863559158                  Lekr                   NaN             Point                   True                     1km       1                    12445.8      True
+        nearest supermarket is a polygon         way  22989611 13.374138 52.506110               0.000          0.000   True      way/1586313064                  REWE                  Rewe           Polygon                   True                     1km       1                    14851.9      True
+8. Writing temporary outputs
+9. Validating temporary outputs
+  [PASS] output: feature count
+  [PASS] output: CRS EPSG:4326
+  [PASS] output: geometries identical to Step 5.4 input
+  [PASS] output: all Step 5.4 attributes identical (incl. parks_800m, restaurants_cafes_800m, public_transport_dist_m, school_dist_m)
+  [PASS] output: supermarket_dist_m identical to calculated, float, no nulls
+  [PASS] output: supermarket_nearest re-read (one row per building, same ids and distances)
+  [PASS] output: spot-check table re-read
+  [PASS] output: metadata re-read
+  [PASS] map: written with Mapnik tiles and all spot-check layers
+  [PASS] input unchanged after run: berlin_apartments_parks_restaurants_pt_school.gpkg
+  [PASS] input unchanged after run: berlin_amenities_v2.gpkg
+  [PASS] output layers present (before validation_checks is written)
+  [PASS] validation_checks re-read: 81 rows, all PASS
+10. Final outputs:
+   I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\outputs\livability_berlin\berlin_apartments_parks_restaurants_pt_school_supermarket.gpkg
+   I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\outputs\livability_berlin\supermarket_dist_spotcheck_map.html
+  checks: 82 (81 recorded in validation_checks)
+RESULT: ALL CHECKS PASSED

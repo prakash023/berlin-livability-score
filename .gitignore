@@ -1,0 +1,32 @@
+# Berlin Livability Score repository.
+# This folder also holds other course exercises: everything is ignored by default and only the
+# Berlin livability files are re-included below.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/environment.yml
+!/docs/
+!/scripts/
+/scripts/*
+!/scripts/livability_berlin/
+!/outputs/
+/outputs/*
+!/outputs/livability_berlin/
+
+# Large or regenerable outputs (rebuilt by the scripts; final results are published as GitHub Release assets)
+outputs/livability_berlin/*.gpkg
+outputs/livability_berlin/berlin_apartments_map.html
+outputs/livability_berlin/berlin_amenities_map.html
+outputs/livability_berlin/web/data/apartments.geojson
+
+# Local CARTO basemap key (never commit)
+outputs/livability_berlin/web/config/basemap.local.json
+
+# Temporary files and caches
+*__tmp*
+__pycache__/
+*.pyc
+*.bak
+.ipynb_checkpoints/

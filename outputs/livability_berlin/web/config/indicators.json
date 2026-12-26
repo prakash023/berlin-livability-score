@@ -1,0 +1,68 @@
+{
+  "title": "Livability of apartment buildings in Berlin",
+  "palette": ["#ffffcc", "#a1dab4", "#41b6c4", "#2c7fb8", "#253494"],
+  "palette_name": "ColorBrewer YlGnBu (5 classes); darker always means better livability",
+  "no_data_color": "#bdbdbd",
+  "indicators": [
+    {
+      "field": "parks_800m",
+      "label": "Parks within 800 m",
+      "unit": "parks",
+      "type": "int",
+      "better": "higher",
+      "breaks": [5, 10, 15, 20],
+      "description": "Number of parks reached within 800 m straight-line distance of the building.",
+      "status": "available"
+    },
+    {
+      "field": "restaurants_cafes_800m",
+      "label": "Restaurants and cafes within 800 m",
+      "unit": "places",
+      "type": "int",
+      "better": "higher",
+      "breaks": [5, 20, 50, 150],
+      "description": "Number of restaurants and cafes within 800 m straight-line distance of the building.",
+      "status": "available"
+    },
+    {
+      "field": "public_transport_dist_m",
+      "label": "Distance to nearest public transport stop",
+      "unit": "m",
+      "type": "float",
+      "better": "lower",
+      "breaks": [100, 200, 300, 500],
+      "description": "Straight-line distance from the building to the nearest public transport stop or platform.",
+      "status": "available"
+    },
+    {
+      "field": "school_dist_m",
+      "label": "Distance to nearest school",
+      "unit": "m",
+      "type": "float",
+      "better": "lower",
+      "breaks": [250, 500, 750, 1000],
+      "description": "Straight-line distance from the building to the nearest school grounds (0 m if inside).",
+      "status": "available"
+    },
+    {
+      "field": "supermarket_dist_m",
+      "label": "Distance to nearest supermarket",
+      "unit": "m",
+      "type": "float",
+      "better": "lower",
+      "breaks": null,
+      "description": "Not yet calculated (Step 5.5). Class breaks are set after the step is accepted.",
+      "status": "pending"
+    },
+    {
+      "field": "livability_score",
+      "label": "Livability score",
+      "unit": "",
+      "type": "float",
+      "better": "higher",
+      "breaks": null,
+      "description": "Not yet calculated. Class breaks are set after the normalisation method is approved.",
+      "status": "pending"
+    }
+  ]
+}

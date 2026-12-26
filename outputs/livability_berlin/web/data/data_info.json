@@ -1,0 +1,71 @@
+{
+  "export_utc": "2026-12-26T11:35:07+00:00",
+  "script": "scripts/livability_berlin/export_web_data.py",
+  "source_gpkg": "outputs/livability_berlin/berlin_apartments_parks_restaurants_pt_school.gpkg",
+  "source_layer": "apartments",
+  "source_md5": "1a19c7e0f1442818c67718d028990994",
+  "boundary_gpkg": "data/livability_berlin/berlin_boundary.gpkg",
+  "boundary_md5": "62f43e6cd6ed59e2b8b69a67f02f27c6",
+  "config": "outputs/livability_berlin/web/config/indicators.json",
+  "config_md5": "8f7b64ffa16e5deaa55a88cd41609d28",
+  "crs": "EPSG:4326 (GeoJSON RFC 7946)",
+  "coordinate_precision": 7,
+  "coordinate_precision_note": "7 decimal places (about 1 cm), web export only; chosen because 6 decimals made 4 buildings self-intersecting; all exported geometries are valid; the GeoPackage geometry is unchanged",
+  "values_note": "indicator values exported unchanged from the GeoPackage (no rounding)",
+  "feature_count": 85442,
+  "apartments_retrieved": [
+    "2026-12-24"
+  ],
+  "indicators": [
+    {
+      "field": "parks_800m",
+      "min": 0.0,
+      "max": 43.0,
+      "mean": 12.405
+    },
+    {
+      "field": "restaurants_cafes_800m",
+      "min": 0.0,
+      "max": 347.0,
+      "mean": 57.432
+    },
+    {
+      "field": "public_transport_dist_m",
+      "min": 0.0,
+      "max": 1540.6236550278827,
+      "mean": 152.834
+    },
+    {
+      "field": "school_dist_m",
+      "min": 0.0,
+      "max": 2246.9950917049177,
+      "mean": 259.228
+    }
+  ],
+  "pending_indicators": [
+    "supermarket_dist_m",
+    "livability_score"
+  ],
+  "files": {
+    "apartments.geojson": {
+      "bytes": 64610037,
+      "md5": "3073ed6a28aca8fc6560cd97718ef1ed"
+    },
+    "berlin_boundary.geojson": {
+      "bytes": 167352,
+      "md5": "5bbd23fd347da217c1be1aa8be55d902"
+    }
+  },
+  "max_geometry_deviation_deg": 0.0,
+  "checks_passed": 41,
+  "software": {
+    "python": "3.13.15",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "geopandas": "1.1.4",
+    "shapely": "2.1.2",
+    "pyproj": "3.7.2",
+    "pyogrio": "0.12.1",
+    "gdal": "3.12.4"
+  }
+}

@@ -1,0 +1,77 @@
+/* Page layout: header on top, sidebar on the left, map filling the rest */
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: #252525;
+  background: #f7f7f7;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  padding: 10px 16px;
+  background: #253494;
+  color: #ffffff;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.app-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 0;
+}
+
+.sidebar {
+  overflow-y: auto;
+  padding: 12px;
+  border-right: 1px solid #d9d9d9;
+  background: #ffffff;
+}
+
+.panel { margin-bottom: 16px; }
+
+.panel h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #525252;
+}
+
+.map-wrap {
+  position: relative;
+  min-height: 0;
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+}
+
+.provenance {
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px solid #d9d9d9;
+  font-size: 11px;
+  color: #737373;
+  word-break: break-all;
+}
+
+@media (max-width: 700px) {
+  .app-main { grid-template-columns: 1fr; grid-template-rows: auto 60vh; }
+  .sidebar { border-right: none; border-bottom: 1px solid #d9d9d9; }
+}

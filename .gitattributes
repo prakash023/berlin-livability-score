@@ -1,0 +1,12 @@
+# Normalise line endings for repository documentation
+* text=auto
+
+# Binary files
+*.gpkg binary
+*.png  binary
+*.pdf  binary
+
+# Scripts, run logs, maps and web files are stored exactly as they are on disk.
+# Their MD5 checksums are recorded in run logs and GeoPackage metadata, so line endings must not be converted.
+scripts/livability_berlin/** -text
+outputs/livability_berlin/** -text

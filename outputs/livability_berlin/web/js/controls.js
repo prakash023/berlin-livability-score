@@ -1,0 +1,70 @@
+// Indicator interactions: selector, legend, information panel and provenance footer.
+import { colorFor, legendItems, directionText, formatValue } from "./indicators.js";
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+// One radio button per indicator in the config; pending or not-exported indicators are disabled.
+export function buildSelector(form, indicators, isAvailable, current, onChange) {
+  form.innerHTML = "";
+  indicators.forEach((ind) => {
+    const available = isAvailable(ind);
+    const label = document.createElement("label");
+    if (!available) label.className = "disabled";
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "indicator";
+    input.value = ind.field;
+    input.disabled = !available;
+    input.checked = current && ind.field === current.field;
+    input.addEventListener("change", () => onChange(ind));
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(" " + ind.label));
+    if (!available) {
+      const note = document.createElement("span");
+      note.className = "pending-note";
+      note.textContent = " (not yet available)";
+      label.appendChild(note);
+    }
+    form.appendChild(label);
+  });
+}
+
+export function renderLegend(container, indicator, config, stats) {
+  const rows = legendItems(indicator, config)
+    .map((item) => `<div class="legend-row"><span class="swatch" style="background:${item.color}"></span>${escapeHtml(item.label)}</div>`)
+    .join("");
+  const range = stats
+    ? `<p class="legend-text">Data range: ${formatValue(stats.min, indicator)} to ${formatValue(stats.max, indicator)}</p>`
+    : "";
+  container.innerHTML =
+    `<p class="legend-text"><strong>${escapeHtml(indicator.label)}</strong><br>${escapeHtml(indicator.description)}</p>` +
+    `<p class="legend-text">${directionText(indicator)}</p>` + rows + range;
+}
+
+export function renderInfo(container, feature, indicators, isAvailable, current, config) {
+  const p = feature.properties;
+  const osmUrl = `https://www.openstreetmap.org/${p.osm_element}/${p.osm_id}`;
+  const address = [p["addr:street"], p["addr:housenumber"]].filter(Boolean).join(" ");
+  let html = `<p><a href="${osmUrl}" target="_blank" rel="noopener">${escapeHtml(p.osm_element)}/${escapeHtml(p.osm_id)}</a>`;
+  if (p.name) html += `<br>${escapeHtml(p.name)}`;
+  html += `<br>${address ? escapeHtml(address) : '<span class="hint">no address in OSM</span>'}</p>`;
+  html += "<table>";
+  indicators.filter(isAvailable).forEach((ind) => {
+    const value = p[ind.field];
+    const cls = current && ind.field === current.field ? ' class="current"' : "";
+    html += `<tr${cls}><th>${escapeHtml(ind.label)}</th><td class="value">${formatValue(value, ind)}` +
+      `<span class="swatch-inline" style="background:${colorFor(value, ind, config)}"></span></td></tr>`;
+  });
+  html += "</table>";
+  container.innerHTML = html;
+}
+
+export function renderProvenance(container, info) {
+  container.innerHTML =
+    `Source: ${escapeHtml(info.source_gpkg)} (md5 ${escapeHtml(info.source_md5)})<br>` +
+    `OSM buildings retrieved: ${escapeHtml(info.apartments_retrieved.join(", "))}<br>` +
+    `Exported: ${escapeHtml(info.export_utc)} | ${info.feature_count.toLocaleString("en-GB")} buildings<br>` +
+    "Distances are straight-line distances.";
+}

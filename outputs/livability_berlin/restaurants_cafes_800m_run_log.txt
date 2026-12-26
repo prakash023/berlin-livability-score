@@ -1,0 +1,118 @@
+0. Pre-flight
+  [PASS] input checksum berlin_apartments_parks_800m.gpkg = a6d8502d7a7eebca5cf7bc7687cca507
+  [PASS] input checksum berlin_amenities_v2.gpkg = 3c17478ecff734d55564dd4752dea95f
+1. Input validation
+  [PASS] apartments: 85,442 features
+  [PASS] apartments: CRS EPSG:4326
+  [PASS] apartments: all Polygon/MultiPolygon
+  [PASS] apartments: no empty geometries
+  [PASS] apartments: all geometries valid
+  [PASS] apartments: unique OSM ids
+  [PASS] apartments: parks_800m present, integer, no nulls
+  [PASS] apartments: restaurants_cafes_800m not yet present
+  [PASS] restaurants_cafes: 7,554 features
+  [PASS] restaurants_cafes: CRS EPSG:4326
+  [PASS] restaurants_cafes: no empty geometries
+  [PASS] restaurants_cafes: all geometries valid
+  [PASS] restaurants_cafes: unique OSM ids
+  [PASS] restaurants_cafes: food_type only restaurant/cafe
+  [PASS] restaurants_cafes: all keep=True
+  [PASS] facilities used: 7,554
+  [PASS] unflagged facilities have no partner fields
+  [PASS] flagged candidates have partner element and id
+  [PASS] partner ids are whole numbers
+  [PASS] exactly 3 strong candidates
+  [PASS] exactly 11 possible duplicates
+  [PASS] every flagged candidate's partner exists (element + id)
+  [PASS] no partner is itself a flagged candidate
+2. CRS transformation, points and buffers (EPSG:25833, metres)
+  [PASS] building points: CRS EPSG:25833
+  [PASS] facility points: CRS EPSG:25833
+  [PASS] representative point lies inside its building
+  [PASS] facility points: 7,554, one per feature, all Point
+  [PASS] facility point inside its polygon (polygon features)
+  [PASS] facility point equals the node (node features)
+  facility points from nodes: 7,212 | from polygons: 342
+  [PASS] buffers: CRS EPSG:25833
+3. Counting
+  [PASS] each facility counted at most once per building
+4. Cross-checks
+  [PASS] buffer count never exceeds exact 800 m distance count
+  buildings where buffer and exact counts differ: 414 (facilities within 0.06 m of the 800 m line)
+  [PASS] restaurant count + cafe count = combined count (every building)
+  mean per building - restaurants 35.83 | cafes 21.60 | combined 57.43
+5. Result validation
+  [PASS] one value per building
+  [PASS] no missing values
+  [PASS] integer dtype
+  [PASS] non-negative
+  summary: {'buildings': 85442, 'zero': 584, 'min': 0, 'median': 24.0, 'mean': 57.43, 'max': 347}
+  distribution: {'0': 584, '1-5': 11715, '6-10': 11448, '11-25': 20497, '26-50': 11734, '51-100': 13260, '101-200': 9971, '201-400': 6233, '401-800': 0, '>800': 0}
+  highest counts:
+    way/57687286 at (13.31865, 52.50378): 347 (restaurants 239, cafes 108; restaurant share 69%)
+    relation/2625664 at (13.31848, 52.50330): 344 (restaurants 238, cafes 106; restaurant share 69%)
+    way/57687283 at (13.31810, 52.50335): 344 (restaurants 239, cafes 105; restaurant share 69%)
+    way/105210578 at (13.40404, 52.52758): 344 (restaurants 220, cafes 124; restaurant share 64%)
+    way/245220399 at (13.31858, 52.50327): 343 (restaurants 238, cafes 105; restaurant share 69%)
+  zero-count buildings: 584 (0.68%) | nearest facility: min 800 m, median 901 m, max 1635 m
+  [PASS] zero-count buildings have no facility within exact 800 m distance
+  zero-count examples: [(11010830, 13.49292, 52.65126), (11010831, 13.49119, 52.65085), (21383335, 13.27859, 52.57787), (12957289, 13.29456, 52.56624), (12957301, 13.29405, 52.56644)]
+6. Sensitivity
+  [PASS] scenario (a) excludes exactly 3 features
+  [PASS] scenario (b) excludes exactly 14 features
+  [PASS] no partner feature is excluded in any scenario
+  a_exclude_strong_candidates: {'features_excluded': 3, 'excluded_ids': ['node/12087237273', 'node/12367527630', 'node/13930612311'], 'buildings_changed': 1919, 'mean_change': -0.0225, 'largest_decrease': 1, 'min': 0, 'median': 24.0, 'mean': 57.41, 'max': 346}
+  b_exclude_strong_and_possible: {'features_excluded': 14, 'excluded_ids': ['node/10184428364', 'node/10574559821', 'node/11629658989', 'node/12087237273', 'node/12260461179', 'node/12309309152', 'node/12367527630', 'node/13061630301', 'node/13061813901', 'node/13930612311', 'node/13974578501', 'node/14023726402', 'node/14400481501', 'node/5672974710'], 'buildings_changed': 9202, 'mean_change': -0.113, 'largest_decrease': 2, 'min': 0, 'median': 24.0, 'mean': 57.32, 'max': 345}
+  [PASS] polygon-intersection count >= point count (method check)
+  c_polygon_intersection: {'features_excluded': 0, 'buildings_changed': 2154, 'mean_change': 0.0263, 'largest_increase': 4, 'min': 0, 'median': 24.0, 'mean': 57.46, 'max': 347}
+         feature             feature_name       dup_status          partner  point_distance_m  buildings_counting_both
+ node/5672974710      Trattoria Da Gianni         possible  node/2466173920               7.8                      653
+node/10184428364            Les Baguettes         possible   node/747493591               8.0                      899
+node/10574559821                    Cobui         possible  node/4149887215              19.5                     1175
+node/11629658989           Mother's Heart         possible   node/866042090               6.2                      570
+node/12087237273                    H1990 strong_candidate    way/309058033               1.0                       98
+node/12260461179               Frau Lüske         possible  node/1006711174               2.0                      509
+node/12309309152                     Kush         possible node/12192283011               1.0                      624
+node/12367527630                The Visit strong_candidate    way/923404856               0.0                      894
+node/13061630301               Frau Honig         possible  node/7541757197               1.5                      933
+node/13061813901 Manon Brasserie Nouvelle         possible node/10792875957               2.3                      227
+node/13930612311            The Jamerican strong_candidate    way/109077279               3.0                      926
+node/13974578501                Honigbrot         possible node/13811794301               3.2                        0
+node/14023726402                Uzun Masa         possible node/13812880104              11.7                     1307
+node/14400481501               Birkenhain         possible  node/6325584809              12.0                      805
+7. Manual spot checks (brute force, no spatial index)
+  [PASS] spot-check building way/23748038 found exactly once
+  [PASS] spot-check building way/698917550 found exactly once
+  [PASS] spot-check building way/674298153 found exactly once
+  [PASS] spot-check building way/279533042 found exactly once
+  [PASS] spot check 'central (Alexanderplatz)': manual 219 = calculated 219, same facilities
+  [PASS] spot check 'outer (Marzahn-Hellersdorf)': manual 10 = calculated 10, same facilities
+  [PASS] spot check 'inner west (Charlottenburg)': manual 272 = calculated 272, same facilities
+  [PASS] spot check 'boundary area (closest to city boundary)': manual 0 = calculated 0, same facilities
+  [PASS] spot check 'highest count': manual 347 = calculated 347, same facilities
+  [PASS] spot check 'zero count': manual 0 = calculated 0, same facilities
+                                   check osm_element    osm_id       lon       lat  restaurants_cafes_800m  manual_count  match  restaurants  cafes  dup_candidates_counted
+                central (Alexanderplatz)         way  23748038 13.410515 52.523327                     219           219   True          138     81                       0
+             outer (Marzahn-Hellersdorf)         way 698917550 13.600320 52.535913                      10            10   True            8      2                       0
+             inner west (Charlottenburg)         way 674298153 13.304657 52.504373                     272           272   True          180     92                       2
+boundary area (closest to city boundary)         way 279533042 13.350286 52.403334                       0             0   True            0      0                       0
+                           highest count         way  57687286 13.318655 52.503783                     347           347   True          239    108                       2
+                              zero count    relation  11010830 13.492918 52.651264                       0             0   True            0      0                       0
+8. Writing temporary outputs
+9. Validating temporary outputs
+  [PASS] output layers present
+  [PASS] output: feature count
+  [PASS] output: CRS EPSG:4326
+  [PASS] output: geometries identical to Step 5.1 input
+  [PASS] output: all Step 5.1 attributes identical (incl. parks_800m)
+  [PASS] output: restaurants_cafes_800m identical to calculated, integer, no nulls
+  [PASS] output: spot-check table re-read
+  [PASS] output: duplicate review re-read (14 rows)
+  [PASS] output: metadata re-read
+  [PASS] map: written with Mapnik tiles and all spot-check layers
+  [PASS] input unchanged after run: berlin_apartments_parks_800m.gpkg
+  [PASS] input unchanged after run: berlin_amenities_v2.gpkg
+10. Final outputs:
+   I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\outputs\livability_berlin\berlin_apartments_parks_restaurants_800m.gpkg
+   I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\outputs\livability_berlin\restaurants_cafes_800m_spotcheck_map.html
+RESULT: ALL CHECKS PASSED
