@@ -44,13 +44,29 @@ export function renderLegend(container, indicator, config, stats) {
     `<p class="legend-text">${directionText(indicator)}</p>` + rows + range;
 }
 
-export function renderInfo(container, feature, indicators, isAvailable, current, config) {
+// Address of a building: its own OSM tags first, then all addresses recovered from OSM address points
+// (list of [street, house number, node ids], see recover_addresses.py), otherwise a short note.
+function addressHtml(p, recovered) {
+  const own = [p["addr:street"], p["addr:housenumber"]].filter(Boolean).join(" ");
+  if (own) return escapeHtml(own);
+  const found = recovered[`${p.osm_element}/${p.osm_id}`] || [];
+  if (found.length === 0) return '<span class="hint">no address tag on the OSM building itself</span>';
+
+  const numbersByStreet = new Map();
+  found.forEach(([street, number]) => {
+    numbersByStreet.set(street, [...(numbersByStreet.get(street) || []), number]);
+  });
+  const lines = [...numbersByStreet].map(([street, numbers]) => escapeHtml(`${street} ${numbers.join(", ")}`));
+  const source = found.length === 1 ? "from an OSM address point" : `${found.length} addresses, from OSM address points`;
+  return `${lines.join("<br>")}<br><span class="hint">(${source})</span>`;
+}
+
+export function renderInfo(container, feature, indicators, isAvailable, current, config, recovered) {
   const p = feature.properties;
   const osmUrl = `https://www.openstreetmap.org/${p.osm_element}/${p.osm_id}`;
-  const address = [p["addr:street"], p["addr:housenumber"]].filter(Boolean).join(" ");
   let html = `<p><a href="${osmUrl}" target="_blank" rel="noopener">${escapeHtml(p.osm_element)}/${escapeHtml(p.osm_id)}</a>`;
   if (p.name) html += `<br>${escapeHtml(p.name)}`;
-  html += `<br>${address ? escapeHtml(address) : '<span class="hint">no address in OSM</span>'}</p>`;
+  html += `<br>${addressHtml(p, recovered)}</p>`;
   html += "<table>";
   indicators.filter(isAvailable).forEach((ind) => {
     const value = p[ind.field];

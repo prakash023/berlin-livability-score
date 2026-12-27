@@ -29,6 +29,15 @@ async function start() {
 
   const config = await loadJson("config/indicators.json");
   const info = await loadJson("data/data_info.json");
+
+  // Addresses recovered from OSM address points (optional: without this file the map works as before).
+  let recovered = {};
+  try {
+    recovered = (await loadJson("data/recovered_addresses.json")).addresses || {};
+  } catch (err) {
+    recovered = {};
+  }
+
   document.getElementById("app-title").textContent = config.title;
 
   // An indicator is selectable only if the config marks it available AND the export contains it.
@@ -50,7 +59,7 @@ async function start() {
   const showInfo = (feature) => {
     selected = feature;
     highlightBuilding(map, renderer, feature);
-    renderInfo(infoPanel, feature, indicators, isAvailable, current, config);
+    renderInfo(infoPanel, feature, indicators, isAvailable, current, config, recovered);
   };
 
   const layer = createBuildingLayer(map, renderer, apartments, current, config, showInfo);
@@ -59,7 +68,7 @@ async function start() {
     current = ind;
     restyleBuildings(layer, current, config);
     renderLegend(legend, current, config, statsFor(current));
-    if (selected) renderInfo(infoPanel, selected, indicators, isAvailable, current, config);
+    if (selected) renderInfo(infoPanel, selected, indicators, isAvailable, current, config, recovered);
   };
 
   buildSelector(document.getElementById("indicator-selector"), indicators, isAvailable, current, changeIndicator);
