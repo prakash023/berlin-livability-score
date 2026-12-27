@@ -12,6 +12,15 @@ async function loadJson(url) {
   return response.json();
 }
 
+// Address lookups are optional: if a file is missing or damaged, the map works without these addresses.
+async function loadAddresses(url) {
+  try {
+    return (await loadJson(url)).addresses || {};
+  } catch (err) {
+    return {};
+  }
+}
+
 async function start() {
   const { map, renderer } = createMap("map");   // basemap first, so it shows even if data fails to load
   const loading = document.getElementById("loading");
@@ -30,13 +39,11 @@ async function start() {
   const config = await loadJson("config/indicators.json");
   const info = await loadJson("data/data_info.json");
 
-  // Addresses recovered from OSM address points (optional: without this file the map works as before).
-  let recovered = {};
-  try {
-    recovered = (await loadJson("data/recovered_addresses.json")).addresses || {};
-  } catch (err) {
-    recovered = {};
-  }
+  // Two separate address sources for buildings without an address tag of their own.
+  const [recovered, official] = await Promise.all([
+    loadAddresses("data/recovered_addresses.json"),   // OSM address points
+    loadAddresses("data/official_addresses.json"),    // official Berlin addresses, Quality A
+  ]);
 
   document.getElementById("app-title").textContent = config.title;
 
@@ -59,7 +66,7 @@ async function start() {
   const showInfo = (feature) => {
     selected = feature;
     highlightBuilding(map, renderer, feature);
-    renderInfo(infoPanel, feature, indicators, isAvailable, current, config, recovered);
+    renderInfo(infoPanel, feature, indicators, isAvailable, current, config, recovered, official);
   };
 
   const layer = createBuildingLayer(map, renderer, apartments, current, config, showInfo);
@@ -68,12 +75,12 @@ async function start() {
     current = ind;
     restyleBuildings(layer, current, config);
     renderLegend(legend, current, config, statsFor(current));
-    if (selected) renderInfo(infoPanel, selected, indicators, isAvailable, current, config, recovered);
+    if (selected) renderInfo(infoPanel, selected, indicators, isAvailable, current, config, recovered, official);
   };
 
   buildSelector(document.getElementById("indicator-selector"), indicators, isAvailable, current, changeIndicator);
   renderLegend(legend, current, config, statsFor(current));
-  renderProvenance(document.getElementById("provenance"), info);
+  renderProvenance(document.getElementById("provenance"), info, Object.keys(official).length > 0);
   if (basemapWarning) {
     loading.textContent = basemapWarning;   // keep the message visible instead of hiding it
   } else {

@@ -55,6 +55,7 @@ Objectives:
 | Berlin administrative boundary | OpenStreetMap relation 62422, via OSMnx geocoding (Nominatim) | 24 Dec 2026 |
 | Apartment buildings | OpenStreetMap, via OSMnx and the Overpass API | 24 Dec 2026 |
 | Parks, restaurants and cafes, public transport, schools, supermarkets | OpenStreetMap, via OSMnx and the Overpass API | 24-25 Dec 2026 |
+| Official Berlin addresses (shown in the web map only, section 7.4) | "Adressen Berlin", Geoportal Berlin (WFS) | 27 Dec 2026 |
 
 The amenity categories were downloaded separately, so they are not one simultaneous snapshot. The tags, server and
 OpenStreetMap timestamp of each download are stored in the `download_metadata` layer of `berlin_amenities_v2.gpkg`.
@@ -628,22 +629,31 @@ writes the source, checksums and value ranges to `web/data/data_info.json`.
 
 ### 7.4 Building addresses
 
-Many apartment buildings have no address tag of their own in OpenStreetMap, but have address points mapped on their
-outline. The web map shows these addresses as well. They are for display only and are not used in any indicator or in
-the score.
+Clicking a building shows its address. Many apartment buildings have no address tag of their own in OpenStreetMap, so
+the web map uses three separate sources. Addresses are for display only and are not used in any indicator or in the
+score.
 
-**Matching rules:**
+Only one source is shown per building, in this order. The sources are never mixed, and each has its own label:
+
+| Order | Source | Label in the map | Buildings |
+|---|---|---|---:|
+| 1 | Address tag of the OSM building | from the OSM building itself | 19,824 |
+| 2 | OSM address points of the building | from an OSM address point | 14,941 |
+| 3 | Official Berlin addresses | official Berlin address, Quality A | 45,948 |
+| | **With an address** | | **80,713 (94.47 %)** |
+| | Without an address | no address tag on the OSM building itself | 4,729 |
+| | **Total** | | **85,442** |
+
+Without the official addresses, 34,765 buildings (40.69 %) have an address.
+
+**OSM address points** (`recover_addresses.py`):
 
 - **Existing addresses are kept unchanged.** A building with its own street or house number is never given a recovered
   address.
 - **Own geometry only.** For all other buildings, address points (`addr:street` and `addr:housenumber`) are used only
-  if they lie on the building's own OSM outline or inside its polygon. Nearest-neighbour or distance-based matching is
-  not used.
+  if they lie on the building's own OSM outline or inside its polygon.
 - **Shared points are excluded.** An address point that belongs to two or more apartment buildings is not used.
-- **No address is selected arbitrarily.** Identical addresses within a building are merged. One distinct address is
-  shown as it is; if there are several, all are shown, grouped by street.
-- **Labelling.** Recovered addresses are marked as coming from an OSM address point. Without a usable address, the map
-  shows "no address tag on the OSM building itself".
+- **Identical addresses** within a building are merged.
 
 | Category | Buildings |
 |---|---:|
@@ -654,37 +664,79 @@ the score.
 | No matching address point | 50,670 |
 | **Total** | **85,442** |
 
+**Official Berlin addresses** (`add_official_addresses.py`):
+
+- **Only for buildings without an OSM address.** No OSM address is replaced or changed.
+- **Only Quality A.** According to the publisher, these points lie inside the outline of a building. Points without
+  this quality, and midpoints of streets and squares, are not used.
+- **Strictly inside one building.** The point must lie inside exactly one apartment building. The three points that lie
+  in two overlapping OSM buildings are not used.
+- **No conflicts with OSM.** A building is left out completely if one of its official addresses already belongs to
+  another apartment building in OSM. Addresses are compared by street, number and postcode.
+
+| Category | Buildings |
+|---|---:|
+| No OSM address, at least one official Quality A address | 46,654 |
+| Left out after the review of doubtful cases (`official_address_exclusions.csv`) | 619 |
+| Left out: same address on another apartment building in OSM | 39 |
+| Left out as a precaution: OSM postcode unknown, street name exists several times in Berlin | 48 |
+| **Shown with official addresses** | **45,948** |
+| of these with one address | 30,715 |
+| of these with several addresses | 15,233 |
+
+The 45,948 buildings have 80,407 official addresses. Of the 619 reviewed exclusions, 562 have an address that OSM gives
+to another building nearby. The others lie close to a building outline, have an unusual number of addresses or belong
+to overlapping buildings.
+
+**For both sources:** nearest-neighbour or distance-based matching is not used. No address is selected arbitrarily: if
+a building has several, all are shown, grouped by street. Official addresses also show the postcode, because a building
+can have addresses in two postcodes. Lists of ten or more official addresses are folded and open with a click.
+
 **Files:**
 
 | File | Role |
 |---|---|
-| `scripts/livability_berlin/recover_addresses.py` | Applies the matching rules and writes the lookup file |
-| `outputs/livability_berlin/web/data/recovered_addresses.json` | Lookup file: recovered addresses per building, with the OSM node ID of every address point and the MD5 checksum of the source response |
-| `outputs/livability_berlin/web/js/main.js` | Loads the lookup file; without it, the map still works and shows only the existing addresses |
+| `scripts/livability_berlin/recover_addresses.py` | Applies the rules for OSM address points and writes the first lookup file |
+| `scripts/livability_berlin/add_official_addresses.py` | Applies the rules for official addresses and writes the second lookup file |
+| `scripts/livability_berlin/official_address_exclusions.csv` | The 619 reviewed exclusions with reasons |
+| `outputs/livability_berlin/web/data/recovered_addresses.json` | Recovered OSM addresses per building, with the OSM node ID of every address point and the MD5 checksum of the source response |
+| `outputs/livability_berlin/web/data/official_addresses.json` | Official addresses per building, with street, postcode, house number and official IDs; source, quality, licence and checksum are in the file header |
+| `outputs/livability_berlin/web/js/main.js` | Loads both lookup files; if one is missing, the map still works without these addresses |
 | `outputs/livability_berlin/web/js/controls.js` | Shows the address and its label in the building details |
 
-**Source and reproducibility.** The script reads the original OpenStreetMap response of the apartment download (24 Dec
-2026, MD5 `38060e0f23ce1923808949b9718cdbe4`). This file is preserved outside the Git repository and is not available
-for download. The lookup file in the repository can be used without it, but regenerating the lookup file requires
-exactly this response and `berlin_apartments_v2.gpkg`. A new OpenStreetMap download would contain different data and
-would not reproduce the same results.
+**Sources and reproducibility.** Both lookup files are in the repository and can be used directly. Regenerating them
+requires `berlin_apartments_v2.gpkg` and the original downloads, which are preserved outside the Git repository and are
+not available for download:
+
+- **OpenStreetMap:** the original response of the apartment download (24 Dec 2026, MD5
+  `38060e0f23ce1923808949b9718cdbe4`), needed by both scripts.
+- **Official addresses:** "Adressen Berlin", Amt für Statistik Berlin-Brandenburg, provided by Geoportal Berlin through
+  the WFS https://gdi.berlin.de/services/wfs/adressen_berlin (revision 30 Jun 2026, downloaded 27 Dec 2026, MD5
+  `a73b34096900fa19fc4cd1d254f510a9`), needed by `add_official_addresses.py`.
+
+A new download would have a different checksum and could contain different data, so it would not reproduce the same
+files.
 
 **Limitations:**
 
-- **Not verified postal addresses.** Recovered addresses depend on how address points are mapped in OpenStreetMap and
-  were not checked against an official address register.
-- **Differences are possible.** Among buildings that have both an address tag and an address point on their outline,
-  the two do not always agree. The map shows the building's own tag in these cases.
+- **Not verified on site.** Recovered addresses depend on how address points are mapped in OpenStreetMap. Official
+  addresses are assigned through OSM building outlines, which differ from the official outlines, so an address can
+  belong to a neighbouring building.
+- **The sources do not always agree.** Of 32,828 buildings with both a complete OSM address and an official one, 94.2 %
+  have identical addresses, and 186 (0.6 %) have a difference that could not be explained. The map shows the OSM
+  address in all these cases. Agreement is not independent proof, because OSM addresses may partly come from official
+  data.
 - **Several addresses can be correct,** for example for a building with several entrances or on a street corner.
-- **Other buildings are unknown.** An address point shared with a building outside the apartment-building dataset
-  cannot be recognised as shared.
+- **Other buildings are unknown.** An address that belongs to a building outside the apartment-building dataset cannot
+  be recognised.
+- **Different dates.** The official data has the revision of 30 Jun 2026, the OSM data is from 24 Dec 2026.
 
 ## 8. Licence and attribution
 
 **Code.** The original source code (Python, JavaScript, HTML, CSS) is released under the MIT licence; see `LICENSE`.
 
-**OpenStreetMap-derived data.** The MIT licence does not cover data. All geodata in this project is derived from
-OpenStreetMap: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright). This data is available under
+**OpenStreetMap-derived data.** The MIT licence does not cover data. Except for the official addresses described below,
+all geodata in this project is derived from OpenStreetMap: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright). This data is available under
 the Open Data Commons Open Database License (ODbL) 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
 
 - **Which files this covers.**
@@ -695,6 +747,12 @@ the Open Data Commons Open Database License (ODbL) 1.0 (https://opendatacommons.
 - **Share-alike.** These derived databases are made available under ODbL 1.0. If you publicly use or share an
   adapted version of them, ODbL requires you to credit OpenStreetMap and to offer your adapted database under ODbL
   as well.
+
+**Official Berlin addresses.** The addresses in `outputs/livability_berlin/web/data/official_addresses.json` come from
+"Adressen Berlin" (Amt für Statistik Berlin-Brandenburg / Geoportal Berlin). They are published under the
+Datenlizenz Deutschland - Zero - Version 2.0 (https://www.govdata.de/dl-de/zero-2-0), which does not require
+attribution; the source is named here and in the web map. The assignment to buildings in this file uses OpenStreetMap
+building IDs and outlines, so the OpenStreetMap attribution and the ODbL apply to that part.
 
 **Basemaps.** Map tiles are a separate matter from the data licence. The tiles are images rendered by tile
 services. They carry their own attribution requirements and usage terms, independent of the ODbL terms for the
@@ -735,6 +793,7 @@ repository was created after the earlier milestones were complete, and no commit
 | Livability score methodology and calculation | 26 Dec 2026 | Complete |
 | Validation and sensitivity analysis of the score | 26 Dec 2026 | Complete |
 | Web map extended with the supermarket indicator and the livability score | 27 Dec 2026 | Complete |
+| Building addresses in the web map: OSM address points and official Berlin addresses | 27 Dec 2026 | Complete |
 | Methodology and validation report | 27 Dec 2026 | Complete; not yet in the repository |
 | Publication of the datasets for download | - | Planned |
 
@@ -749,6 +808,8 @@ scripts/livability_berlin/
   livability_score.py                  normalisation, score and sensitivity analysis
   export_web_data.py                   final score GeoPackage -> GeoJSON for the web map
   recover_addresses.py                 OSM address points -> address lookup file for the web map
+  add_official_addresses.py            official Berlin addresses -> second address lookup file for the web map
+  official_address_exclusions.csv      reviewed buildings that get no official address
 outputs/livability_berlin/
   *_run_log.txt                        console output of the indicators (except parks), the score and the web export
                                        (web_export_run_log.txt)
@@ -758,7 +819,7 @@ outputs/livability_berlin/
   web/                                 interactive web map (Leaflet)
     index.html, css/, js/              page, styles and map code
     config/                            layer settings and an example file for the CARTO key
-    data/                              Berlin boundary, export metadata and recovered addresses
+    data/                              Berlin boundary, export metadata, recovered and official addresses
                                        (apartments.geojson is not in Git)
 ```
 
@@ -779,7 +840,9 @@ The repository contains the code, run logs, spot-check maps and small web files,
   `fb25ea16efdc23d4a1b856d5485869f4`)
 - `web/data/apartments.geojson` (68 MiB)
 - the full apartment and amenity maps (47 MiB and 11 MiB)
-- raw OSM downloads, including the original apartment response used by `recover_addresses.py` (section 7.4)
+- raw OSM downloads, including the original apartment response used by `recover_addresses.py` and
+  `add_official_addresses.py` (section 7.4)
+- the original download of the official Berlin addresses (223 MiB, section 7.4)
 
 **Accepted input snapshot.** The accepted analysis starts from three GeoPackages in `data/livability_berlin/`. They
 are needed to reproduce the accepted results, because a new download would return different OpenStreetMap data. Until
@@ -791,7 +854,7 @@ they are published, the scripts can only be run on newly downloaded data, and th
 | `berlin_apartments_v2.gpkg` | 36.1 MiB | `290435c7aef802186b1933186ce35084` |
 | `berlin_amenities_v2.gpkg` | 10.3 MiB | `3c17478ecff734d55564dd4752dea95f` |
 
-**Licence:** the datasets are derived from OpenStreetMap and are subject to the ODbL (section 8).
+**Licence:** the datasets listed in this table are derived from OpenStreetMap and are subject to the ODbL (section 8).
 
 ## 13. Installation and reproduction
 
@@ -817,8 +880,9 @@ running any script. To view the web map, see section 7.3.
    - **`DATA`**: the `data/livability_berlin` folder, in `step3f_save_v2.py`, `step4a_download.py`,
      `step4a_download_parks_run.py`, `step4b_process.py`, `step4d_download_3km.py` and `step4e_build_v2.py`.
 
-   `recover_addresses.py` also uses `ENV` and `PROJECT`, and has a third path, `RESPONSE`, for the original OSM
-   response.
+   `recover_addresses.py` and `add_official_addresses.py` also use `ENV` and `PROJECT`, and have a third path,
+   `RESPONSE`, for the original OSM response. `add_official_addresses.py` has a fourth path, `OFFICIAL`, for the
+   original download of the official addresses.
 
    Other path constants, such as `OUT_DIR`, are derived from these. The working folder (`WORK` or `SCRATCH`) is
    passed as an argument, as shown in the next step.
@@ -839,13 +903,14 @@ running any script. To view the web map, see section 7.3.
 5. **Calculate the score.** Run `livability_score.py`.
 6. **Export the web data.** Run `export_web_data.py`. It reads the final score GeoPackage written by
    `livability_score.py` and the Berlin boundary, and exports all five indicators and the score for the web map.
-7. **Optional: regenerate the address lookup.** Run `recover_addresses.py`. It needs the original OSM response, which is
-   not in the repository (section 7.4). The finished lookup file is included, so this step is not needed for the web map.
+7. **Optional: regenerate the address lookups.** Run `recover_addresses.py`, then `add_official_addresses.py`. They need
+   the original downloads, which are not in the repository (section 7.4). The finished lookup files are included, so
+   this step is not needed for the web map.
 
-**Input checksums.** The indicator scripts, `livability_score.py`, `export_web_data.py` and `recover_addresses.py`
-check the MD5 checksums of their input datasets against the accepted versions and stop if one differs. The acquisition
-scripts do not check input checksums, and `indicator_parks_800m.py` does not check the boundary file, which it uses
-only to choose a spot-check building.
+**Input checksums.** The indicator scripts, `livability_score.py`, `export_web_data.py`, `recover_addresses.py` and
+`add_official_addresses.py` check the MD5 checksums of their input datasets against the accepted versions and stop if
+one differs. The acquisition scripts do not check input checksums, and `indicator_parks_800m.py` does not check the
+boundary file, which it uses only to choose a spot-check building.
 
 This prevents silent changes to validated results, but it also limits what a rerun can do:
 
@@ -888,6 +953,7 @@ files are included in the repository, so in a fresh clone the following scripts 
 | `livability_score.py` | `livability_score_spotcheck_map.html` |
 | `export_web_data.py` | `web/data/berlin_boundary.geojson`, `web/data/data_info.json` |
 | `recover_addresses.py` | `web/data/recovered_addresses.json` |
+| `add_official_addresses.py` | `web/data/official_addresses.json` |
 
 All paths are relative to `outputs/livability_berlin/`. To rerun scripts safely:
 
@@ -905,6 +971,7 @@ All paths are relative to `outputs/livability_berlin/`. To rerun scripts safely:
    Move-Item outputs\livability_berlin\web\data\berlin_boundary.geojson $backup
    Move-Item outputs\livability_berlin\web\data\data_info.json $backup
    Move-Item outputs\livability_berlin\web\data\recovered_addresses.json $backup
+   Move-Item outputs\livability_berlin\web\data\official_addresses.json $backup
    ```
 
    Move only the files for the scripts you want to rerun. GeoPackages and other large files are not in the
@@ -925,6 +992,7 @@ All paths are relative to `outputs/livability_berlin/`. To rerun scripts safely:
    git restore -- outputs/livability_berlin/web/data/berlin_boundary.geojson
    git restore -- outputs/livability_berlin/web/data/data_info.json
    git restore -- outputs/livability_berlin/web/data/recovered_addresses.json
+   git restore -- outputs/livability_berlin/web/data/official_addresses.json
    ```
 
    Do not restore the whole `outputs/livability_berlin` folder: that would also discard any other uncommitted changes

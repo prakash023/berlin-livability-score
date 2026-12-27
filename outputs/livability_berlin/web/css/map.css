@@ -72,6 +72,13 @@
 .info-panel tr.composite th,
 .info-panel tr.composite td { border-top: 2px solid #969696; }
 
+/* Identifier and address of the selected building */
+.info-panel .building { margin: 1em 0; }
+
+/* Long official address lists: folded, and scrollable when open */
+.address-list summary { cursor: pointer; }
+.address-list[open] { max-height: 180px; overflow-y: auto; }
+
 .hint { color: #737373; font-size: 12px; }
 
 /* Loading message over the map */
