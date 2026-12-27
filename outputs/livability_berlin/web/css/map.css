@@ -15,6 +15,13 @@
   font-style: italic;
 }
 
+/* Composite score, set apart from the five raw indicators */
+.indicator-selector label.composite {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #d9d9d9;
+}
+
 /* Legend */
 .legend .legend-row {
   display: flex;
@@ -61,6 +68,9 @@
 }
 
 .info-panel tr.current { font-weight: 600; }
+
+.info-panel tr.composite th,
+.info-panel tr.composite td { border-top: 2px solid #969696; }
 
 .hint { color: #737373; font-size: 12px; }
 

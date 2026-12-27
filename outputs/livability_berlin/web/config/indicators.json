@@ -11,6 +11,7 @@
       "type": "int",
       "better": "higher",
       "breaks": [5, 10, 15, 20],
+      "palette": ["#e1ba00", "#78ab00", "#178529", "#025835", "#00291f"],
       "description": "Number of parks reached within 800 m straight-line distance of the building.",
       "status": "available"
     },
@@ -21,6 +22,7 @@
       "type": "int",
       "better": "higher",
       "breaks": [5, 20, 50, 150],
+      "palette": ["#e39f02", "#c07806", "#9a5203", "#6f3306", "#431c0c"],
       "description": "Number of restaurants and cafes within 800 m straight-line distance of the building.",
       "status": "available"
     },
@@ -31,6 +33,7 @@
       "type": "float",
       "better": "lower",
       "breaks": [100, 200, 300, 500],
+      "palette": ["#4ebceb", "#0091e4", "#0066c2", "#003e9b", "#0a2163"],
       "description": "Straight-line distance from the building to the nearest public transport stop or platform.",
       "status": "available"
     },
@@ -41,6 +44,7 @@
       "type": "float",
       "better": "lower",
       "breaks": [250, 500, 750, 1000],
+      "palette": ["#c995e9", "#a865e4", "#7e36cf", "#5415a3", "#2d0d67"],
       "description": "Straight-line distance from the building to the nearest school grounds (0 m if inside).",
       "status": "available"
     },
@@ -50,19 +54,22 @@
       "unit": "m",
       "type": "float",
       "better": "lower",
-      "breaks": null,
-      "description": "Not yet calculated (Step 5.5). Class breaks are set after the step is accepted.",
-      "status": "pending"
+      "breaks": [250, 500, 750, 1000],
+      "palette": ["#40d9c1", "#1ab6a7", "#00948d", "#067272", "#005257"],
+      "description": "Straight-line distance from the building to the nearest supermarket (0 m if inside).",
+      "status": "available"
     },
     {
       "field": "livability_score",
-      "label": "Livability score",
+      "label": "Livability score (0-100)",
+      "group": "composite",
       "unit": "",
       "type": "float",
       "better": "higher",
-      "breaks": null,
-      "description": "Not yet calculated. Class breaks are set after the normalisation method is approved.",
-      "status": "pending"
+      "breaks": [20, 40, 60, 80],
+      "palette": ["#d8b00a", "#3fa656", "#07767b", "#00428a", "#1f0d66"],
+      "description": "Composite of the five indicators above, equally weighted. Relative to Berlin's apartment buildings, not an absolute measure of livability.",
+      "status": "available"
     }
   ]
 }

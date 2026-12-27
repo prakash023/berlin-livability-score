@@ -12,6 +12,7 @@ export function buildSelector(form, indicators, isAvailable, current, onChange) 
     const available = isAvailable(ind);
     const label = document.createElement("label");
     if (!available) label.className = "disabled";
+    if (ind.group === "composite") label.classList.add("composite");   // set apart from the raw indicators
     const input = document.createElement("input");
     input.type = "radio";
     input.name = "indicator";
@@ -53,8 +54,8 @@ export function renderInfo(container, feature, indicators, isAvailable, current,
   html += "<table>";
   indicators.filter(isAvailable).forEach((ind) => {
     const value = p[ind.field];
-    const cls = current && ind.field === current.field ? ' class="current"' : "";
-    html += `<tr${cls}><th>${escapeHtml(ind.label)}</th><td class="value">${formatValue(value, ind)}` +
+    const cls = [current && ind.field === current.field ? "current" : "", ind.group === "composite" ? "composite" : ""].join(" ").trim();
+    html += `<tr${cls ? ` class="${cls}"` : ""}><th>${escapeHtml(ind.label)}</th><td class="value">${formatValue(value, ind)}` +
       `<span class="swatch-inline" style="background:${colorFor(value, ind, config)}"></span></td></tr>`;
   });
   html += "</table>";

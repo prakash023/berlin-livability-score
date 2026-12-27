@@ -10,8 +10,9 @@ export function classIndex(value, indicator) {
 }
 
 // Darker always means better: for "lower is better" indicators the palette is used in reverse.
+// Each indicator has its own palette (light to dark); config.palette is the fallback.
 export function classColor(index, indicator, config) {
-  const palette = config.palette;
+  const palette = indicator.palette || config.palette;
   return indicator.better === "lower" ? palette[palette.length - 1 - index] : palette[index];
 }
 
@@ -62,5 +63,6 @@ export function legendItems(indicator, config) {
 }
 
 export function directionText(indicator) {
+  if (indicator.group === "composite") return "Higher is better (darker colours).";
   return indicator.better === "lower" ? "Shorter is better (darker colours)." : "More is better (darker colours).";
 }

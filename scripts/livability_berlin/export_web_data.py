@@ -1,9 +1,9 @@
-"""Web export: copy the validated apartment indicators into browser-readable GeoJSON for the Leaflet frontend.
+"""Web export: copy the validated apartment indicators and the final livability score into browser-readable GeoJSON for the Leaflet frontend.
 
-Presentation step only - no indicator is calculated or changed. The GeoPackage stays the authoritative result.
+Presentation step only - no indicator or score is calculated or changed. The GeoPackage stays the authoritative result.
 
 Inputs (read-only, checksum-verified):
-  outputs/livability_berlin/berlin_apartments_parks_restaurants_pt_school.gpkg (layer apartments, accepted Step 5.4)
+  outputs/livability_berlin/berlin_apartments_livability_score.gpkg (layer apartments, final scoring GeoPackage)
   data/livability_berlin/berlin_boundary.gpkg (layer berlin_boundary)
   outputs/livability_berlin/web/config/indicators.json (which indicators are available / pending)
 Outputs (new, in outputs/livability_berlin/web/data/): apartments.geojson, berlin_boundary.geojson, data_info.json.
@@ -32,12 +32,12 @@ import pyogrio
 
 # ---------------- parameters ----------------
 PROJECT = r"I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial"
-SRC = os.path.join(PROJECT, "outputs", "livability_berlin", "berlin_apartments_parks_restaurants_pt_school.gpkg")
+SRC = os.path.join(PROJECT, "outputs", "livability_berlin", "berlin_apartments_livability_score.gpkg")
 BOUNDARY = os.path.join(PROJECT, "data", "livability_berlin", "berlin_boundary.gpkg")
 WEB_DIR = os.path.join(PROJECT, "outputs", "livability_berlin", "web")
 CONFIG = os.path.join(WEB_DIR, "config", "indicators.json")
 DATA_DIR = os.path.join(WEB_DIR, "data")
-EXPECTED_MD5 = {SRC: "1a19c7e0f1442818c67718d028990994", BOUNDARY: "62f43e6cd6ed59e2b8b69a67f02f27c6"}
+EXPECTED_MD5 = {SRC: "fb25ea16efdc23d4a1b856d5485869f4", BOUNDARY: "62f43e6cd6ed59e2b8b69a67f02f27c6"}
 
 OUT_APTS = os.path.join(DATA_DIR, "apartments.geojson")
 OUT_BOUNDARY = os.path.join(DATA_DIR, "berlin_boundary.geojson")

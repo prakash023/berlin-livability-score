@@ -2,12 +2,35 @@
 
 A building-level livability score for apartment buildings in Berlin, calculated from OpenStreetMap data.
 
-Status: data acquisition, the five spatial accessibility indicators, the composite livability score and a web map
-frontend for four indicators (parks, restaurants and cafes, public transport, schools) are complete and validated.
-The web map does not yet show the supermarket indicator or the score. These additions and the methodology and validation report will follow.
+**At a glance**
+
+- **Coverage:** 85,442 apartment buildings, each with five spatial accessibility indicators and one composite score.
+- **Score:** 0 to 100, median 51.31, mean 50.58. Higher means better access to the five selected amenities.
+- **Pattern:** scores are highest in the centre and fall towards the outskirts (section 4.5).
+- **Web map:** an interactive Leaflet map shows all five indicators and the score (section 7).
+
+**Status:** data acquisition, the five indicators, the score and the web map are complete and validated. A separate
+two-page methodology and validation report has been completed and reviewed, but is not yet in the repository. The
+datasets are not yet available for download (section 12).
 
 The livability score is a project-specific analytical index. It is not an official measure of residential quality
 and is not intended to apply to other cities, other data or other purposes without re-evaluation (see section 4.1).
+
+**Contents**
+
+1. [Project overview and objectives](#1-project-overview-and-objectives)
+2. [Study area, apartment buildings and spatial reference](#2-study-area-apartment-buildings-and-spatial-reference)
+3. [Indicator selection and methodology](#3-indicator-selection-and-methodology)
+4. [Composite livability score](#4-composite-livability-score)
+5. [Validation procedures](#5-validation-procedures)
+6. [Limitations](#6-limitations)
+7. [Interactive web map](#7-interactive-web-map)
+8. [Licence and attribution](#8-licence-and-attribution)
+9. [AI-Assisted Development](#9-ai-assisted-development)
+10. [Project milestones](#10-project-milestones)
+11. [Repository structure](#11-repository-structure)
+12. [Data availability](#12-data-availability)
+13. [Installation and reproduction](#13-installation-and-reproduction)
 
 ## 1. Project overview and objectives
 
@@ -20,7 +43,8 @@ Objectives:
 - Calculate one indicator per amenity for every building, using transparent and reproducible rules.
 - Normalise the indicators and combine them into a livability score from 0 to 100.
 - Validate every step (checksums, independent recalculation, manual spot checks, sensitivity analysis).
-- Deliver a GeoPackage with one attribute per indicator plus the score, and a methodology and validation report.
+- Deliver a GeoPackage with one attribute per indicator plus the score, an interactive web map, and a methodology and
+  validation report.
 
 ## 2. Study area, apartment buildings and spatial reference
 
@@ -31,6 +55,9 @@ Objectives:
 | Berlin administrative boundary | OpenStreetMap relation 62422, via OSMnx geocoding (Nominatim) | 24 Dec 2026 |
 | Apartment buildings | OpenStreetMap, via OSMnx and the Overpass API | 24 Dec 2026 |
 | Parks, restaurants and cafes, public transport, schools, supermarkets | OpenStreetMap, via OSMnx and the Overpass API | 24-25 Dec 2026 |
+
+The amenity categories were downloaded separately, so they are not one simultaneous snapshot. The tags, server and
+OpenStreetMap timestamp of each download are stored in the `download_metadata` layer of `berlin_amenities_v2.gpkg`.
 
 ### 2.2 Study area
 
@@ -53,7 +80,7 @@ Berlin boundary polygon.
   come from the original console output of the download and inspection, not from a committed run log (see
   section 6).
 - **Inside the boundary.** All 85,442 buildings lie fully within the Berlin administrative boundary; none crosses
-  it. The apartment data validation checked this in EPSG:25833 when the dataset was created, and checked it again when the
+  it. The apartment data validation checked this in EPSG:25833 when the dataset was created, and again when the
   final version was saved. Either script stops without saving if any building lies outside.
 - **Other residential tags are not included,** for example `building=residential` or `building=yes`. Their
   frequency was examined with `scripts/livability_berlin/inspection/step3c_tag_counts.py`.
@@ -247,8 +274,8 @@ for this project. It is applied as a straight-line buffer, not as a walking dist
 
 ## 4. Composite livability score
 
-The livability score calculation combines the five raw indicators from section 3 into one score per building, from 0 to 100. No indicator
-is recalculated or changed.
+The livability score calculation combines the five raw indicators from section 3 into one score per building, from 0
+to 100. No indicator is recalculated or changed.
 
 - **Script:** `scripts/livability_berlin/livability_score.py`
 - **Output:** `outputs/livability_berlin/berlin_apartments_livability_score.gpkg`
@@ -319,6 +346,9 @@ The clipped values are scaled to 0-1 so that **1 always means better**:
 
 - **Equal weights (0.2 each), provisional.** Equal weighting is itself a value judgement, not a neutral default.
 - **Distances weigh 60 %, counts 40 %,** because three of the five indicators are distances.
+- **Reading a score:** the score is the average of the five normalised values, multiplied by 100. A score of 60 means
+  that a building lies, on average, 60 % of the way from the worse to the better percentile bound. It does not mean
+  that the building is better than 60 % of all buildings.
 - **Compensatory:** a high value on one indicator can offset a low value on another.
 - **Missing values:** none were present. Null, infinite or negative values would stop the run; nothing is imputed.
 - **Stored fields:** the five `s_*` fields and `livability_score`, all float64 and unrounded, are added to the 17
@@ -393,7 +423,8 @@ analytical method: the stored score always uses equal weights and the 800 m coun
 - **Counts and distances balanced:** parks and restaurants/cafes 0.25 each, the three distances 1/6 each, so that
   counts and distances each weigh 50 %.
 - **500 m instead of 800 m:** both counts are recalculated in memory with a 500 m radius, using exactly the
-  counting rules of the two count indicators (sections 3.1 and 3.2). Each gets its own P5/P95 (parks 1 / 12, restaurants and cafes 0 / 103). Before the
+  counting rules of the two count indicators (sections 3.1 and 3.2). Each gets its own P5/P95 (parks 1 / 12,
+  restaurants and cafes 0 / 103). Before the
   500 m counts are used, the same code recalculates the 800 m counts and checks that they reproduce the stored
   indicators exactly. The 500 m counts are not stored as indicators.
 
@@ -516,7 +547,86 @@ Some safeguards are shared by the indicator scripts and the scoring script; othe
 - **Absolute paths.** The scripts contain absolute Windows paths and must be adapted before running on another
   machine.
 
-## 7. Licence and attribution
+## 7. Interactive web map
+
+The web map is a static Leaflet application in `outputs/livability_berlin/web/`. It needs no build step, but it must be
+opened through a local web server. It displays the validated results; it does not calculate anything.
+
+### 7.1 Map layers
+
+One layer is shown at a time. Parks within 800 m is the default. The five raw indicators and the composite score are
+kept apart in the layer list and in the building details.
+
+| Layer | Field | Better | Class breaks |
+|---|---|---|---|
+| Parks within 800 m | `parks_800m` | Higher | 5 / 10 / 15 / 20 parks |
+| Restaurants and cafes within 800 m | `restaurants_cafes_800m` | Higher | 5 / 20 / 50 / 150 places |
+| Distance to nearest public transport stop | `public_transport_dist_m` | Lower | 100 / 200 / 300 / 500 m |
+| Distance to nearest school | `school_dist_m` | Lower | 250 / 500 / 750 / 1000 m |
+| Distance to nearest supermarket | `supermarket_dist_m` | Lower | 250 / 500 / 750 / 1000 m |
+| **Livability score (0-100)** | `livability_score` | Higher | 20 / 40 / 60 / 80 |
+
+- **Colours:** each layer has its own five-class palette, listed below. Darker always means better, so the palette is
+  reversed for distances.
+- **Classes are for display only.** They do not affect the indicators or the score. A value equal to a break belongs to
+  the class above it.
+- **Building details:** clicking a building shows its OSM link, name and address where available, all five indicator
+  values and the score.
+
+Layer palettes, from the lightest colour (least favourable class) to the darkest (most favourable class):
+
+| Layer | Colours | HEX values |
+|---|---|---|
+| Parks within 800 m | Yellow to green | `#e1ba00`, `#78ab00`, `#178529`, `#025835`, `#00291f` |
+| Restaurants and cafes within 800 m | Amber to brown | `#e39f02`, `#c07806`, `#9a5203`, `#6f3306`, `#431c0c` |
+| Distance to nearest public transport stop | Blue | `#4ebceb`, `#0091e4`, `#0066c2`, `#003e9b`, `#0a2163` |
+| Distance to nearest school | Purple | `#c995e9`, `#a865e4`, `#7e36cf`, `#5415a3`, `#2d0d67` |
+| Distance to nearest supermarket | Teal | `#40d9c1`, `#1ab6a7`, `#00948d`, `#067272`, `#005257` |
+| **Livability score (0-100)** | Yellow, green, teal, blue, purple | `#d8b00a`, `#3fa656`, `#07767b`, `#00428a`, `#1f0d66` |
+
+Buildings per score class:
+
+| Score | Below 20 | 20-<40 | 40-<60 | 60-<80 | 80 or more |
+|---|---|---|---|---|---|
+| Buildings | 3,317 (3.9 %) | 17,772 (20.8 %) | 40,004 (46.8 %) | 22,038 (25.8 %) | 2,311 (2.7 %) |
+
+The score is relative to Berlin's apartment buildings and uses provisional equal weights. Sections 4.1 to 4.4 explain
+the method and what the score does and does not measure.
+
+### 7.2 Map data
+
+`export_web_data.py` copies the values, without rounding, from the final score GeoPackage
+(`berlin_apartments_livability_score.gpkg`) to `web/data/apartments.geojson`. It also exports the Berlin boundary and
+writes the source, checksums and value ranges to `web/data/data_info.json`.
+
+- **Validation:** the export passed all 46 checks (`web_export_run_log.txt`). All indicator values and scores in the
+  GeoJSON are identical to those in the GeoPackage.
+- **Coordinates** are written with 7 decimal places (about 1 cm).
+- **Configuration:** layer names, class breaks and colours are set in `web/config/indicators.json`.
+
+### 7.3 Running the web map
+
+1. Make sure `web/data/apartments.geojson` (68 MiB) exists. It is not in the repository and not yet available for
+   download (section 12). To create it, run `export_web_data.py`, which needs the final score GeoPackage.
+2. Optional, for the background map: copy `web/config/basemap.local.example.json` to `basemap.local.json` in the same
+   folder, and enter your own CARTO key. That file is excluded from Git. Without a key, the buildings are shown without
+   a background map.
+3. From the repository root, start a local server that only your own computer can reach:
+
+   ```
+   python -m http.server 8000 --bind 127.0.0.1 --directory outputs
+   ```
+
+4. Open http://localhost:8000/livability_berlin/web/
+
+**Known limitations of the web map:**
+
+- **Memory:** all 85,442 buildings are loaded at once, which used more than 500 MB of browser memory in testing. Phones
+  may not cope.
+- **Background map:** in testing, CARTO delivered no tiles at zoom levels 19 and 20. The buildings remain visible.
+- **Internet access** is needed for the Leaflet library and the background map.
+
+## 8. Licence and attribution
 
 **Code.** The original source code (Python, JavaScript, HTML, CSS) is released under the MIT licence; see `LICENSE`.
 
@@ -527,7 +637,7 @@ the Open Data Commons Open Database License (ODbL) 1.0 (https://opendatacommons.
 - **Which files this covers.**
   - `outputs/livability_berlin/web/data/*.geojson`
   - the data embedded in the HTML maps
-  - the GeoPackages published as Release assets
+  - the GeoPackages, if they are published (section 12)
   - any other derived dataset published from this project
 - **Share-alike.** These derived databases are made available under ODbL 1.0. If you publicly use or share an
   adapted version of them, ODbL requires you to credit OpenStreetMap and to offer your adapted database under ODbL
@@ -545,11 +655,11 @@ data above.
 - **OpenStreetMap tiles.** Use is subject to the OpenStreetMap Tile Usage Policy.
 - **CARTO tiles.**
   - Use is subject to CARTO's terms and requires a CARTO API key.
-  - The key is not included in this repository. Each user provides their own (see section 11).
+  - The key is not included in this repository. Each user provides their own (see section 7.3).
   - Leaflet loads tiles from the browser, so the key is visible in browser network requests. Restrict it to your
     own domain or localhost.
 
-## 8. AI-Assisted Development
+## 9. AI-Assisted Development
 
 This project was developed with the assistance of generative AI tools, primarily Claude (Anthropic) and ChatGPT (OpenAI).
 
@@ -557,7 +667,7 @@ AI assistance was used throughout the development process, including workflow pl
 
 The AI tools served as development and analytical assistants, not as project authors. All methodological decisions, critical reviews, validation approvals and responsibility for the final results remain with the human project author.
 
-## 9. Project milestones
+## 10. Project milestones
 
 The dates below are when each piece of work was completed. Git commits carry the dates they were actually made: the
 repository was created after the earlier milestones were complete, and no commit is backdated.
@@ -567,45 +677,58 @@ repository was created after the earlier milestones were complete, and no commit
 | Berlin boundary and apartment-building acquisition | 24 Dec 2026 | Complete |
 | OSM amenity acquisition and processing | 25 Dec 2026 | Complete |
 | Spatial accessibility indicators (all five) | 25-26 Dec 2026 | Complete |
-| Web map frontend (Leaflet; parks, restaurants and cafes, public transport, schools) | 26 Dec 2026 | Complete |
+| Interactive web map, first version (four indicators) | 26 Dec 2026 | Complete |
 | Repository setup | 26 Dec 2026 | Complete |
 | Livability score methodology and calculation | 26 Dec 2026 | Complete |
 | Validation and sensitivity analysis of the score | 26 Dec 2026 | Complete |
-| Score in the web map frontend | - | Planned |
-| Final report and map outputs | - | Planned |
+| Web map extended with the supermarket indicator and the livability score | 27 Dec 2026 | Complete |
+| Methodology and validation report | 27 Dec 2026 | Complete; not yet in the repository |
+| Publication of the datasets for download | - | Planned |
 
-## 10. Repository structure
+## 11. Repository structure
 
 ```
 README.md, LICENSE, environment.yml, .gitignore, .gitattributes
-docs/                                  methodology and validation report (planned:
-                                       docs/livability_methodology_validation.pdf)
 scripts/livability_berlin/
   acquisition/                         data acquisition: boundary, apartments, amenities (recovered as run)
   inspection/                          boundary and apartment diagnostics and inspection (not part of the pipeline)
   indicator_*.py                       spatial accessibility indicators: one script per indicator
   livability_score.py                  normalisation, score and sensitivity analysis
-  export_web_data.py                   GeoPackage -> GeoJSON for the web frontend
+  export_web_data.py                   final score GeoPackage -> GeoJSON for the web map
 outputs/livability_berlin/
   *_run_log.txt                        console output of the indicators (except parks), the score and the web export
                                        (web_export_run_log.txt)
   *_spotcheck_map.html                 manual spot-check maps (Folium, OpenStreetMap tiles)
   berlin_boundary_map.html             boundary inspection map
   acquisition_logs/                    run logs of the amenity acquisition scripts
-  web/                                 Leaflet frontend (HTML, CSS, JS, config, small data files)
+  web/                                 interactive web map (Leaflet)
+    index.html, css/, js/              page, styles and map code
+    config/                            layer settings and an example file for the CARTO key
+    data/                              Berlin boundary and export metadata (apartments.geojson is not in Git)
 ```
 
-**Not in Git history:** large and regenerable files, shared instead as GitHub Release assets where useful.
+The numbers in the acquisition and inspection script names give their order in the workflow. The completed methodology
+and validation report is not yet in the repository; its planned location is
+`docs/livability_methodology_validation.pdf`.
 
-- the indicator GeoPackages
-- the final score GeoPackage
-- `web/data/apartments.geojson` (62 MiB)
+## 12. Data availability
+
+The repository contains the code, run logs, spot-check maps and small web files, but not the large datasets.
+**They are not yet available for download.** Publication as GitHub Release assets is planned.
+
+**Not in the repository:**
+
+- the three input GeoPackages listed below
+- the five indicator GeoPackages (36 to 45 MiB each)
+- the final score GeoPackage `berlin_apartments_livability_score.gpkg` (43.5 MiB, MD5
+  `fb25ea16efdc23d4a1b856d5485869f4`)
+- `web/data/apartments.geojson` (68 MiB)
 - the full apartment and amenity maps (47 MiB and 11 MiB)
 - raw OSM downloads
 
 **Accepted input snapshot.** The accepted analysis starts from three GeoPackages in `data/livability_berlin/`. They
-are not in Git; publication as GitHub Release assets is planned. They are needed to reproduce the accepted results,
-because a new download would return different OpenStreetMap data.
+are needed to reproduce the accepted results, because a new download would return different OpenStreetMap data. Until
+they are published, the scripts can only be run on newly downloaded data, and the results will differ.
 
 | File | Size | MD5 |
 |---|---|---|
@@ -613,13 +736,18 @@ because a new download would return different OpenStreetMap data.
 | `berlin_apartments_v2.gpkg` | 36.1 MiB | `290435c7aef802186b1933186ce35084` |
 | `berlin_amenities_v2.gpkg` | 10.3 MiB | `3c17478ecff734d55564dd4752dea95f` |
 
-## 11. Reproduction
+**Licence:** the datasets are derived from OpenStreetMap and are subject to the ODbL (section 8).
 
-Read "Input checksums" and "Existing outputs" below before running any script.
+## 13. Installation and reproduction
 
-1. **Create the environment.**
+The scripts were developed and run on Windows with Conda. Read "Input checksums" and "Existing outputs" below before
+running any script. To view the web map, see section 7.3.
+
+1. **Get the code and create the environment.**
 
    ```
+   git clone https://github.com/prakash023/berlin-livability-score.git
+   cd berlin-livability-score
    conda env create -f environment.yml
    conda activate agentic_gis
    ```
@@ -651,22 +779,20 @@ Read "Input checksums" and "Existing outputs" below before running any script.
    4. `indicator_school_dist.py`
    5. `indicator_supermarket_dist.py`
 5. **Calculate the score.** Run `livability_score.py`.
-6. **Export the web data.** Run `export_web_data.py`. The current export covers four indicators only (parks,
-   restaurants and cafes, public transport, schools). It reads the GeoPackage written by `indicator_school_dist.py`
-   and the Berlin boundary, so it can run any time after that script and does not depend on the supermarket indicator
-   or the livability score.
+6. **Export the web data.** Run `export_web_data.py`. It reads the final score GeoPackage written by
+   `livability_score.py` and the Berlin boundary, and exports all five indicators and the score for the web map.
 
 **Input checksums.** The indicator scripts, `livability_score.py` and `export_web_data.py` check the MD5 checksums of
-their input datasets against the accepted versions and stop if one differs. The acquisition scripts do
-not check input checksums, and `indicator_parks_800m.py` does not check the boundary file, which it uses only to choose a
-spot-check building.
+their input datasets against the accepted versions and stop if one differs. The acquisition scripts do not check input
+checksums, and `indicator_parks_800m.py` does not check the boundary file, which it uses only to choose a spot-check
+building.
 
 This prevents silent changes to validated results, but it also limits what a rerun can do:
 
-- **Reproducing the accepted results from the input snapshot.** Place the three files listed in section 10 in
+- **Reproducing the accepted results from the input snapshot.** Place the three files listed in section 12 in
   `data/livability_berlin/`, skip the acquisition scripts (item 3 above) and start with item 4. These files are the
-  only external data needed, but they are the direct input of `indicator_parks_800m.py` only. Every later script also reads the
-  GeoPackage written by an earlier one:
+  only external data needed, but they are the direct input of `indicator_parks_800m.py` only. Every later script also
+  reads the GeoPackage written by an earlier one:
 
   | Script | GeoPackage it needs from an earlier step (in `outputs/livability_berlin/`) |
   |---|---|
@@ -676,7 +802,7 @@ This prevents silent changes to validated results, but it also limits what a rer
   | `indicator_school_dist.py` | `berlin_apartments_parks_restaurants_pt.gpkg` |
   | `indicator_supermarket_dist.py` | `berlin_apartments_parks_restaurants_pt_school.gpkg` |
   | `livability_score.py` | `berlin_apartments_parks_restaurants_pt_school_supermarket.gpkg` |
-  | `export_web_data.py` | `berlin_apartments_parks_restaurants_pt_school.gpkg` |
+  | `export_web_data.py` | `berlin_apartments_livability_score.gpkg` |
 
 - **The sequence does not run through without edits.** Each new GeoPackage stores the time of the run, so its checksum
   differs from the accepted one even if all results are the same. Every script after `indicator_parks_800m.py`
@@ -740,14 +866,3 @@ All paths are relative to `outputs/livability_berlin/`. To rerun scripts safely:
 
    Do not restore the whole `outputs/livability_berlin` folder: that would also discard any other uncommitted changes
    to tracked files in it.
-
-**Web map.**
-
-1. Copy `outputs/livability_berlin/web/config/basemap.local.example.json` to `basemap.local.json` in the same
-   folder, and enter your own CARTO key. That file is excluded from Git.
-2. Make sure `web/data/apartments.geojson` exists: run `export_web_data.py`, or download it from the Releases page.
-3. Serve the outputs folder and open http://localhost:8000/livability_berlin/web/
-
-   ```
-   python -m http.server 8000 --directory outputs
-   ```

@@ -1,7 +1,7 @@
 0. Pre-flight
-  [PASS] input checksum berlin_apartments_parks_restaurants_pt_school.gpkg = 1a19c7e0f1442818c67718d028990994
+  [PASS] input checksum berlin_apartments_livability_score.gpkg = fb25ea16efdc23d4a1b856d5485869f4
   [PASS] input checksum berlin_boundary.gpkg = 62f43e6cd6ed59e2b8b69a67f02f27c6
-  config outputs/livability_berlin/web/config/indicators.json md5 8f7b64ffa16e5deaa55a88cd41609d28
+  config outputs/livability_berlin/web/config/indicators.json md5 b365d620445744389d6befca5b9db133
 1. Config validation
   [PASS] palette: 5 hex colours
   [PASS] indicator fields unique
@@ -12,6 +12,8 @@
   [PASS] config restaurants_cafes_800m: breaks ascending, 4 breaks for 5 colours
   [PASS] config public_transport_dist_m: breaks ascending, 4 breaks for 5 colours
   [PASS] config school_dist_m: breaks ascending, 4 breaks for 5 colours
+  [PASS] config supermarket_dist_m: breaks ascending, 4 breaks for 5 colours
+  [PASS] config livability_score: breaks ascending, 4 breaks for 5 colours
 2. Source validation
   [PASS] apartments: 85,442 features
   [PASS] apartments: CRS EPSG:4326
@@ -21,8 +23,8 @@
   [PASS] available restaurants_cafes_800m: in GeoPackage, int, no nulls, finite
   [PASS] available public_transport_dist_m: in GeoPackage, float, no nulls, finite
   [PASS] available school_dist_m: in GeoPackage, float, no nulls, finite
-  [PASS] pending supermarket_dist_m: not yet in GeoPackage (config must be updated when it is added)
-  [PASS] pending livability_score: not yet in GeoPackage (config must be updated when it is added)
+  [PASS] available supermarket_dist_m: in GeoPackage, float, no nulls, finite
+  [PASS] available livability_score: in GeoPackage, float, no nulls, finite
   [PASS] info columns present (addr:street, addr:housenumber, name)
   [PASS] boundary: one feature, EPSG:4326, valid
 3. Writing temporary GeoJSON (RFC 7946, 7 decimal places)
@@ -38,20 +40,22 @@
   [PASS] apartments.geojson: restaurants_cafes_800m identical (integer, exact)
   [PASS] apartments.geojson: public_transport_dist_m identical (relative difference < 1e-12; bit-exact 85,442 of 85,442)
   [PASS] apartments.geojson: school_dist_m identical (relative difference < 1e-12; bit-exact 85,442 of 85,442)
+  [PASS] apartments.geojson: supermarket_dist_m identical (relative difference < 1e-12; bit-exact 85,442 of 85,442)
+  [PASS] apartments.geojson: livability_score identical (relative difference < 1e-12; bit-exact 85,442 of 85,442)
   [PASS] apartments.geojson: every geometry within 1e-06 deg of the original (max 0.00e+00)
   [PASS] apartments.geojson: all 85,442 geometries valid (hard check)
   [PASS] apartments.geojson: no empty geometries
   [PASS] berlin_boundary.geojson: one valid feature within 1e-06 deg of the original (max 0.00e+00)
-  [PASS] input unchanged after export: berlin_apartments_parks_restaurants_pt_school.gpkg
+  [PASS] input unchanged after export: berlin_apartments_livability_score.gpkg
   [PASS] input unchanged after export: berlin_boundary.gpkg
   [PASS] config unchanged during export
 5. Writing data_info.json
   [PASS] data_info.json re-read: identical content
-  apartments.geojson: 64.6 MB, md5 3073ed6a28aca8fc6560cd97718ef1ed
+  apartments.geojson: 71.6 MB, md5 74083ace3c61bcba81296d372cc925af
   berlin_boundary.geojson: 0.2 MB, md5 5bbd23fd347da217c1be1aa8be55d902
 6. Final outputs:
    I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\outputs\livability_berlin\web\data\apartments.geojson
    I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\outputs\livability_berlin\web\data\berlin_boundary.geojson
    I:\Agentic_GIS\agentic_coding_geospatial\agentic_coding_geospatial\outputs\livability_berlin\web\data\data_info.json
-  checks: 42
+  checks: 46
 RESULT: ALL CHECKS PASSED

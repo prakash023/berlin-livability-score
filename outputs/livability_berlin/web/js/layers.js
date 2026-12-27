@@ -3,7 +3,7 @@ import { colorFor } from "./indicators.js";
 
 function styleFor(feature, indicator, config) {
   const color = colorFor(feature.properties[indicator.field], indicator, config);
-  return { color: color, weight: 0.5, fillColor: color, fillOpacity: 0.85 };
+  return { color: color, weight: 0.5, fillColor: color, fillOpacity: 0.92 };
 }
 
 export function createBuildingLayer(map, renderer, geojson, indicator, config, onClick) {
