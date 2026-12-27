@@ -862,10 +862,9 @@ they are published, the scripts can only be run on newly downloaded data, and th
 
 ## 13. Installation and reproduction
 
-The scripts were developed and run on Windows with Conda. Read "Input checksums" and "Existing outputs" below before
-running any script. To view the web map, see section 7.3.
+The scripts were developed and run on Windows with Conda. To view the web map, see section 7.3.
 
-1. **Get the code and create the environment.**
+1. **Get the code and create the environment.** Keep the environment active when running the scripts.
 
    ```
    git clone https://github.com/prakash023/berlin-livability-score.git
@@ -874,130 +873,44 @@ running any script. To view the web map, see section 7.3.
    conda activate agentic_gis
    ```
 
-   Keep the environment active when running the scripts. `livability_score.py` can crash if Python is started without it.
+2. **Set the paths.** The scripts used in steps 3 to 6 contain absolute paths near the top. Change those that a script
+   defines to your own folders:
+   - **`ENV`**: the folder of the Conda environment
+   - **`PROJECT`**: the folder of the cloned repository
+   - **`DATA`**: the `data/livability_berlin` folder inside it
+   - **`RESPONSE`** and **`OFFICIAL`**: the original OpenStreetMap response and the original download of the official
+     addresses; only needed for the optional address scripts in step 6
 
-2. **Adapt the paths.** Each script below has two absolute paths near the top. Set them to your own folders:
-   - **`ENV`** (all scripts): the folder of the Conda environment. The scripts use it to set the PROJ and GDAL data
-     paths for their own process only.
-   - **`PROJECT`**: the project folder, in `step2_boundary_save.py`, `step3a_download.py`, `step3d_save_map.py`,
-     `step4c_coverage_map.py`, all `indicator_*.py` scripts, `livability_score.py` and `export_web_data.py`.
-   - **`DATA`**: the `data/livability_berlin` folder, in `step3f_save_v2.py`, `step4a_download.py`,
-     `step4a_download_parks_run.py`, `step4b_process.py`, `step4d_download_3km.py` and `step4e_build_v2.py`.
+3. **Provide the input data.** Place the three input GeoPackages listed in section 12 in `data/livability_berlin/`.
+   They are not yet available for download. The alternative is to download new OpenStreetMap data with the scripts in
+   `scripts/livability_berlin/acquisition/`, in this order. `<work>` is a new, empty folder for raw downloads:
+   1. `step2_boundary_save.py <preview.png>`
+   2. `step3a_download.py <work>`, `step3d_save_map.py <work>`, `step3f_save_v2.py`
+   3. `step4a_download.py <work>`, `step4b_process.py <work>`, `step4c_coverage_map.py <work>`,
+      `step4d_download_3km.py <work>`, `step4e_build_v2.py <work>`
 
-   `recover_addresses.py` and `add_official_addresses.py` also use `ENV` and `PROJECT`, and have a third path,
-   `RESPONSE`, for the original OSM response. `add_official_addresses.py` has a fourth path, `OFFICIAL`, for the
-   original download of the official addresses.
-
-   Other path constants, such as `OUT_DIR`, are derived from these. The working folder (`WORK` or `SCRATCH`) is
-   passed as an argument, as shown in the next step.
-3. **Run the acquisition scripts in order.** Pass the working folder for raw downloads as the argument:
-   1. `acquisition/step2_boundary_save.py <preview.png>` (boundary)
-   2. `acquisition/step3a_download.py <work>`, then `step3d_save_map.py <work>`, then `step3f_save_v2.py`
-      (apartments)
-   3. `acquisition/step4a_download.py <work>`, `step4b_process.py <work>`, `step4c_coverage_map.py <work>`,
-      `step4d_download_3km.py <work>`, `step4e_build_v2.py <work>` (amenities)
-
-   The original parks download was made with `step4a_download_parks_run.py`.
-4. **Calculate the indicators in order.**
+4. **Calculate the indicators and the score.** Run these scripts from `scripts/livability_berlin/` in order, because
+   each one reads the GeoPackage written by the one before:
    1. `indicator_parks_800m.py`
    2. `indicator_restaurants_cafes_800m.py`
    3. `indicator_public_transport_dist.py`
    4. `indicator_school_dist.py`
    5. `indicator_supermarket_dist.py`
-5. **Calculate the score.** Run `livability_score.py`.
-6. **Export the web data.** Run `export_web_data.py`. It reads the final score GeoPackage written by
-   `livability_score.py` and the Berlin boundary, and exports all five indicators and the score for the web map.
-7. **Optional: regenerate the address lookups.** Run `recover_addresses.py`, then `add_official_addresses.py`. They need
-   the original downloads, which are not in the repository (section 7.4). The finished lookup files are included, so
-   this step is not needed for the web map.
+   6. `livability_score.py`
 
-**Input checksums.** The indicator scripts, `livability_score.py`, `export_web_data.py`, `recover_addresses.py` and
-`add_official_addresses.py` check the MD5 checksums of their input datasets against the accepted versions and stop if
-one differs. The acquisition scripts do not check input checksums, and `indicator_parks_800m.py` does not check the
-boundary file, which it uses only to choose a spot-check building.
+5. **Export the web map data.** Run `export_web_data.py`.
 
-This prevents silent changes to validated results, but it also limits what a rerun can do:
+6. **Optional steps:**
+   - **Address lookups:** `recover_addresses.py`, then `add_official_addresses.py`. The finished lookup files are
+     included in the repository; the original downloads they need are not (section 7.4).
 
-- **Reproducing the accepted results from the input snapshot.** Place the three files listed in section 12 in
-  `data/livability_berlin/`, skip the acquisition scripts (item 3 above) and start with item 4. These files are the
-  only external data needed, but they are the direct input of `indicator_parks_800m.py` only. Every later script also
-  reads the GeoPackage written by an earlier one:
+**Before rerunning the analysis:**
 
-  | Script | GeoPackage it needs from an earlier step (in `outputs/livability_berlin/`) |
-  |---|---|
-  | `indicator_parks_800m.py` | none |
-  | `indicator_restaurants_cafes_800m.py` | `berlin_apartments_parks_800m.gpkg` |
-  | `indicator_public_transport_dist.py` | `berlin_apartments_parks_restaurants_800m.gpkg` |
-  | `indicator_school_dist.py` | `berlin_apartments_parks_restaurants_pt.gpkg` |
-  | `indicator_supermarket_dist.py` | `berlin_apartments_parks_restaurants_pt_school.gpkg` |
-  | `livability_score.py` | `berlin_apartments_parks_restaurants_pt_school_supermarket.gpkg` |
-  | `export_web_data.py` | `berlin_apartments_livability_score.gpkg` |
-
-- **The sequence does not run through without edits.** Each new GeoPackage stores the time of the run, so its checksum
-  differs from the accepted one even if all results are the same. Every script after `indicator_parks_800m.py`
-  therefore stops at first. Before running it, compare the new GeoPackage with the results in this README (or with the
-  accepted GeoPackage, if you have it), then replace that file's checksum in the script's `EXPECTED_MD5`.
-- **Running one script on its own.** With the accepted GeoPackage from the table above and the input snapshot in place,
-  no checksum needs to be changed.
-- **With newly downloaded OpenStreetMap data,** the expected feature counts in the scripts (such as 85,442 buildings)
-  will probably no longer match either. The checksums, the counts and the reviewed special cases must then be checked
-  and updated step by step. The results will differ from those reported here.
-
-**Existing outputs.** The scripts stop rather than overwrite a final dataset or map that already exists. Some of these
-files are included in the repository, so in a fresh clone the following scripts stop until the files are moved:
-
-| Script | Files in the repository that stop it |
-|---|---|
-| `step2_boundary_save.py` | `berlin_boundary_map.html` |
-| `indicator_parks_800m.py` | `parks_800m_spotcheck_map.html` |
-| `indicator_restaurants_cafes_800m.py` | `restaurants_cafes_800m_spotcheck_map.html` |
-| `indicator_public_transport_dist.py` | `public_transport_dist_spotcheck_map.html` |
-| `indicator_school_dist.py` | `school_dist_spotcheck_map.html` |
-| `indicator_supermarket_dist.py` | `supermarket_dist_spotcheck_map.html` |
-| `livability_score.py` | `livability_score_spotcheck_map.html` |
-| `export_web_data.py` | `web/data/berlin_boundary.geojson`, `web/data/data_info.json` |
-| `recover_addresses.py` | `web/data/recovered_addresses.json` |
-| `add_official_addresses.py` | `web/data/official_addresses.json` |
-
-All paths are relative to `outputs/livability_berlin/`. To rerun scripts safely:
-
-1. **Use a separate clone,** and set `PROJECT` and `DATA` to that clone, so the validated results stay untouched.
-2. **Use a new, empty working folder** for raw downloads. `step3a_download.py` replaces an earlier raw file there, and
-   the amenity download scripts reuse earlier ones.
-3. **Move the existing files to a backup folder; do not delete them.** For example, in PowerShell from the root of the
-   separate clone:
-
-   ```
-   $backup = "..\berlin-livability-backup"
-   New-Item -ItemType Directory $backup -ErrorAction Stop
-   Move-Item outputs\livability_berlin\berlin_boundary_map.html $backup
-   Move-Item outputs\livability_berlin\*_spotcheck_map.html $backup
-   Move-Item outputs\livability_berlin\web\data\berlin_boundary.geojson $backup
-   Move-Item outputs\livability_berlin\web\data\data_info.json $backup
-   Move-Item outputs\livability_berlin\web\data\recovered_addresses.json $backup
-   Move-Item outputs\livability_berlin\web\data\official_addresses.json $backup
-   ```
-
-   Move only the files for the scripts you want to rerun. GeoPackages and other large files are not in the
-   repository; if you have added them to the clone, move the outputs of those scripts as well, but keep their inputs.
-4. **Compare the new results** with the files in the backup folder and the results in this README.
-5. **To return to the committed versions,** restore only the files you moved. First copy any new results you want to
-   keep to another folder, because restoring a file replaces the new version at that path. Run only the lines for
-   files you moved:
-
-   ```
-   git restore -- outputs/livability_berlin/berlin_boundary_map.html
-   git restore -- outputs/livability_berlin/parks_800m_spotcheck_map.html
-   git restore -- outputs/livability_berlin/restaurants_cafes_800m_spotcheck_map.html
-   git restore -- outputs/livability_berlin/public_transport_dist_spotcheck_map.html
-   git restore -- outputs/livability_berlin/school_dist_spotcheck_map.html
-   git restore -- outputs/livability_berlin/supermarket_dist_spotcheck_map.html
-   git restore -- outputs/livability_berlin/livability_score_spotcheck_map.html
-   git restore -- outputs/livability_berlin/web/data/berlin_boundary.geojson
-   git restore -- outputs/livability_berlin/web/data/data_info.json
-   git restore -- outputs/livability_berlin/web/data/recovered_addresses.json
-   git restore -- outputs/livability_berlin/web/data/official_addresses.json
-   ```
-
-   Do not restore the whole `outputs/livability_berlin` folder: that would also discard any other uncommitted changes
-   to tracked files in it.
+- **Input checksums:** most scripts compare their input files with the accepted versions and stop if one differs. Each
+  new GeoPackage stores the time of its run, so its checksum changes even if the results are the same. After checking a
+  new file against the results in this README, update its checksum in `EXPECTED_MD5` of the next script.
+- **Existing outputs:** the analysis scripts stop rather than overwrite existing final files, and some of these files
+  are included in the repository. Work in a separate clone and move the existing files to a backup folder first.
+- **Reproducibility:** the accepted results can only be reproduced with the original input files. Newly downloaded
+  OpenStreetMap data gives different results, and the checksums, expected feature counts and reviewed special cases in
+  the scripts must then be checked and updated.
