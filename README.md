@@ -690,7 +690,10 @@ to overlapping buildings.
 
 **For both sources:** nearest-neighbour or distance-based matching is not used. No address is selected arbitrarily: if
 a building has several, all are shown, grouped by street. Official addresses also show the postcode, because a building
-can have addresses in two postcodes. Lists of ten or more official addresses are folded and open with a click.
+can have addresses in two postcodes. Lists of ten or more addresses are folded and open with a click.
+
+Distance measurements were used during the review of the official addresses to identify potentially doubtful cases.
+They were not used to assign official addresses to buildings.
 
 **Files:**
 
@@ -725,7 +728,7 @@ files.
 - **The sources do not always agree.** Of 32,828 buildings with both a complete OSM address and an official one, 94.2 %
   have identical addresses, and 186 (0.6 %) have a difference that could not be explained. The map shows the OSM
   address in all these cases. Agreement is not independent proof, because OSM addresses may partly come from official
-  data.
+  data. The 94.2 % comes from an external comparison; the full comparison dataset is not included in this repository.
 - **Several addresses can be correct,** for example for a building with several entrances or on a street corner.
 - **Other buildings are unknown.** An address that belongs to a building outside the apartment-building dataset cannot
   be recognised.
@@ -736,8 +739,9 @@ files.
 **Code.** The original source code (Python, JavaScript, HTML, CSS) is released under the MIT licence; see `LICENSE`.
 
 **OpenStreetMap-derived data.** The MIT licence does not cover data. Except for the official addresses described below,
-all geodata in this project is derived from OpenStreetMap: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright). This data is available under
-the Open Data Commons Open Database License (ODbL) 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
+all geodata in this project is derived from OpenStreetMap: © OpenStreetMap contributors
+(https://www.openstreetmap.org/copyright). This data is available under the Open Data Commons Open Database License
+(ODbL) 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
 
 - **Which files this covers.**
   - `outputs/livability_berlin/web/data/*.geojson` and `recovered_addresses.json` in the same folder

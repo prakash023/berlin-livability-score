@@ -44,21 +44,26 @@ export function renderLegend(container, indicator, config, stats) {
     `<p class="legend-text">${directionText(indicator)}</p>` + rows + range;
 }
 
-// From this number of official addresses on, the list is folded so that the indicator table stays in view.
+// From this number of addresses on, the list is folded so that the indicator table stays in view.
 const FOLD_FROM = 10;
+
+// Address lines with their source label; long lists are folded under the street names.
+function addressListHtml(streets, lines, count, source) {
+  const list = lines.map(escapeHtml).join("<br>");
+  const hint = `<span class="hint">(${source})</span>`;
+  if (count < FOLD_FROM) return `${list}<br>${hint}`;
+  const names = [...new Set(streets)].join(", ");
+  return `<details class="address-list"><summary>${escapeHtml(names)}: show all ${count}</summary>${list}</details>${hint}`;
+}
 
 // Official Berlin addresses: list of [street, postcode, [[house number, adressid, hko_id], ...]].
 // One line per street and postcode; a building can have addresses in several streets and postcodes.
 function officialHtml(groups) {
   const count = groups.reduce((sum, [, , numbers]) => sum + numbers.length, 0);
   const lines = groups
-    .map(([street, postcode, numbers]) => escapeHtml(`${street} ${numbers.map(([number]) => number).join(", ")} (${postcode})`))
-    .join("<br>");
+    .map(([street, postcode, numbers]) => `${street} ${numbers.map(([number]) => number).join(", ")} (${postcode})`);
   const source = count === 1 ? "official Berlin address, Quality A" : `${count} official Berlin addresses, Quality A`;
-  const hint = `<span class="hint">(${source})</span>`;
-  if (count < FOLD_FROM) return `${lines}<br>${hint}`;
-  const streets = [...new Set(groups.map(([street]) => street))].join(", ");
-  return `<details class="address-list"><summary>${escapeHtml(streets)}: show all ${count}</summary>${lines}</details>${hint}`;
+  return addressListHtml(groups.map(([street]) => street), lines, count, source);
 }
 
 // Address of a building. The three sources are never mixed: its own OSM tags first, then all addresses recovered
@@ -76,9 +81,9 @@ function addressHtml(p, recovered, official) {
   found.forEach(([street, number]) => {
     numbersByStreet.set(street, [...(numbersByStreet.get(street) || []), number]);
   });
-  const lines = [...numbersByStreet].map(([street, numbers]) => escapeHtml(`${street} ${numbers.join(", ")}`));
+  const lines = [...numbersByStreet].map(([street, numbers]) => `${street} ${numbers.join(", ")}`);
   const source = found.length === 1 ? "from an OSM address point" : `${found.length} addresses, from OSM address points`;
-  return `${lines.join("<br>")}<br><span class="hint">(${source})</span>`;
+  return addressListHtml([...numbersByStreet.keys()], lines, found.length, source);
 }
 
 export function renderInfo(container, feature, indicators, isAvailable, current, config, recovered, official) {
