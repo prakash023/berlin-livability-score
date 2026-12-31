@@ -1,14 +1,15 @@
 # Web map and building addresses
 
-The web map is a static Leaflet application in `outputs/livability_berlin/web/`. It needs no build step, but it must be
-opened through a local web server. It displays the validated results; it does not calculate anything.
+The web map is a static application in `outputs/livability_berlin/web/`, built with Leaflet (building view) and MapLibre
+GL JS (3D view). Its user interface is in German. It needs no build step, but it must be opened through a local web server. It displays the validated results; it does not calculate anything.
 
 Part of the [Berlin Livability Score](../README.md) documentation. The map is not hosted online yet.
 
 ## 1. Map layers
 
 One layer is shown at a time. Parks within 800 m is the default. The five raw indicators and the composite score are
-kept apart in the layer list and in the building details.
+kept apart in the layer list and in the building details. In the map, the layers have the German names Parks, Restaurants
+und Cafés, Öffentlicher Verkehr, Schulen, Supermärkte and Gesamtbewertung.
 
 | Layer | Field | Better | Class breaks |
 |---|---|---|---|
@@ -46,6 +47,13 @@ Buildings per score class:
 The score is relative to Berlin's apartment buildings and uses provisional equal weights. [Section 3.1 of methodology.md](methodology.md#31-what-the-score-is-and-what-it-is-not) to [section 3.4 of methodology.md](methodology.md#34-weighting-and-final-score) explain
 the method and what the score does and does not measure.
 
+**Two views** can be switched in the page header:
+
+- **Gebäudeansicht** shows every apartment building individually.
+- **3D-Hexagons** shows the same six layers for 773 hexagons, each 1,000 m wide (EPSG:25833). Colour is the mean value of the
+  buildings in a hexagon, in the same classes and colours as above. Height is their mean normalised score, on a thin base
+  that is equal for all hexagons, so higher is always better. Areas without apartment buildings stay empty.
+
 ## 2. Map data
 
 `export_web_data.py` copies the values, without rounding, from the final score GeoPackage
@@ -55,7 +63,10 @@ writes the source, checksums and value ranges to `web/data/data_info.json`.
 - **Validation:** the export passed all 46 checks (`web_export_run_log.txt`). All indicator values and scores in the
   GeoJSON are identical to those in the GeoPackage.
 - **Coordinates** are written with 7 decimal places (about 1 cm).
-- **Configuration:** layer names, class breaks and colours are set in `web/config/indicators.json`.
+- **Configuration:** class breaks and colours are set in `web/config/indicators.json`, the German names and descriptions
+  in `web/js/texts.js`.
+- **Hexagons:** the aggregated values are in `web/data/hexagons.geojson`, their source and checksums in
+  `web/data/hexagons_info.json`.
 
 ## 3. Running the web map
 
@@ -78,7 +89,7 @@ writes the source, checksums and value ranges to `web/data/data_info.json`.
 - **Memory:** all 85,442 buildings are loaded at once, which used more than 500 MB of browser memory in testing. Phones
   may not cope.
 - **Background map:** in testing, CARTO delivered no tiles at zoom levels 19 and 20. The buildings remain visible.
-- **Internet access** is needed for the Leaflet library and the background map.
+- **Internet access** is needed for the Leaflet and MapLibre libraries and the background map.
 
 ## 4. Building addresses
 
@@ -90,11 +101,11 @@ Only one source is shown per building, in this order. The sources are never mixe
 
 | Order | Source | Label in the map | Buildings |
 |---|---|---|---:|
-| 1 | Address tag of the OSM building | from the OSM building itself | 19,824 |
-| 2 | OSM address points of the building | from an OSM address point | 14,941 |
-| 3 | Official Berlin addresses | official Berlin address, Quality A | 45,948 |
+| 1 | Address tag of the OSM building | direkt am OSM-Gebäude eingetragen | 19,824 |
+| 2 | OSM address points of the building | aus einem OSM-Adresspunkt | 14,941 |
+| 3 | Official Berlin addresses | amtliche Berliner Adresse, Qualität A | 45,948 |
 | | **With an address** | | **80,713 (94.47 %)** |
-| | Without an address | no address tag on the OSM building itself | 4,729 |
+| | Without an address | Keine Adresse am OSM-Gebäude eingetragen | 4,729 |
 | | **Total** | | **85,442** |
 
 Without the official addresses, 34,765 buildings (40.69 %) have an address.

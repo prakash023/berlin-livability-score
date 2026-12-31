@@ -90,8 +90,32 @@ in [Methodology](docs/methodology.md).
 and B (Lichtenrade) mark two areas that were examined in more detail; those detail maps are not part of the repository.
 Data: © OpenStreetMap contributors, ODbL.*
 
-The Leaflet web map shows the five indicators and the score for every building. One layer is displayed at a time, and
-darker colours always mean better values. Clicking a building opens its indicator values, score and address.
+### Two visualisation modes
+
+The interactive web map has a German user interface and two views. A switch in the page header changes between them
+directly, and the selected indicator stays the same.
+
+| Gebäudeansicht (building view) | 3D-Hexagons |
+|:---:|:---:|
+| <img src="docs/figures/webmap_gebaeudeansicht.png" width="440" alt="Web map in the building view: Berlin's apartment buildings coloured by overall score, with indicator list and legend on the left"> | <img src="docs/figures/webmap_3d_hexagons.png" width="440" alt="Web map in the 3D-Hexagons view: hexagonal columns over Berlin, coloured and raised by mean overall score, with indicator list and legend on the left"> |
+
+*Screenshots of the web map, both showing the overall score (Gesamtbewertung). Data: © OpenStreetMap contributors, ODbL.
+Background map of the building view: © CARTO.*
+
+- **Gebäudeansicht** shows every apartment building individually. Clicking a building opens its five indicator values,
+  its overall Livability Score and its address.
+- **3D-Hexagons** summarises the same buildings in a regular grid of hexagons, each 1,000 m wide. Colour shows the mean
+  value of the buildings in a hexagon, and height shows their mean normalised score, so higher columns are always better.
+  This makes spatial patterns across the city easier to see. Clicking a hexagon opens its mean values.
+
+**How to read the maps:** each coloured shape is an apartment building, not a school, park or shop. Its colour shows the
+value for that building, for example the distance to the nearest school. In the 3D view, each hexagon shows the mean
+values of the apartment buildings inside it.
+
+Both views use the same building-level results and the same [scoring methodology](#3-methodology); the hexagons only
+aggregate existing values. Both offer the same six layers: overall score (Gesamtbewertung), parks (Parks), restaurants
+and cafés (Restaurants und Cafés), public transport (Öffentlicher Verkehr), schools (Schulen) and supermarkets
+(Supermärkte). One layer is displayed at a time, and darker colours always mean better values.
 
 **Addresses are for display only.** They are not used in any indicator or in the score. The map labels where each address
 comes from: the OpenStreetMap building itself, an OpenStreetMap address point, or the official Berlin address dataset. An
