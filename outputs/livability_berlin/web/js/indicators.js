@@ -25,32 +25,33 @@ export function colorFor(value, indicator, config) {
 
 function formatNumber(value, indicator) {
   if (indicator.type === "int") {
-    return value.toLocaleString("en-GB");
+    return value.toLocaleString("de-DE");
   }
-  return value.toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return value.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
-// Value as shown in the information panel, e.g. "153.7 m" or "13 parks".
+// Value as shown in the information panel, e.g. "153,7 m", "13 Parks" or "1 Park".
 export function formatValue(value, indicator) {
   if (value === null || value === undefined) {
-    return "no data";
+    return "keine Angabe";
   }
-  const unit = indicator.unit ? ` ${indicator.unit}` : "";
-  return formatNumber(value, indicator) + unit;
+  const name = indicator.type === "int" && value === 1 && indicator.unitOne ? indicator.unitOne : indicator.unit;
+  return formatNumber(value, indicator) + (name ? ` ${name}` : "");
 }
 
-// Text for one class, e.g. "0-4" (integers) or "100-<200 m" (decimals).
+// Text for one class, e.g. "0–4" (integers) or "100 bis < 200 m" (decimals).
 function classLabel(index, indicator) {
   const b = indicator.breaks;
+  const text = (value) => value.toLocaleString("de-DE");
   const unit = indicator.unit ? ` ${indicator.unit}` : "";
   if (indicator.type === "int") {
-    if (index === 0) return `0-${b[0] - 1}${unit}`;
-    if (index === b.length) return `>= ${b[b.length - 1]}${unit}`;
-    return `${b[index - 1]}-${b[index] - 1}${unit}`;
+    if (index === 0) return `0–${text(b[0] - 1)}${unit}`;
+    if (index === b.length) return `≥ ${text(b[b.length - 1])}${unit}`;
+    return `${text(b[index - 1])}–${text(b[index] - 1)}${unit}`;
   }
-  if (index === 0) return `< ${b[0]}${unit}`;
-  if (index === b.length) return `>= ${b[b.length - 1]}${unit}`;
-  return `${b[index - 1]}-<${b[index]}${unit}`;
+  if (index === 0) return `< ${text(b[0])}${unit}`;
+  if (index === b.length) return `≥ ${text(b[b.length - 1])}${unit}`;
+  return `${text(b[index - 1])} bis < ${text(b[index])}${unit}`;
 }
 
 // Legend rows in value order (low to high), each with the colour used on the map.
@@ -63,6 +64,6 @@ export function legendItems(indicator, config) {
 }
 
 export function directionText(indicator) {
-  if (indicator.group === "composite") return "Higher is better (darker colours).";
-  return indicator.better === "lower" ? "Shorter is better (darker colours)." : "More is better (darker colours).";
+  if (indicator.group === "composite") return "Höhere Werte sind besser (dunklere Farben).";
+  return indicator.better === "lower" ? "Kürzer ist besser (dunklere Farben)." : "Mehr ist besser (dunklere Farben).";
 }

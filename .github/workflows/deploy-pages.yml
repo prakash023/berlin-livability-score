@@ -1,0 +1,78 @@
+# Publishes the web map (outputs/livability_berlin/web) on GitHub Pages. No analytical data is calculated.
+#
+# Needed before the first run:
+#   Settings > Pages > Source: GitHub Actions
+#   Settings > Secrets and variables > Actions > repository secret CARTO_KEY: a new CARTO key restricted to
+#   prakash023.github.io. Visitors can see it in their browser, so the restriction is what protects it.
+#   A published release with the tag in DATA_RELEASE and the file apartments.geojson (too large for the repository).
+# The run stops before publishing if the data checksum is wrong, or the key is missing or also works on other websites.
+name: Deploy web map to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - outputs/livability_berlin/web/**
+      - scripts/livability_berlin/prepare_site.py
+      - .github/workflows/deploy-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  DATA_RELEASE: web-data-2026-12-27
+  DATA_SHA256: eafae862c89ef6a1f4a901fb2377392083a2400faa3ca97a991f0591f15c9b26
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that the CARTO key is set
+        env:
+          CARTO_KEY: ${{ secrets.CARTO_KEY }}
+        run: |
+          if [ -z "$CARTO_KEY" ]; then
+            echo "::error::Repository secret CARTO_KEY is missing"
+            exit 1
+          fi
+
+      - name: Download the building data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$DATA_RELEASE" --pattern apartments.geojson --dir outputs/livability_berlin/web/data
+
+      - name: Check the SHA-256 checksum of the building data
+        run: |
+          if ! echo "$DATA_SHA256  outputs/livability_berlin/web/data/apartments.geojson" | sha256sum --check --strict; then
+            echo "::error::SHA-256 checksum of apartments.geojson is wrong or the file is missing. Nothing is published."
+            exit 1
+          fi
+
+      - name: Prepare the website
+        env:
+          CARTO_KEY: ${{ secrets.CARTO_KEY }}
+        run: python3 scripts/livability_berlin/prepare_site.py "$RUNNER_TEMP/site"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

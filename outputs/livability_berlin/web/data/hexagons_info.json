@@ -1,0 +1,101 @@
+{
+  "created_utc": "2026-12-28T14:49:40+00:00",
+  "script": "scripts/livability_berlin/build_hexagons.py",
+  "source_gpkg": "outputs/livability_berlin/berlin_apartments_livability_score.gpkg",
+  "source_md5": "fb25ea16efdc23d4a1b856d5485869f4",
+  "boundary_md5": "62f43e6cd6ed59e2b8b69a67f02f27c6",
+  "config_md5": "b365d620445744389d6befca5b9db133",
+  "grid": {
+    "crs": "EPSG:25833",
+    "width_flat_to_flat_m": 1000,
+    "corner_to_corner_m": 1154.701,
+    "side_m": 577.35,
+    "area_km2": 0.866,
+    "orientation": "corners north and south, flat sides west and east",
+    "centre_of_hexagon_0_0_lonlat": [
+      13.4132,
+      52.5219
+    ]
+  },
+  "assignment": "each building once, by its representative point (shapely point_on_surface)",
+  "aggregation": "arithmetic mean over the buildings of a hexagon, every building counts equally",
+  "colour_fields": [
+    "parks_800m",
+    "restaurants_cafes_800m",
+    "public_transport_dist_m",
+    "school_dist_m",
+    "supermarket_dist_m",
+    "livability_score"
+  ],
+  "height_fields": {
+    "height_parks_800m": "mean of s_parks",
+    "height_restaurants_cafes_800m": "mean of s_restaurants_cafes",
+    "height_public_transport_dist_m": "mean of s_public_transport",
+    "height_school_dist_m": "mean of s_school",
+    "height_supermarket_dist_m": "mean of s_supermarket",
+    "height_livability_score": "mean of livability_score / 100"
+  },
+  "hexagons_touching_berlin": 1165,
+  "hexagons_with_buildings": 773,
+  "buildings": 85442,
+  "ranges": {
+    "parks_800m": {
+      "min": 0.0,
+      "max": 34.440677966101696
+    },
+    "restaurants_cafes_800m": {
+      "min": 0.0,
+      "max": 299.7080745341615
+    },
+    "public_transport_dist_m": {
+      "min": 8.244585404758658,
+      "max": 1540.6236550278827
+    },
+    "school_dist_m": {
+      "min": 47.31589912366162,
+      "max": 2237.0747387065544
+    },
+    "supermarket_dist_m": {
+      "min": 55.25447075628872,
+      "max": 2183.2882843111893
+    },
+    "livability_score": {
+      "min": 0.0,
+      "max": 84.4051290560911
+    },
+    "height_parks_800m": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "height_restaurants_cafes_800m": {
+      "min": 0.0,
+      "max": 0.999809305873379
+    },
+    "height_public_transport_dist_m": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "height_school_dist_m": {
+      "min": 0.0,
+      "max": 0.9657035559325049
+    },
+    "height_supermarket_dist_m": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "height_livability_score": {
+      "min": 0.0,
+      "max": 0.844051290560911
+    }
+  },
+  "files": {
+    "hexagons.geojson": {
+      "bytes": 656642,
+      "md5": "872ec4d7b7193a7dc5a9c03b96e9bfac"
+    },
+    "hexagons.gpkg": {
+      "bytes": 475136,
+      "md5": "ee398444bd06e100ea233a973cc26ead"
+    }
+  }
+}

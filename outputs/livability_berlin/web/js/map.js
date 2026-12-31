@@ -5,11 +5,15 @@
 
 const POSITRON_URL = "https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png?key={key}";
 const POSITRON_ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ' +
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, ' +
   '&copy; <a href="https://carto.com/attribution/">CARTO</a>';
 
 export function createMap(elementId) {
-  const map = L.map(elementId, { preferCanvas: true });
+  const map = L.map(elementId, { preferCanvas: true, zoomControl: false });
+  // the usual Leaflet controls, with German tooltips
+  L.control.zoom({ zoomInTitle: "Vergrößern", zoomOutTitle: "Verkleinern" }).addTo(map);
+  const credit = map.attributionControl;
+  credit.setPrefix(credit.options.prefix.replace("A JavaScript library for interactive maps", "JavaScript-Bibliothek für interaktive Karten"));
   map.setView([52.52, 13.405], 10);   // Berlin, until the boundary is loaded
   const renderer = L.canvas({ padding: 0.5 });
   return { map, renderer };

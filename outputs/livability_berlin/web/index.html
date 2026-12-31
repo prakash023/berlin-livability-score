@@ -1,44 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Livability of apartment buildings in Berlin</title>
+  <title>Lebensqualität in Berlin: Erreichbarkeit im Vergleich</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/hexagons.css">
 </head>
 <body>
   <header class="app-header">
-    <h1 id="app-title">Livability of apartment buildings in Berlin</h1>
+    <h1 id="app-title">Lebensqualität in Berlin: Erreichbarkeit im Vergleich</h1>
+    <div id="view-switch" class="view-switch" role="group" aria-label="Kartenansicht">
+      <button type="button" data-view="buildings" aria-pressed="true" disabled>Gebäudeansicht</button>
+      <button type="button" data-view="hexagons" aria-pressed="false" disabled>3D-Hexagons</button>
+    </div>
   </header>
 
   <main class="app-main">
     <aside class="sidebar">
       <section class="panel">
-        <h2>Indicator</h2>
+        <h2>Indikator</h2>
         <form id="indicator-selector" class="indicator-selector"></form>
       </section>
 
       <section class="panel">
-        <h2>Legend</h2>
+        <h2>Legende</h2>
         <div id="legend" class="legend"></div>
+        <p id="height-note" class="hint" hidden></p>
       </section>
 
-      <section class="panel">
-        <h2>Selected building</h2>
+      <section id="building-panel" class="panel">
+        <h2>Ausgewähltes Gebäude</h2>
         <div id="info-panel" class="info-panel">
-          <p class="hint">Click a building on the map to see its indicator values.</p>
+          <p class="hint">Klicken Sie auf ein Gebäude in der Karte, um seine Werte zu sehen.</p>
+        </div>
+      </section>
+
+      <section id="hexagon-panel" class="panel" hidden>
+        <h2>Ausgewähltes Hexagon</h2>
+        <div id="hexagon-info" class="info-panel">
+          <p class="hint">Klicken Sie auf ein Hexagon in der Karte, um seine Mittelwerte zu sehen.</p>
         </div>
       </section>
 
       <footer id="provenance" class="provenance"></footer>
     </aside>
 
+    <p id="map-note" class="map-note"></p>
+
     <div class="map-wrap">
       <div id="map"></div>
-      <div id="loading" class="loading">Loading data...</div>
+      <div id="loading" class="loading">Daten werden geladen ...</div>
+      <div id="hexagon-view" class="hexagon-view hidden">
+        <div id="hexagon-map" class="hexagon-map"></div>
+        <div id="hexagon-loading" class="loading hidden"></div>
+      </div>
     </div>
   </main>
 
