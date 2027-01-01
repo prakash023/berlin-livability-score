@@ -23,6 +23,7 @@ export function addBasemap(map, key) {
   L.tileLayer(POSITRON_URL, {
     key: key,
     attribution: POSITRON_ATTRIBUTION,
+    maxNativeZoom: 18,   // CARTO has no tiles above zoom 18: Leaflet enlarges them for zoom 19 and 20
     maxZoom: 20,
   }).addTo(map);
 }

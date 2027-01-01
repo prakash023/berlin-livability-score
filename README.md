@@ -1,8 +1,11 @@
 # Berlin Livability Score
 
-A building-level livability score for 85,442 apartment buildings in Berlin, calculated from OpenStreetMap data with
-Python. This is an AI-assisted geospatial project: the analysis covers data acquisition, spatial indicators, a composite
-score, validation and an interactive web map.
+**[Explore the Interactive Map](https://prakash023.github.io/berlin-livability-score/)**
+
+A geospatial analysis of residential livability in Berlin, evaluating 85,442 apartment buildings using five indicators of accessibility to urban amenities and public transport.
+
+The score is calculated from OpenStreetMap data with Python. The project covers data acquisition, spatial indicators, a
+composite score, validation and an interactive web map.
 
 ## 1. Project overview and objectives
 
@@ -121,8 +124,8 @@ and cafés (Restaurants und Cafés), public transport (Öffentlicher Verkehr), s
 comes from: the OpenStreetMap building itself, an OpenStreetMap address point, or the official Berlin address dataset. An
 address is available for 80,713 buildings (94.47 %).
 
-The map is not hosted online yet. It can be run locally ([section 6](#6-installation-and-usage)), but its building data
-is not in the repository. Layers, class breaks and address matching are described in
+The [interactive map](https://prakash023.github.io/berlin-livability-score/) is hosted on GitHub Pages. It can also be run
+locally ([section 6](#6-installation-and-usage)). Layers, class breaks and address matching are described in
 [Web map and building addresses](docs/web_map.md).
 
 The repository also contains small HTML maps of the buildings used for spot checks
@@ -151,8 +154,8 @@ their neighbourhood.
 - **Quality is not measured.** Park size, service frequency, school type and opening hours are not considered.
 - **The method involves choices.** The indicators, the 800 m radius, the percentile limits and the equal weights affect
   the result, and a good value on one indicator can offset a poor one on another.
-- **Not transferable:** scores cannot be compared with other cities or dates without recalculation. Rent, housing quality,
-  safety, noise and air quality are not included.
+- **Scores are specific to Berlin:** they cannot be compared with other cities or dates without recalculation. Rent,
+  housing quality, safety, noise and air quality are not included.
 
 ## 6. Installation and usage
 
@@ -199,7 +202,9 @@ The sequence does not run through without edits, because the scripts protect the
 - **Existing outputs:** a script stops if its final files already exist, and some of them are included in the repository.
   Work in a separate clone and move these files to a backup folder first.
 
-**5. Start the web map.** This needs `apartments.geojson`, which `export_web_data.py` creates:
+**5. Start the web map.** This needs `apartments.geojson` in `outputs\livability_berlin\web\data\`. Download it from the
+[data release](https://github.com/prakash023/berlin-livability-score/releases/tag/web-data-2026-12-27), or create it with
+`export_web_data.py`:
 
 ```powershell
 python -m http.server 8000 --bind 127.0.0.1 --directory outputs
@@ -211,8 +216,9 @@ Without a key, the buildings are shown without a background map.
 
 ## 7. Data availability
 
-The repository contains the code, run logs, spot-check maps and small web map files. The accepted input datasets, the
-result GeoPackages and the building data of the web map are **not in the repository and not yet available for download**.
+The repository contains the code, run logs, spot-check maps and small web map files. The building data of the web map
+(`apartments.geojson`) is available as a [GitHub Release file](https://github.com/prakash023/berlin-livability-score/releases/tag/web-data-2026-12-27).
+The accepted input datasets and the result GeoPackages are **not in the repository and not yet available for download**.
 Publication as GitHub Release files is planned.
 
 Until then, the accepted results cannot be reproduced exactly. New downloads contain the current OpenStreetMap data and
@@ -233,11 +239,8 @@ File sizes, checksums and rerun instructions: [Datasets and reproduction](docs/d
 
 Details: [Licence and attribution](docs/data_and_reproduction.md#3-licence-and-attribution).
 
-## 9. AI-assisted development
+## 9. Transferability to Other Cities
 
-This project was developed with the assistance of generative AI tools, primarily Claude (Anthropic) and ChatGPT (OpenAI).
-They supported workflow planning, Python development, geospatial processing, debugging, validation design, methodological
-discussions and documentation.
+The analytical workflow developed for Berlin can be adapted to other cities and urban regions. By combining open geospatial datasets with consistent spatial analysis methods, the approach provides a framework for evaluating residential accessibility and urban livability in different geographical contexts.
 
-The AI tools served as development and analytical assistants, not as project authors. All methodological decisions,
-critical reviews, validation approvals and responsibility for the final results remain with the human project author.
+Applying the methodology elsewhere would require adapting the input datasets, indicator definitions and relevant spatial parameters to local conditions. This creates opportunities for comparative urban analysis and for exploring how access to everyday amenities and public transport varies between cities.

@@ -1,9 +1,10 @@
 # Web map and building addresses
 
 The web map is a static application in `outputs/livability_berlin/web/`, built with Leaflet (building view) and MapLibre
-GL JS (3D view). Its user interface is in German. It needs no build step, but it must be opened through a local web server. It displays the validated results; it does not calculate anything.
+GL JS (3D view). Its user interface is in German. It needs no build step, but it must be opened through a web server. It displays the validated results; it does not calculate anything.
 
-Part of the [Berlin Livability Score](../README.md) documentation. The map is not hosted online yet.
+Part of the [Berlin Livability Score](../README.md) documentation. The [interactive map](https://prakash023.github.io/berlin-livability-score/)
+is hosted on GitHub Pages.
 
 ## 1. Map layers
 
@@ -70,9 +71,9 @@ writes the source, checksums and value ranges to `web/data/data_info.json`.
 
 ## 3. Running the web map
 
-1. Make sure `web/data/apartments.geojson` (68 MiB) exists. It is not in the repository and not yet available for
-   download ([Data availability](../README.md#7-data-availability)). To create it, run `export_web_data.py`, which needs the
-   final score GeoPackage.
+1. Make sure `web/data/apartments.geojson` (68 MiB) exists. It is not in the repository. Download it from the
+   [data release](https://github.com/prakash023/berlin-livability-score/releases/tag/web-data-2026-12-27), or create it
+   with `export_web_data.py`, which needs the final score GeoPackage.
 2. Optional, for the background map: copy `web/config/basemap.local.example.json` to `basemap.local.json` in the same
    folder, and enter your own CARTO key. That file is excluded from Git. Without a key, the buildings are shown without
    a background map.
@@ -88,7 +89,8 @@ writes the source, checksums and value ranges to `web/data/data_info.json`.
 
 - **Memory:** all 85,442 buildings are loaded at once, which used more than 500 MB of browser memory in testing. Phones
   may not cope.
-- **Background map:** in testing, CARTO delivered no tiles at zoom levels 19 and 20. The buildings remain visible.
+- **Background map:** CARTO delivers tiles up to zoom level 18. At levels 19 and 20 the map enlarges them, so they look
+  less sharp.
 - **Internet access** is needed for the Leaflet and MapLibre libraries and the background map.
 
 ## 4. Building addresses
